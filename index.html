@@ -2231,7 +2231,7 @@
         return;
       }
 
-      allSorted.slice(0, 40).forEach(n => {
+      allSorted.forEach(n => {
         const isSel = tlSelectedIds.includes(n.id);
         const div = document.createElement("div");
         div.className = "tl-dropdown-item" + (isSel ? " selected" : "");
