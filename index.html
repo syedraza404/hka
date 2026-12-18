@@ -818,6 +818,59 @@
     .tl-pair-card.gap .tl-pair-metric { color: #64748b; }
     .tl-pair-meta { font-size: 11px; color: var(--slate); line-height: 1.38; }
 
+    /* Timeline Sub-Tab Bar & Temporal Arcs */
+    .tl-subbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tl-subbar .subtab-bar { margin-bottom: 0; }
+
+    #tl-arcs-pane {
+      display: none;
+      flex: 1;
+      overflow: auto;
+      padding: 18px 20px;
+      background: #f8fafc;
+    }
+
+    #tl-arcs-pane.active { display: block; }
+
+    .tl-layout.hidden { display: none; }
+
+    #arcs-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .arcs-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .arcs-controls-left, .arcs-controls-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* Floating Node Inspector Card */
     .inspector-card {
       position: absolute;
@@ -1259,6 +1312,193 @@
       margin-bottom: 10px;
     }
 
+    /* Disciplinary Flow Chord & Heatmap */
+    #disc-viz-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .heatmap-table {
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin: 6px auto;
+      background: #ffffff;
+    }
+
+    .heatmap-table th, .heatmap-table td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .heatmap-table th.hm-row {
+      text-align: right;
+      white-space: nowrap;
+      background: #f8fafc;
+      color: var(--navy-dark);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .heatmap-table th.hm-row:hover, .heatmap-table th.hm-col:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .heatmap-table th.hm-col {
+      background: #f8fafc;
+      color: var(--navy-dark);
+      font-weight: 600;
+      font-size: 10.5px;
+      max-width: 82px;
+      line-height: 1.25;
+      vertical-align: bottom;
+      cursor: pointer;
+    }
+
+    .hm-cell {
+      min-width: 44px;
+      height: 36px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .hm-cell:hover {
+      outline: 2px solid #0f172a;
+      outline-offset: -2px;
+    }
+
+    .hm-cell.hm-diag {
+      box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.22);
+    }
+
+    .hm-cell.hm-selected {
+      outline: 2.5px solid #2563eb;
+      outline-offset: -2px;
+    }
+
+    /* Polemic Profile Scatter Plot */
+    #polemic-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .polemic-quadrant-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      fill: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Time-Lapse Playback Controls on Era Bar */
+    .era-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tl-play-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .tl-play-btn:hover { background: #334155; }
+    .tl-play-btn.playing {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+    .tl-play-btn.playing:hover { background: #b91c1c; }
+
+    .tl-speed-select {
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      cursor: pointer;
+    }
+
+    /* Map Centroid Drift Marker & Overlay */
+    .centroid-label-tooltip {
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    .centroid-label-tooltip::before { display: none; }
+
+    .map-centroid-legend {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      max-width: 350px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #334155;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      z-index: 600;
+      display: none;
+      pointer-events: auto;
+    }
+    .map-centroid-legend.visible { display: block; }
+    .map-centroid-legend strong { color: var(--navy-dark); }
+
+    /* Temporal Lag Histogram Card */
+    .lag-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .lag-bar-row {
+      margin-bottom: 9px;
+      cursor: pointer;
+      padding: 3px 5px;
+      border-radius: 6px;
+      transition: background 0.12s;
+    }
+
+    .lag-bar-row:hover { background: #f1f5f9; }
+    .lag-bar-row.selected { background: #eff6ff; outline: 1px solid #bfdbfe; }
+
+    .lag-drawer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
     /* Secondary Analytical Panes */
     .scroll-pane { flex: 1; overflow: auto; padding: 20px; background: #f8fafc; }
 
@@ -1507,6 +1747,7 @@
       <label id="ctrl-edge-wrap"><input type="checkbox" id="toggle-edge-labels" /> Edge labels</label>
       <label id="ctrl-city-wrap"><input type="checkbox" id="toggle-city-labels" checked /> City labels</label>
       <label id="ctrl-arrow-wrap"><input type="checkbox" id="toggle-arrows" checked /> Map arrows</label>
+      <label id="ctrl-centroids-wrap" title="Overlay dashed center-of-gravity path across eras"><input type="checkbox" id="toggle-centroids" /> Era centroids</label>
     </div>
   </nav>
 
@@ -1591,24 +1832,24 @@
                   <p>Interactive D3 force-directed graph with a one-click Focused Ego-Network (Upstream &rarr; Focal &rarr; Downstream, 1-hop or 2-hop) for intellectual biography diagrams.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('map')">
-                  <h4>2. Map View</h4>
-                  <p>Geographic hubs across Eurasia, North Africa, and the Atlantic with curved, directional routes automatically derived from the workbook.</p>
+                  <h4>2. Map View &amp; Time-Lapse</h4>
+                  <p>Geographic hubs across Eurasia, North Africa, and the Atlantic with animated time-lapse playback and an optional Era Centroid Drift overlay.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('timeline')">
-                  <h4>3. Timeline Overlaps</h4>
-                  <p>Build custom lifespan swimlanes for any combination of thinkers, scrub exact ages by year, and distinguish contemporary exchanges from posthumous debates.</p>
+                  <h4>3. Timeline Overlaps &amp; Arcs</h4>
+                  <p>Compare custom lifespan swimlanes with live age scrubbing, or switch to the All-Atlas Temporal Arc Diagram to see multi-century echoes leap across eras.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('tracer')">
                   <h4>4. Path Tracer</h4>
                   <p>Compute the shortest intellectual and geographic chain between any two entities in the dataset, step by step.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('brokers')">
-                  <h4>5. Brokers &amp; Matrix</h4>
-                  <p>Dynamic Social Network Analysis rankings (Betweenness Centrality, In/Out Degree), inter-city route tables, and a directed adjacency matrix.</p>
+                  <h4>5. Brokers, Polemics &amp; Matrix</h4>
+                  <p>Dynamic SNA brokerage rankings, a Lineage vs. Critique Polemic Profile scatter plot, inter-city spatial routes, and a directed adjacency matrix.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('eras')">
-                  <h4>6. Era Analysis &amp; Sankey Flow</h4>
-                  <p>Cross-era Alluvial / Sankey flow diagram exposing forward handoffs and backward canon fights, alongside era, field, and hub distributions.</p>
+                  <h4>6. Era &amp; Disciplinary Flows</h4>
+                  <p>Cross-era Sankey flow, Disciplinary Chord &amp; 9&times;9 Heatmap, Temporal Lag Histogram (&ldquo;Half-Life of Engagement&rdquo;), and era/hub breakdowns.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('lab')">
                   <h4>7. Teaching Lab</h4>
@@ -1657,11 +1898,19 @@
       <!-- 2. MAP VIEW -->
       <section class="view-panel" id="view-map">
         <div id="map-container"></div>
+        <div class="map-centroid-legend" id="map-centroid-legend"></div>
       </section>
 
       <!-- 4. TIMELINE OVERLAPS VIEW -->
       <section class="view-panel" id="view-timeline">
-        <div class="tl-layout">
+        <div class="tl-subbar">
+          <div class="subtab-bar" id="tl-subtab-bar">
+            <button type="button" class="subtab-btn active" data-tlsub="swimlanes">Lifespan Swimlanes</button>
+            <button type="button" class="subtab-btn" data-tlsub="arcs">Temporal Arcs (All-Atlas)</button>
+          </div>
+          <span style="font-size:11.5px;color:var(--muted)" id="tl-subbar-hint">Select individual thinkers to compare shared lifetimes, or switch to Temporal Arcs to view long-range leaps across the full atlas.</span>
+        </div>
+        <div class="tl-layout" id="tl-swimlanes-pane">
           <div class="tl-controls">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1728,6 +1977,7 @@
             </div>
           </div>
         </div>
+        <div id="tl-arcs-pane"></div>
       </section>
 
       <!-- 5. PATH TRACER -->
@@ -1771,6 +2021,7 @@
         <div class="scroll-pane">
           <div class="subtab-bar">
             <button class="subtab-btn active" data-sub="sna">SNA Brokerage &amp; Centrality</button>
+            <button class="subtab-btn" data-sub="polemic">Polemic Profile (Critique)</button>
             <button class="subtab-btn" data-sub="routes">Spatial Routes &amp; Flow</button>
             <button class="subtab-btn" data-sub="matrix">Adjacency Matrix</button>
           </div>
@@ -1784,6 +2035,7 @@
           <div class="subtab-bar" id="eras-subtab-bar">
             <button class="subtab-btn active" data-erasub="overview">Overview &amp; Breakdown</button>
             <button class="subtab-btn" data-erasub="sankey">Cross-Era Sankey Flow</button>
+            <button class="subtab-btn" data-erasub="fields">Disciplinary Flows</button>
           </div>
           <div id="eras-container"></div>
         </div>
@@ -1833,7 +2085,16 @@
       <!-- SHARED BOTTOM ERA SLIDER -->
       <div class="era-bar">
         <div class="era-bar-top">
-          <div><strong>Filter by Era:</strong> <span id="era-range-label">600 BCE &mdash; 1920 CE</span></div>
+          <div class="era-bar-left">
+            <button type="button" class="tl-play-btn" id="timelapse-play-btn" title="Animate timeline from earliest year to latest">&#x25B6; Play</button>
+            <select class="tl-speed-select" id="timelapse-speed" title="Time-lapse playback speed">
+              <option value="0.5">0.5&times;</option>
+              <option value="1" selected>1&times;</option>
+              <option value="2">2&times;</option>
+              <option value="4">4&times;</option>
+            </select>
+            <div><strong>Filter by Era:</strong> <span id="era-range-label">600 BCE &mdash; 1920 CE</span></div>
+          </div>
           <div class="era-count" id="visible-stats">0 entities &bull; 0 connections &bull; 0 hubs</div>
         </div>
         <input type="range" id="era-slider" min="-600" max="1950" step="10" value="1950" />
@@ -1970,10 +2231,16 @@
     let activeTab = "home";
     let mainMapFitted = false;
     let brokersSubTab = "sna";
+    let polemicAxisMode = "critique"; // "critique" (Received vs Sent) | "lineage" (Lineage vs Critique)
+    let polemicIncludeZero = false;
+    let polemicSelectedNodeId = null;
     let erasSubTab = "overview";
     let sankeyFlowFilter = "all"; // "all" | "cross" | "backward"
     let sankeyColorMode = "direction"; // "direction" | "era"
     let sankeySelectedKey = null; // "fromEra|||toEra" or "src:Era" or "tgt:Era"
+    let discVizMode = "chord"; // "chord" | "heatmap"
+    let discScopeFilter = "all"; // "all" | "cross" | "strict"
+    let discSelectedKey = null; // "fieldA|||fieldB" (undirected in chord / directed in heatmap) or "fld:Field"
     let sidebarMode = "edges";
     let nodeColorMode = "type";
 
@@ -1988,6 +2255,10 @@
     let showEdgeLabels = false;
     let showCityLabels = true;
     let showArrows = true;
+    let showEraCentroids = false;
+    let timelapseTimer = null;
+    let timelapseSpeed = 1;
+    let lagSelectedBinIdx = null;
 
     // Focused Ego-Network State
     let networkLayoutMode = "full"; // "full" | "ego"
@@ -1997,16 +2268,22 @@
     let egoLastTransform = d3.zoomIdentity;
     const EGO_QUICK_PICKS = ["Mulla Sadra", "Kant", "Locke", "Galileo", "Ibn Sina", "Aristotle", "Weber"];
 
-    // Timeline Overlaps State
+    // Timeline Overlaps & Temporal Arcs State
+    let tlSubTab = "swimlanes"; // "swimlanes" | "arcs"
     let tlSelectedIds = [];
     let tlScaleMode = "proportional";
     let tlShowOverlap = true;
     let tlShowScrubber = true;
     let tlShowLinks = true;
 
+    let arcScaleMode = "even"; // "even" | "linear"
+    let arcMinSpan = 0; // 0 | 100 | 500 | 1000
+    let arcSplitBackward = false;
+    let arcPinnedNodeId = null;
+
     // Graph / Map Instances
     let mainSim = null, mainZoom = null, mainNodeSel = null, mainLinkSel = null, mainLabelSel = null;
-    let mainMap = null, mainRouteLayer = null, mainMarkerLayer = null, mainMarkerLookup = new Map();
+    let mainMap = null, mainRouteLayer = null, mainMarkerLayer = null, mainCentroidLayer = null, mainMarkerLookup = new Map();
 
     function clean(v) { return v === undefined || v === null ? "" : String(v).trim(); }
 
@@ -2104,7 +2381,8 @@
       return {
         map: m,
         routes: L.layerGroup().addTo(m),
-        markers: L.layerGroup().addTo(m)
+        markers: L.layerGroup().addTo(m),
+        centroids: L.layerGroup().addTo(m)
       };
     }
 
@@ -2178,6 +2456,7 @@
     }
 
     function parseWorkbook(workbook, sourceName) {
+      stopTimelapse();
       document.getElementById("source-label").textContent = `DATA SOURCE: ${sourceName}`;
 
       const locSheet = workbook.SheetNames.find(n => n.toLowerCase() === "locations");
@@ -3141,6 +3420,8 @@
       if (tlJumpEl) {
         tlJumpEl.addEventListener("click", () => {
           if (!tlSelectedIds.includes(meta.id)) tlSelectedIds.unshift(meta.id);
+          tlSubTab = "swimlanes";
+          document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === "swimlanes"));
           switchTab("timeline");
         });
       }
@@ -3248,6 +3529,178 @@
         marker.addTo(markerLayer);
         markerLookup.set(loc.location, marker);
       });
+
+      renderEraCentroids(mainCentroidLayer, locations);
+    }
+
+    function renderEraCentroids(centroidLayer, locations) {
+      if (!centroidLayer) return;
+      centroidLayer.clearLayers();
+      const legendBox = document.getElementById("map-centroid-legend");
+
+      if (!showEraCentroids) {
+        if (legendBox) legendBox.classList.remove("visible");
+        return;
+      }
+
+      // Compute weighted geographic mean (lat, lng) per Era across currently visible mapped entities
+      const byEra = new Map();
+      locations.forEach(loc => {
+        (loc.entities || []).forEach(ent => {
+          const era = ent.era || loc.era || "Historical";
+          if (!byEra.has(era)) byEra.set(era, { era, latSum: 0, lngSum: 0, count: 0, cities: new Set() });
+          const bucket = byEra.get(era);
+          bucket.latSum += loc.lat;
+          bucket.lngSum += loc.lng;
+          bucket.count += 1;
+          bucket.cities.add(loc.location);
+        });
+      });
+
+      const centroids = Array.from(byEra.values())
+        .sort((a, b) => getEraRank(a.era) - getEraRank(b.era) || a.era.localeCompare(b.era))
+        .map((c, idx) => ({
+          step: idx + 1,
+          era: c.era,
+          lat: c.latSum / c.count,
+          lng: c.lngSum / c.count,
+          count: c.count,
+          cities: Array.from(c.cities)
+        }));
+
+      if (centroids.length === 0) {
+        if (legendBox) legendBox.classList.remove("visible");
+        return;
+      }
+
+      // Draw dashed center-of-gravity drift path between consecutive eras
+      if (centroids.length >= 2) {
+        const pathPts = centroids.map(c => [c.lat, c.lng]);
+        L.polyline(pathPts, {
+          color: "#0f172a",
+          weight: 2.8,
+          opacity: 0.82,
+          dashArray: "7 6"
+        }).addTo(centroidLayer);
+
+        // Directional arrowheads on each centroid jump
+        for (let i = 0; i < centroids.length - 1; i++) {
+          const a = centroids[i], b = centroids[i + 1];
+          const midLat = (a.lat + b.lat) / 2;
+          const midLng = (a.lng + b.lng) / 2;
+          const angle = Math.atan2(-(b.lat - a.lat), b.lng - a.lng) * (180 / Math.PI);
+          const arrowIcon = L.divIcon({
+            className: "",
+            iconSize: [12, 12],
+            iconAnchor: [6, 6],
+            html: `<svg width="12" height="12" viewBox="0 0 12 12" style="transform:rotate(${angle}deg);overflow:visible">
+              <path d="M2,1.5 L10.5,6 L2,10.5 L4.2,6 Z" fill="#0f172a" stroke="#ffffff" stroke-width="0.8" />
+            </svg>`
+          });
+          L.marker([midLat, midLng], { icon: arrowIcon, interactive: false }).addTo(centroidLayer);
+        }
+      }
+
+      // Place numbered diamond/badge markers at each era centroid
+      centroids.forEach(c => {
+        const col = ERA_COLORS[c.era] || "#0f172a";
+        const shortEra = c.era
+          .replace("Classical Indian Math", "Indian Math")
+          .replace("Islamicate Golden Age", "Islamicate")
+          .replace("Medieval Scholastic & Andalusi", "Medieval")
+          .replace("Scientific Revolution", "Sci. Rev.")
+          .replace("19th c. Modernity", "19th c.")
+          .replace("Early–Mid 20th c.", "Early 20th c.");
+
+        const pinIcon = L.divIcon({
+          className: "",
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+          html: `<div style="width:22px;height:22px;border-radius:50%;background:${col};color:#ffffff;border:2.5px solid #0f172a;box-shadow:0 2px 6px rgba(15,23,42,0.35);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800">${c.step}</div>`
+        });
+
+        const mk = L.marker([c.lat, c.lng], { icon: pinIcon, zIndexOffset: 500 });
+        mk.bindTooltip(`${c.step}. ${shortEra}`, {
+          permanent: true,
+          direction: "top",
+          offset: [0, -12],
+          className: "centroid-label-tooltip"
+        });
+        mk.bindPopup(`
+          <div class="popup-title">Centroid ${c.step}: ${c.era}</div>
+          <div class="popup-coords">Mean Coordinates: ${formatCoords(c.lat, c.lng)}</div>
+          <div class="popup-entities"><strong>${c.count} active entit${c.count === 1 ? "y" : "ies"}</strong> across ${c.cities.length} hub${c.cities.length === 1 ? "" : "s"} (${c.cities.slice(0, 6).join(", ")}${c.cities.length > 6 ? "…" : ""})</div>
+          <div class="popup-notes" style="font-style:italic;color:#475569">Reflexivity note: This center of gravity reflects which thinkers are coded in the current workbook and filters&mdash;not an objective &ldquo;relocation of reason.&rdquo;</div>
+        `, { maxWidth: 300 });
+        mk.addTo(centroidLayer);
+      });
+
+      if (legendBox) {
+        const trail = centroids.map(c => {
+          const shortEra = c.era
+            .replace("Classical Indian Math", "Indian Math")
+            .replace("Islamicate Golden Age", "Islamicate")
+            .replace("Medieval Scholastic & Andalusi", "Medieval")
+            .replace("Scientific Revolution", "Sci. Rev.")
+            .replace("19th c. Modernity", "19th c.")
+            .replace("Early–Mid 20th c.", "Early 20th c.");
+          return `<span style="white-space:nowrap"><strong>${c.step}.</strong> ${shortEra}</span>`;
+        }).join(" &rarr; ");
+        legendBox.innerHTML = `
+          <div style="font-weight:700;color:#0f172a;margin-bottom:3px">Era Centroid Drift (${centroids.length} era${centroids.length === 1 ? "" : "s"})</div>
+          <div style="margin-bottom:4px">${trail}</div>
+          <div style="font-size:10.5px;color:#64748b;font-style:italic">Mean coordinates of active coded entities per era&mdash;reflects dataset scope, not a single &ldquo;center of reason.&rdquo;</div>
+        `;
+        legendBox.classList.add("visible");
+      }
+    }
+
+    function stopTimelapse() {
+      if (timelapseTimer !== null) {
+        clearTimeout(timelapseTimer);
+        timelapseTimer = null;
+      }
+      const btn = document.getElementById("timelapse-play-btn");
+      if (btn) {
+        btn.classList.remove("playing");
+        btn.innerHTML = "&#x25B6; Play";
+      }
+    }
+
+    function startTimelapse() {
+      const slider = document.getElementById("era-slider");
+      const minVal = parseInt(slider.min, 10);
+      const maxVal = parseInt(slider.max, 10);
+      if (maxYearFilter >= maxVal) {
+        maxYearFilter = minVal;
+        slider.value = minVal;
+        renderAll();
+      }
+      const btn = document.getElementById("timelapse-play-btn");
+      if (btn) {
+        btn.classList.add("playing");
+        btn.innerHTML = "&#x23F8; Pause";
+      }
+
+      function tick() {
+        const isForceNet = activeTab === "network" && networkLayoutMode === "full";
+        const yearStep = isForceNet ? 40 : 20;
+        const baseDelay = isForceNet ? 360 : 150;
+        const delay = Math.max(35, Math.round(baseDelay / timelapseSpeed));
+
+        const nextYear = Math.min(maxVal, maxYearFilter + yearStep);
+        maxYearFilter = nextYear;
+        slider.value = nextYear;
+        renderAll();
+
+        if (nextYear >= maxVal) {
+          stopTimelapse();
+          return;
+        }
+        timelapseTimer = setTimeout(tick, delay);
+      }
+
+      timelapseTimer = setTimeout(tick, Math.max(40, Math.round(180 / timelapseSpeed)));
     }
 
     function fitMapToVisible(mapObj, locations) {
@@ -3754,6 +4207,484 @@
     }
 
     // =========================================================================
+    // TEMPORAL ARC DIAGRAM ("LONG-RANGE ECHOES")
+    // =========================================================================
+    function renderTemporalArcs(nodes, edges) {
+      const pane = document.getElementById("tl-arcs-pane");
+
+      // Order active entities chronologically along the baseline
+      const orderedNodes = [...nodes].sort((a, b) => a.year - b.year || a.startYear - b.startYear || a.id.localeCompare(b.id));
+      const nodeById = new Map(orderedNodes.map(n => [n.id, n]));
+
+      // Enrich edges with anchor-year span & direction
+      const allEnriched = [];
+      edges.forEach(e => {
+        const fn = nodeById.get(e.from);
+        const tn = nodeById.get(e.to);
+        if (!fn || !tn) return;
+        const span = yearSpanDiff(fn.year, tn.year);
+        const isBackward = tn.year < fn.year;
+        allEnriched.push({ ...e, fn, tn, span, isBackward });
+      });
+
+      const displayedArcs = allEnriched.filter(e => e.span >= arcMinSpan);
+
+      // Validate pinned node still exists
+      if (arcPinnedNodeId && !nodeById.has(arcPinnedNodeId)) {
+        arcPinnedNodeId = null;
+      }
+
+      // Compute KPIs from allEnriched (for consistent threshold button counts) and displayedArcs
+      const cntAll = allEnriched.length;
+      const cnt100 = allEnriched.filter(e => e.span >= 100).length;
+      const cnt500 = allEnriched.filter(e => e.span >= 500).length;
+      const cnt1000 = allEnriched.filter(e => e.span >= 1000).length;
+
+      const sortedSpans = displayedArcs.map(e => e.span).sort((a, b) => a - b);
+      const medSpan = sortedSpans.length
+        ? (sortedSpans.length % 2 === 1
+            ? sortedSpans[(sortedSpans.length - 1) / 2]
+            : Math.round((sortedSpans[sortedSpans.length / 2 - 1] + sortedSpans[sortedSpans.length / 2]) / 2))
+        : 0;
+      const longestEdge = displayedArcs.length
+        ? [...displayedArcs].sort((a, b) => b.span - a.span)[0]
+        : null;
+
+      pane.innerHTML = `
+        <div class="card-box" style="max-width:1180px">
+          <h3>Temporal Arc Diagram: &ldquo;Long-Range Echoes&rdquo;</h3>
+          <p class="card-subtitle">Places every filtered entity along one flat chronological timeline and arches every connection overhead, colored by relationship type. Higher arches reveal multi-century leaps across eras, contrasting with tight local clusters inside early modern Europe and the Islamicate Golden Age.</p>
+
+          <div class="sankey-kpi-row">
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${orderedNodes.length}</div>
+              <div class="sankey-kpi-lbl">Entities on Timeline</div>
+            </div>
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${displayedArcs.length}</div>
+              <div class="sankey-kpi-lbl">Displayed Arcs</div>
+            </div>
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${medSpan.toLocaleString()} yrs</div>
+              <div class="sankey-kpi-lbl">Median Temporal Span</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #2563eb">
+              <div class="sankey-kpi-val" style="color:#1d4ed8">${longestEdge ? longestEdge.span.toLocaleString() + " yrs" : "&mdash;"}</div>
+              <div class="sankey-kpi-lbl">${longestEdge ? `${longestEdge.from} &rarr; ${longestEdge.to}` : "Longest Leap"}</div>
+            </div>
+          </div>
+
+          <div class="arcs-controls">
+            <div class="arcs-controls-left">
+              <div class="seg-toggle" id="arc-scale-toggle" title="Switch baseline spacing">
+                <button type="button" class="seg-btn${arcScaleMode === "even" ? " active" : ""}" data-ascale="even">Evenly Spaced</button>
+                <button type="button" class="seg-btn${arcScaleMode === "linear" ? " active" : ""}" data-ascale="linear">Strict Calendar Time</button>
+              </div>
+              <div class="seg-toggle" id="arc-span-toggle" title="Filter arcs by minimum years jumped">
+                <button type="button" class="seg-btn${arcMinSpan === 0 ? " active" : ""}" data-aspan="0">All (${cntAll})</button>
+                <button type="button" class="seg-btn${arcMinSpan === 100 ? " active" : ""}" data-aspan="100">100+ yrs (${cnt100})</button>
+                <button type="button" class="seg-btn${arcMinSpan === 500 ? " active" : ""}" data-aspan="500">500+ yrs (${cnt500})</button>
+                <button type="button" class="seg-btn${arcMinSpan === 1000 ? " active" : ""}" data-aspan="1000">1,000+ yrs (${cnt1000})</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+                <input type="checkbox" id="arc-split-bwd" ${arcSplitBackward ? "checked" : ""} /> Backward reaches below axis
+              </label>
+            </div>
+            <div class="arcs-controls-right">
+              <span style="font-size:11.5px;color:#64748b">Click a dot to pin &bull; Double-click for Ego-Network</span>
+              ${arcPinnedNodeId ? '<button type="button" class="mini-reset" id="arc-clear-pin">Clear pin</button>' : ""}
+            </div>
+          </div>
+
+          <div class="sankey-legend">
+            ${Object.entries(REL_COLORS).map(([cat, col]) =>
+              `<span class="sankey-legend-item"><span class="sankey-swatch" style="background:${col};${cat === "Critique" ? "border-bottom:2px dashed #fff" : ""}"></span>${cat}</span>`
+            ).join("")}
+          </div>
+
+          <div id="arcs-svg-wrap"><svg id="arcs-svg"></svg></div>
+        </div>
+        <div class="sankey-detail-box" id="arcs-detail-box" style="max-width:1180px"></div>
+      `;
+
+      // Bind controls
+      pane.querySelectorAll("#arc-scale-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          arcScaleMode = btn.dataset.ascale;
+          renderTemporalArcs(nodes, edges);
+        });
+      });
+
+      pane.querySelectorAll("#arc-span-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          arcMinSpan = parseInt(btn.dataset.aspan, 10) || 0;
+          renderTemporalArcs(nodes, edges);
+        });
+      });
+
+      const splitBwdEl = document.getElementById("arc-split-bwd");
+      if (splitBwdEl) {
+        splitBwdEl.addEventListener("change", (e) => {
+          arcSplitBackward = e.target.checked;
+          renderTemporalArcs(nodes, edges);
+        });
+      }
+
+      const clearPinBtn = document.getElementById("arc-clear-pin");
+      if (clearPinBtn) {
+        clearPinBtn.addEventListener("click", () => {
+          arcPinnedNodeId = null;
+          renderTemporalArcs(nodes, edges);
+        });
+      }
+
+      const svg = d3.select("#arcs-svg");
+      const wrap = document.getElementById("arcs-svg-wrap");
+      const totalW = Math.max(820, (wrap.clientWidth || 920) - 4);
+
+      if (orderedNodes.length === 0) {
+        svg.attr("width", totalW).attr("height", 150)
+          .append("text").attr("x", totalW / 2).attr("y", 78)
+          .attr("text-anchor", "middle").attr("fill", "#64748b").attr("font-size", "13px")
+          .text("No entities match the current filters.");
+        document.getElementById("arcs-detail-box").innerHTML = "";
+        return;
+      }
+
+      const margin = { top: 24, right: 34, bottom: arcSplitBackward ? 54 : 112, left: 34 };
+      const innerW = totalW - margin.left - margin.right;
+      const maxAboveH = arcSplitBackward ? 255 : 310;
+      const maxBelowH = arcSplitBackward ? 165 : 0;
+      const baselineY = margin.top + maxAboveH;
+      const totalH = baselineY + maxBelowH + margin.bottom;
+
+      svg.attr("width", totalW).attr("height", totalH);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},0)`);
+
+      // Compute X coordinate for every node along the chronological baseline
+      const xById = new Map();
+      if (arcScaleMode === "even" || orderedNodes.length === 1) {
+        const step = orderedNodes.length > 1 ? innerW / (orderedNodes.length - 1) : 0;
+        orderedNodes.forEach((n, i) => {
+          xById.set(n.id, orderedNodes.length > 1 ? i * step : innerW / 2);
+        });
+      } else {
+        const minYr = Math.min(...orderedNodes.map(n => n.year));
+        const maxYr = Math.max(...orderedNodes.map(n => n.year));
+        const linScale = d3.scaleLinear()
+          .domain([minYr, maxYr === minYr ? minYr + 10 : maxYr])
+          .range([0, innerW]);
+        orderedNodes.forEach(n => xById.set(n.id, linScale(n.year)));
+
+        // Subtle calendar year grid ticks in Strict Calendar Time mode
+        const ticks = linScale.ticks(Math.min(10, Math.max(4, Math.floor(innerW / 95))));
+        ticks.forEach(t => {
+          const tx = linScale(t);
+          g.append("line")
+            .attr("x1", tx).attr("x2", tx)
+            .attr("y1", margin.top).attr("y2", baselineY + (arcSplitBackward ? maxBelowH : 8))
+            .attr("stroke", "#f1f5f9").attr("stroke-width", 1);
+          g.append("text")
+            .attr("x", tx).attr("y", baselineY + (arcSplitBackward ? maxBelowH + 22 : 24))
+            .attr("text-anchor", "middle").attr("font-size", "10px").attr("fill", "#94a3b8")
+            .text(formatShortYear(t));
+        });
+      }
+
+      // Draw baseline
+      g.append("line")
+        .attr("x1", 0).attr("x2", innerW)
+        .attr("y1", baselineY).attr("y2", baselineY)
+        .attr("stroke", "#cbd5e1").attr("stroke-width", 1.5);
+
+      // Draw subtle Era Span brackets underneath in Evenly Spaced mode (and when not splitting below)
+      if (arcScaleMode === "even" && !arcSplitBackward) {
+        const eraRanges = [];
+        orderedNodes.forEach(n => {
+          const x = xById.get(n.id);
+          const last = eraRanges[eraRanges.length - 1];
+          if (!last || last.era !== n.era) {
+            eraRanges.push({ era: n.era, x0: x, x1: x, count: 1 });
+          } else {
+            last.x1 = x;
+            last.count += 1;
+          }
+        });
+        const bandY = baselineY + 86;
+        eraRanges.forEach(er => {
+          const col = ERA_COLORS[er.era] || "#475569";
+          const bw = Math.max(4, er.x1 - er.x0);
+          g.append("rect")
+            .attr("x", er.x0 - 2).attr("y", bandY)
+            .attr("width", bw + 4).attr("height", 5).attr("rx", 2.5)
+            .attr("fill", col).attr("opacity", 0.8);
+          if (bw >= 44) {
+            const shortEra = er.era
+              .replace("Classical Indian Math", "Indian Math")
+              .replace("Islamicate Golden Age", "Islamicate")
+              .replace("Medieval Scholastic & Andalusi", "Medieval")
+              .replace("Scientific Revolution", "Sci. Rev.")
+              .replace("19th c. Modernity", "19th c.")
+              .replace("Early–Mid 20th c.", "20th c.");
+            g.append("text")
+              .attr("x", (er.x0 + er.x1) / 2).attr("y", bandY + 17)
+              .attr("text-anchor", "middle").attr("font-size", "9.5px").attr("font-weight", "600")
+              .attr("fill", "#64748b")
+              .text(shortEra);
+          }
+        });
+      }
+
+      if (arcSplitBackward) {
+        g.append("text").attr("x", 0).attr("y", margin.top + 10)
+          .attr("font-size", "10px").attr("font-weight", "700").attr("fill", "#0f766e")
+          .text("▲ FORWARD LINEAGE & TRANSMISSION");
+        g.append("text").attr("x", 0).attr("y", baselineY + maxBelowH - 4)
+          .attr("font-size", "10px").attr("font-weight", "700").attr("fill", "#dc2626")
+          .text("▼ BACKWARD REACHES / CRITIQUES OF EARLIER THINKERS");
+      }
+
+      const arcLayer = g.append("g");
+      const dotLayer = g.append("g");
+      const labelLayer = g.append("g");
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+
+      // Draw arcs (shorter arcs first so tall long-range arches remain crisp and selectable)
+      const sortedArcs = [...displayedArcs].sort((a, b) => a.span - b.span);
+      const arcEls = [];
+
+      sortedArcs.forEach(e => {
+        const x1 = xById.get(e.from);
+        const x2 = xById.get(e.to);
+        if (x1 === undefined || x2 === undefined || Math.abs(x2 - x1) < 1) return;
+
+        const leftX = Math.min(x1, x2);
+        const rightX = Math.max(x1, x2);
+        const rx = (rightX - leftX) / 2;
+        const goBelow = arcSplitBackward && e.isBackward;
+        const maxH = goBelow ? (maxBelowH - 12) : (maxAboveH - 10);
+        // Smooth elliptical height: preserves semicircular shape while keeping long leaps cleanly inside bounds
+        const ry = Math.min(maxH, Math.max(12, Math.pow(rx, 0.92) * 0.88));
+        const sweep = goBelow ? 0 : 1;
+        const dPath = `M${leftX},${baselineY} A${rx},${ry} 0 0,${sweep} ${rightX},${baselineY}`;
+        const col = REL_COLORS[e.category] || "#475569";
+
+        const pathEl = arcLayer.append("path")
+          .attr("d", dPath)
+          .attr("fill", "none")
+          .attr("stroke", col)
+          .attr("stroke-width", e.span >= 1000 ? 1.8 : 1.35)
+          .attr("stroke-dasharray", e.category === "Critique" ? "4 3" : null)
+          .style("cursor", "pointer")
+          .on("mouseenter", () => {
+            applyArcHighlight({ edgeIdx: e.idx });
+            edgeTooltip.innerHTML = `
+              <strong>${e.from} &rarr; ${e.to}</strong><br/>
+              <span style="color:#fbbf24">${e.span.toLocaleString()}-year span</span> &bull; ${e.displayDate}<br/>
+              <span style="color:#93c5fd">${e.category}</span>: ${e.relationship}
+            `;
+            edgeTooltip.style.display = "block";
+          })
+          .on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          })
+          .on("mouseleave", () => {
+            edgeTooltip.style.display = "none";
+            applyArcHighlight(null);
+          })
+          .on("click", (ev) => {
+            ev.stopPropagation();
+            arcPinnedNodeId = e.from;
+            renderTemporalArcs(nodes, edges);
+          });
+
+        arcEls.push({ e, el: pathEl });
+      });
+
+      // Pick non-overlapping landmark labels for the default un-hovered state
+      const labeledIds = new Set();
+      if (orderedNodes.length <= 34) {
+        orderedNodes.forEach(n => labeledIds.add(n.id));
+      } else {
+        const byImportance = [...orderedNodes].sort((a, b) => (b.degree || 0) - (a.degree || 0));
+        const occupiedXs = [];
+        const minLabelDist = 36;
+        if (arcPinnedNodeId && xById.has(arcPinnedNodeId)) {
+          labeledIds.add(arcPinnedNodeId);
+          occupiedXs.push(xById.get(arcPinnedNodeId));
+        }
+        byImportance.forEach(n => {
+          const nx = xById.get(n.id);
+          if (occupiedXs.every(ox => Math.abs(ox - nx) >= minLabelDist)) {
+            labeledIds.add(n.id);
+            occupiedXs.push(nx);
+          }
+        });
+      }
+
+      const dotEls = new Map();
+      const lblEls = new Map();
+
+      orderedNodes.forEach(n => {
+        const nx = xById.get(n.id);
+        const col = ERA_COLORS[n.era] || "#334155";
+        const r = Math.min(8, 3.8 + (n.degree || 1) * 0.32);
+        const isPinned = n.id === arcPinnedNodeId;
+
+        const circle = dotLayer.append("circle")
+          .attr("cx", nx).attr("cy", baselineY)
+          .attr("r", isPinned ? r + 2.2 : r)
+          .attr("fill", col)
+          .attr("stroke", isPinned ? "#0f172a" : "#ffffff")
+          .attr("stroke-width", isPinned ? 2.2 : 1.3)
+          .style("cursor", "pointer")
+          .on("mouseenter", () => {
+            applyArcHighlight({ nodeId: n.id });
+            const cnt = displayedArcs.filter(e => e.from === n.id || e.to === n.id).length;
+            edgeTooltip.innerHTML = `
+              <strong>${n.id}</strong> (${n.dates || formatYear(n.year)})<br/>
+              <span style="color:#93c5fd">${n.era}</span>${n.location ? " &bull; " + n.location : ""}<br/>
+              <span style="color:#fbbf24">${cnt} visible arc${cnt === 1 ? "" : "s"}</span> &bull; Click to pin / Double-click for Ego
+            `;
+            edgeTooltip.style.display = "block";
+          })
+          .on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          })
+          .on("mouseleave", () => {
+            edgeTooltip.style.display = "none";
+            applyArcHighlight(null);
+          })
+          .on("click", (ev) => {
+            ev.stopPropagation();
+            arcPinnedNodeId = arcPinnedNodeId === n.id ? null : n.id;
+            renderTemporalArcs(nodes, edges);
+          })
+          .on("dblclick", (ev) => {
+            ev.stopPropagation();
+            focusEgoOn(n.id);
+          });
+
+        dotEls.set(n.id, circle);
+
+        if (!arcSplitBackward) {
+          const txt = labelLayer.append("text")
+            .attr("x", nx).attr("y", baselineY + 13)
+            .attr("transform", `rotate(-42, ${nx}, ${baselineY + 13})`)
+            .attr("text-anchor", "end")
+            .attr("font-size", isPinned ? "10.5px" : "9.5px")
+            .attr("font-weight", isPinned ? "700" : "600")
+            .attr("fill", isPinned ? "#0f172a" : "#334155")
+            .style("pointer-events", "none")
+            .style("display", labeledIds.has(n.id) ? "block" : "none")
+            .text(n.id.length > 18 ? n.id.slice(0, 16) + "…" : n.id);
+          lblEls.set(n.id, txt);
+        }
+      });
+
+      function applyArcHighlight(hoverTarget) {
+        const activeNode = hoverTarget && hoverTarget.nodeId ? hoverTarget.nodeId : (!hoverTarget ? arcPinnedNodeId : null);
+        const activeEdge = hoverTarget && hoverTarget.edgeIdx !== undefined ? hoverTarget.edgeIdx : null;
+
+        if (!activeNode && activeEdge === null) {
+          const baseOp = displayedArcs.length > 90 ? 0.36 : 0.56;
+          arcEls.forEach(({ e, el }) => {
+            el.attr("opacity", e.span >= 1000 ? Math.min(0.78, baseOp + 0.24) : baseOp)
+              .attr("stroke-width", e.span >= 1000 ? 1.8 : 1.35);
+          });
+          dotEls.forEach(c => c.attr("opacity", 1));
+          lblEls.forEach((t, id) => t.style("display", labeledIds.has(id) ? "block" : "none").attr("opacity", 1));
+          return;
+        }
+
+        const focusNodes = new Set();
+        if (activeNode) focusNodes.add(activeNode);
+
+        arcEls.forEach(({ e, el }) => {
+          const hit = activeEdge !== null ? (e.idx === activeEdge) : (e.from === activeNode || e.to === activeNode);
+          if (hit) { focusNodes.add(e.from); focusNodes.add(e.to); }
+          el.attr("opacity", hit ? 0.95 : 0.05)
+            .attr("stroke-width", hit ? 2.6 : 1.0);
+        });
+
+        dotEls.forEach((c, id) => c.attr("opacity", focusNodes.has(id) ? 1 : 0.16));
+        lblEls.forEach((t, id) => {
+          const show = focusNodes.has(id);
+          t.style("display", show ? "block" : "none").attr("opacity", show ? 1 : 0);
+        });
+      }
+
+      applyArcHighlight(null);
+
+      // Render Bottom Detail Table (Pinned Thinker OR Longest Cross-Century Echoes)
+      const detailBox = document.getElementById("arcs-detail-box");
+      if (arcPinnedNodeId) {
+        const pinnedEdges = displayedArcs
+          .filter(e => e.from === arcPinnedNodeId || e.to === arcPinnedNodeId)
+          .sort((a, b) => b.span - a.span);
+        const pMeta = nodeById.get(arcPinnedNodeId);
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">Temporal Arcs for ${arcPinnedNodeId} (${pinnedEdges.length})</h3>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="button" class="btn btn-primary" id="arc-open-ego" style="padding:4px 10px;font-size:11.5px">Open in Focus Ego</button>
+              <button type="button" class="mini-reset" id="arc-detail-clear">Show Longest Echoes</button>
+            </div>
+          </div>
+          <p class="card-subtitle" style="margin-bottom:8px">${pMeta ? `${pMeta.dates || formatYear(pMeta.year)} &bull; ${pMeta.era}${pMeta.location ? " &bull; " + pMeta.location : ""}` : ""}</p>
+          <table class="flow-table">
+            <thead><tr><th>From</th><th>To</th><th>Temporal Span</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+            <tbody>
+              ${pinnedEdges.map(e => `<tr>
+                <td><strong>${e.from}</strong> <span style="color:#64748b;font-size:11px">(${formatShortYear(e.fn.year)})</span></td>
+                <td><strong>${e.to}</strong> <span style="color:#64748b;font-size:11px">(${formatShortYear(e.tn.year)})</span></td>
+                <td><strong>${e.span.toLocaleString()} yrs</strong>${e.isBackward ? ' <span class="pill" style="background:#fee2e2;color:#dc2626;border-color:#fecaca">Backward</span>' : ""}</td>
+                <td>${e.relationship}</td>
+                <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+        document.getElementById("arc-open-ego").addEventListener("click", () => focusEgoOn(arcPinnedNodeId));
+        document.getElementById("arc-detail-clear").addEventListener("click", () => {
+          arcPinnedNodeId = null;
+          renderTemporalArcs(nodes, edges);
+        });
+      } else {
+        const topLeaps = [...displayedArcs].sort((a, b) => b.span - a.span).slice(0, 15);
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">Longest Cross-Century Echoes (Top ${topLeaps.length})</h3>
+            <span style="font-size:11.5px;color:#64748b">Click any row to pin that thinker&rsquo;s arcs on the diagram</span>
+          </div>
+          <table class="flow-table">
+            <thead><tr><th>From</th><th>To</th><th>Temporal Span</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+            <tbody>
+              ${topLeaps.map(e => `<tr class="arc-leap-row" data-node="${e.from.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                <td><strong>${e.from}</strong> <span style="color:#64748b;font-size:11px">(${formatShortYear(e.fn.year)})</span></td>
+                <td><strong>${e.to}</strong> <span style="color:#64748b;font-size:11px">(${formatShortYear(e.tn.year)})</span></td>
+                <td><strong>${e.span.toLocaleString()} yrs</strong>${e.isBackward ? ' <span class="pill" style="background:#fee2e2;color:#dc2626;border-color:#fecaca">Backward</span>' : ""}</td>
+                <td>${e.relationship}</td>
+                <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+        detailBox.querySelectorAll(".arc-leap-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            arcPinnedNodeId = tr.dataset.node;
+            renderTemporalArcs(nodes, edges);
+          });
+        });
+      }
+    }
+
+    // =========================================================================
     // SIDEBAR TABLE
     // =========================================================================
     function renderSidebar(edges, locations) {
@@ -4045,6 +4976,8 @@
             </div>
           </div>
         `;
+      } else if (brokersSubTab === "polemic") {
+        renderPolemicScatter(nodes, edges, container);
       } else if (brokersSubTab === "routes") {
         container.innerHTML = `
           <div class="card-box" style="max-width:1120px">
@@ -4091,6 +5024,457 @@
       }
     }
 
+    function renderPolemicScatter(nodes, edges, container) {
+      // Compute per-entity critique and non-critique metrics
+      const statsMap = new Map();
+      nodes.forEach(n => {
+        statsMap.set(n.id, {
+          ...n,
+          critRec: 0,
+          critSent: 0,
+          critTot: 0,
+          nonCritIn: 0,
+          nonCritOut: 0,
+          nonCritTot: 0,
+          totalDeg: 0,
+          critShare: 0,
+          edges: []
+        });
+      });
+
+      let totalCritEdges = 0;
+      edges.forEach(e => {
+        const s = statsMap.get(e.from);
+        const t = statsMap.get(e.to);
+        if (e.category === "Critique") {
+          totalCritEdges += 1;
+          if (s) { s.critSent += 1; s.critTot += 1; s.totalDeg += 1; s.edges.push(e); }
+          if (t) { t.critRec += 1; t.critTot += 1; t.totalDeg += 1; t.edges.push(e); }
+        } else {
+          if (s) { s.nonCritOut += 1; s.nonCritTot += 1; s.totalDeg += 1; s.edges.push(e); }
+          if (t) { t.nonCritIn += 1; t.nonCritTot += 1; t.totalDeg += 1; t.edges.push(e); }
+        }
+      });
+
+      const allStats = Array.from(statsMap.values()).map(d => ({
+        ...d,
+        critShare: d.totalDeg > 0 ? Math.round((d.critTot / d.totalDeg) * 100) : 0
+      }));
+
+      const critInvolved = allStats.filter(d => d.critTot > 0);
+      const zeroCritCount = allStats.length - critInvolved.length;
+      const critPct = edges.length > 0 ? ((totalCritEdges / edges.length) * 100).toFixed(1) : "0.0";
+
+      const topTarget = [...allStats].sort((a, b) => b.critRec - a.critRec || b.totalDeg - a.totalDeg)[0] || null;
+      const topCritic = [...allStats].sort((a, b) => b.critSent - a.critSent || b.totalDeg - a.totalDeg)[0] || null;
+
+      // Determine visible points based on mode & checkbox
+      const visiblePoints = (polemicAxisMode === "critique" && !polemicIncludeZero)
+        ? critInvolved
+        : allStats;
+
+      if (polemicSelectedNodeId && !statsMap.has(polemicSelectedNodeId)) {
+        polemicSelectedNodeId = null;
+      }
+
+      const modeTitle = polemicAxisMode === "critique"
+        ? "Critiques Received vs. Critiques Sent"
+        : "Lineage &amp; Transmission vs. Total Critique";
+
+      const modeSub = polemicAxisMode === "critique"
+        ? "Separates <strong>canonical targets</strong> (bottom-right, frequently overturned or refuted) from <strong>active polemicists</strong> (top-left, frequently challenging others) and dual-role hubs (top-right). Bubble size reflects total connections; color marks historical era."
+        : "Compares <strong>non-critique connections</strong> (Lineage, Transmission, Translation) on the horizontal axis against <strong>total critique connections</strong> on the vertical axis—showing which icons anchor consensus lineage (e.g., Plato, Montesquieu) versus conflict-driven debates (e.g., Aristotle, Descartes, Hobbes).";
+
+      container.innerHTML = `
+        <div class="card-box" style="max-width:1160px">
+          <h3>Polemic Profile: ${modeTitle}</h3>
+          <p class="card-subtitle">${modeSub}</p>
+
+          <div class="sankey-kpi-row">
+            <div class="sankey-kpi" style="border-left:3px solid #dc2626">
+              <div class="sankey-kpi-val" style="color:#dc2626">${totalCritEdges} <span style="font-size:12px;font-weight:600;color:#64748b">(${critPct}%)</span></div>
+              <div class="sankey-kpi-lbl">Critique Edges</div>
+            </div>
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${critInvolved.length} <span style="font-size:12px;font-weight:600;color:#64748b">/ ${allStats.length}</span></div>
+              <div class="sankey-kpi-lbl">Critique-Involved Entities</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #d97706">
+              <div class="sankey-kpi-val" style="color:#b45309">${topTarget && topTarget.critRec > 0 ? topTarget.id : "&mdash;"}</div>
+              <div class="sankey-kpi-lbl">${topTarget && topTarget.critRec > 0 ? `Top Target (${topTarget.critRec} critiques received)` : "Top Target"}</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #2563eb">
+              <div class="sankey-kpi-val" style="color:#1d4ed8">${topCritic && topCritic.critSent > 0 ? topCritic.id : "&mdash;"}</div>
+              <div class="sankey-kpi-lbl">${topCritic && topCritic.critSent > 0 ? `Top Critic (${topCritic.critSent} critiques sent)` : "Top Critic"}</div>
+            </div>
+          </div>
+
+          <div class="sankey-controls">
+            <div class="sankey-controls-left">
+              <div class="seg-toggle" id="polemic-mode-toggle" title="Switch scatter plot axes">
+                <button type="button" class="seg-btn${polemicAxisMode === "critique" ? " active" : ""}" data-pmode="critique">Critiques Received vs. Sent</button>
+                <button type="button" class="seg-btn${polemicAxisMode === "lineage" ? " active" : ""}" data-pmode="lineage">Lineage vs. Critique</button>
+              </div>
+              ${polemicAxisMode === "critique" ? `
+                <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+                  <input type="checkbox" id="polemic-zero-chk" ${polemicIncludeZero ? "checked" : ""} /> Include ${zeroCritCount} zero-critique entities
+                </label>` : ""}
+            </div>
+            <div class="sankey-controls-right">
+              <span style="font-size:11.5px;color:#64748b">Click a dot to inspect critiques &bull; Double-click for Focus Ego</span>
+              ${polemicSelectedNodeId ? '<button type="button" class="mini-reset" id="polemic-clear-sel">Clear selection</button>' : ""}
+            </div>
+          </div>
+
+          <div id="polemic-svg-wrap"><svg id="polemic-svg"></svg></div>
+        </div>
+        <div class="sankey-detail-box" id="polemic-detail-box" style="max-width:1160px"></div>
+      `;
+
+      // Bind controls
+      container.querySelectorAll("#polemic-mode-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          polemicAxisMode = btn.dataset.pmode;
+          renderPolemicScatter(nodes, edges, container);
+        });
+      });
+
+      const zeroChk = document.getElementById("polemic-zero-chk");
+      if (zeroChk) {
+        zeroChk.addEventListener("change", (e) => {
+          polemicIncludeZero = e.target.checked;
+          renderPolemicScatter(nodes, edges, container);
+        });
+      }
+
+      const clearBtn = document.getElementById("polemic-clear-sel");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          polemicSelectedNodeId = null;
+          renderPolemicScatter(nodes, edges, container);
+        });
+      }
+
+      const svg = d3.select("#polemic-svg");
+      const wrap = document.getElementById("polemic-svg-wrap");
+      const totalW = Math.max(660, (wrap.clientWidth || 840) - 4);
+      const totalH = 445;
+
+      if (visiblePoints.length === 0) {
+        svg.attr("width", totalW).attr("height", 150)
+          .append("text").attr("x", totalW / 2).attr("y", 78)
+          .attr("text-anchor", "middle").attr("fill", "#64748b").attr("font-size", "13px")
+          .text("No critique connections found in the current filter view. Enable Critique in the sidebar or widen the era slider.");
+        document.getElementById("polemic-detail-box").innerHTML = "";
+        return;
+      }
+
+      const margin = { top: 28, right: 34, bottom: 52, left: 60 };
+      const innerW = totalW - margin.left - margin.right;
+      const innerH = totalH - margin.top - margin.bottom;
+
+      svg.attr("width", totalW).attr("height", totalH);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const getXVal = (d) => polemicAxisMode === "critique" ? d.critRec : d.nonCritTot;
+      const getYVal = (d) => polemicAxisMode === "critique" ? d.critSent : d.critTot;
+
+      const maxX = Math.max(4, ...visiblePoints.map(getXVal));
+      const maxY = Math.max(4, ...visiblePoints.map(getYVal));
+      const xScale = d3.scaleLinear().domain([-0.6, maxX + 0.8]).range([0, innerW]);
+      const yScale = d3.scaleLinear().domain([-0.6, maxY + 0.8]).range([innerH, 0]);
+
+      // Integer gridlines
+      const xStep = maxX > 14 ? 2 : 1;
+      const yStep = maxY > 12 ? 2 : 1;
+      for (let x = 0; x <= maxX; x += xStep) {
+        const px = xScale(x);
+        g.append("line")
+          .attr("x1", px).attr("x2", px).attr("y1", 0).attr("y2", innerH)
+          .attr("stroke", x === 0 ? "#cbd5e1" : "#f1f5f9").attr("stroke-width", x === 0 ? 1.2 : 1);
+        g.append("text")
+          .attr("x", px).attr("y", innerH + 18)
+          .attr("text-anchor", "middle").attr("font-size", "11px").attr("fill", "#64748b")
+          .text(x);
+      }
+      for (let y = 0; y <= maxY; y += yStep) {
+        const py = yScale(y);
+        g.append("line")
+          .attr("x1", 0).attr("x2", innerW).attr("y1", py).attr("y2", py)
+          .attr("stroke", y === 0 ? "#cbd5e1" : "#f1f5f9").attr("stroke-width", y === 0 ? 1.2 : 1);
+        g.append("text")
+          .attr("x", -10).attr("y", py + 4)
+          .attr("text-anchor", "end").attr("font-size", "11px").attr("fill", "#64748b")
+          .text(y);
+      }
+
+      // Outer frame & axes titles
+      g.append("rect")
+        .attr("x", 0).attr("y", 0).attr("width", innerW).attr("height", innerH)
+        .attr("fill", "none").attr("stroke", "#cbd5e1").attr("stroke-width", 1);
+
+      g.append("text")
+        .attr("x", innerW / 2).attr("y", innerH + 40)
+        .attr("text-anchor", "middle").attr("font-size", "12px").attr("font-weight", "600").attr("fill", "#334155")
+        .text(polemicAxisMode === "critique" ? "Critiques Received (Others Refuting / Challenging This Thinker)" : "Non-Critique Connections (Lineage, Transmission & Synthesis)");
+
+      g.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerH / 2).attr("y", -42)
+        .attr("text-anchor", "middle").attr("font-size", "12px").attr("font-weight", "600").attr("fill", "#334155")
+        .text(polemicAxisMode === "critique" ? "Critiques Sent (Challenging Others)" : "Total Critique Connections (Received + Sent)");
+
+      // Diagonal balance line (y = x)
+      const diagMax = Math.min(maxX + 0.5, maxY + 0.5);
+      g.append("line")
+        .attr("x1", xScale(0)).attr("y1", yScale(0))
+        .attr("x2", xScale(diagMax)).attr("y2", yScale(diagMax))
+        .attr("stroke", "#cbd5e1").attr("stroke-width", 1.3).attr("stroke-dasharray", "5 4");
+
+      // Subtle sociological role quadrant labels
+      if (polemicAxisMode === "critique") {
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", 12).attr("y", 18)
+          .text("Active Polemicists (Net Critics)");
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", innerW - 12).attr("y", 18).attr("text-anchor", "end")
+          .text("Dual-Role Polemical Hubs");
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", innerW - 12).attr("y", innerH - 10).attr("text-anchor", "end")
+          .text("Canonical Targets (Frequently Critiqued)");
+      } else {
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", 12).attr("y", 18)
+          .text("Critique-Dominated Figures");
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", innerW - 12).attr("y", 18).attr("text-anchor", "end")
+          .text("High-Centrality Canonical Icons");
+        g.append("text").attr("class", "polemic-quadrant-label").attr("x", innerW - 12).attr("y", innerH - 10).attr("text-anchor", "end")
+          .text("Consensus / Lineage Anchors");
+      }
+
+      // Deterministic sunflower micro-offset for colliding integer coordinates so every entity is visible
+      const coordGroups = new Map();
+      visiblePoints.forEach(d => {
+        const key = `${getXVal(d)},${getYVal(d)}`;
+        if (!coordGroups.has(key)) coordGroups.set(key, []);
+        coordGroups.get(key).push(d);
+      });
+
+      const plotted = [];
+      coordGroups.forEach(grp => {
+        grp.sort((a, b) => b.totalDeg - a.totalDeg || a.id.localeCompare(b.id));
+        const count = grp.length;
+        grp.forEach((d, idx) => {
+          const basePx = xScale(getXVal(d));
+          const basePy = yScale(getYVal(d));
+          let ox = 0, oy = 0;
+          if (count > 1) {
+            const angle = idx * 2.3999632297; // golden angle radians
+            const rad = Math.min(20, 6.5 + Math.sqrt(idx) * 5.2);
+            ox = Math.cos(angle) * rad;
+            oy = Math.sin(angle) * rad;
+          }
+          const r = Math.min(15, 5 + Math.sqrt(d.totalDeg) * 2.1);
+          plotted.push({
+            ...d,
+            px: Math.max(10, Math.min(innerW - 10, basePx + ox)),
+            py: Math.max(10, Math.min(innerH - 10, basePy + oy)),
+            r
+          });
+        });
+      });
+
+      // Pick non-overlapping landmark labels (prioritize high critique + high total degree)
+      const labelPriority = [...plotted].sort((a, b) =>
+        (b.id === polemicSelectedNodeId ? 1000 : 0) - (a.id === polemicSelectedNodeId ? 1000 : 0) ||
+        (b.critTot * 2 + b.totalDeg) - (a.critTot * 2 + a.totalDeg)
+      );
+      const labeledIds = new Set();
+      const placedBoxes = [];
+      labelPriority.forEach(p => {
+        if (p.critTot === 0 && p.nonCritTot < 5 && p.id !== polemicSelectedNodeId) return;
+        const approxW = Math.min(115, p.id.length * 6.4 + 8);
+        const lx = p.px + p.r + 5;
+        const ly = p.py + 3;
+        const flipped = lx + approxW > innerW - 4;
+        const bx0 = flipped ? (p.px - p.r - 5 - approxW) : lx;
+        const bx1 = bx0 + approxW;
+        const by0 = ly - 10;
+        const by1 = ly + 4;
+        const overlaps = placedBoxes.some(b => !(bx1 < b.x0 || bx0 > b.x1 || by1 < b.y0 || by0 > b.y1));
+        if (!overlaps || p.id === polemicSelectedNodeId) {
+          labeledIds.add(p.id);
+          placedBoxes.push({ x0: bx0, x1: bx1, y0: by0, y1: by1 });
+          p.lblFlipped = flipped;
+        }
+      });
+
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+      const dotLayer = g.append("g");
+      const lblLayer = g.append("g");
+
+      // Draw bubbles (smaller first so prominent figures sit cleanly on top)
+      const drawPlotted = [...plotted].sort((a, b) => a.totalDeg - b.totalDeg);
+      drawPlotted.forEach(p => {
+        const col = ERA_COLORS[p.era] || "#475569";
+        const isSel = p.id === polemicSelectedNodeId;
+
+        dotLayer.append("circle")
+          .attr("cx", p.px).attr("cy", p.py)
+          .attr("r", isSel ? p.r + 2.5 : p.r)
+          .attr("fill", col)
+          .attr("fill-opacity", polemicSelectedNodeId ? (isSel ? 0.96 : 0.35) : 0.82)
+          .attr("stroke", isSel ? "#0f172a" : "#ffffff")
+          .attr("stroke-width", isSel ? 2.4 : 1.4)
+          .style("cursor", "pointer")
+          .on("mouseenter", function() {
+            d3.select(this).attr("fill-opacity", 1).attr("stroke", "#0f172a").attr("stroke-width", 2.2);
+            edgeTooltip.innerHTML = `
+              <strong>${p.id}</strong> (${p.dates || formatYear(p.year)})<br/>
+              <span style="color:#93c5fd">${p.era}</span>${p.location ? " &bull; " + p.location : ""}<br/>
+              <span style="color:#fca5a5">Critiques Received: ${p.critRec} &bull; Sent: ${p.critSent}</span><br/>
+              <span style="color:#cbd5e1;font-size:10.5px">Lineage/Trans: ${p.nonCritTot} &bull; Conflict Share: ${p.critShare}%</span>
+            `;
+            edgeTooltip.style.display = "block";
+          })
+          .on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          })
+          .on("mouseleave", function() {
+            edgeTooltip.style.display = "none";
+            d3.select(this)
+              .attr("fill-opacity", polemicSelectedNodeId ? (isSel ? 0.96 : 0.35) : 0.82)
+              .attr("stroke", isSel ? "#0f172a" : "#ffffff")
+              .attr("stroke-width", isSel ? 2.4 : 1.4);
+          })
+          .on("click", (ev) => {
+            ev.stopPropagation();
+            polemicSelectedNodeId = polemicSelectedNodeId === p.id ? null : p.id;
+            renderPolemicScatter(nodes, edges, container);
+          })
+          .on("dblclick", (ev) => {
+            ev.stopPropagation();
+            focusEgoOn(p.id);
+          });
+
+        if (labeledIds.has(p.id)) {
+          lblLayer.append("text")
+            .attr("class", "node-label")
+            .attr("x", p.lblFlipped ? p.px - p.r - 5 : p.px + p.r + 5)
+            .attr("y", p.py + 3.5)
+            .attr("text-anchor", p.lblFlipped ? "end" : "start")
+            .style("font-size", isSel ? "11.5px" : "10px")
+            .style("font-weight", isSel ? "700" : "600")
+            .text(p.id);
+        }
+      });
+
+      // Render Bottom Detail Box (Pinned Thinker Critiques OR Top Polemic Leaderboard)
+      const detailBox = document.getElementById("polemic-detail-box");
+      if (polemicSelectedNodeId && statsMap.has(polemicSelectedNodeId)) {
+        const sel = statsMap.get(polemicSelectedNodeId);
+        const critLinks = sel.edges.filter(e => e.category === "Critique").sort((a, b) => a.year - b.year);
+        const nonCritLinks = sel.edges.filter(e => e.category !== "Critique").sort((a, b) => a.year - b.year);
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">Polemic Profile: ${sel.id} (${sel.critRec} critiques received &bull; ${sel.critSent} sent &bull; ${sel.nonCritTot} non-critique)</h3>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="button" class="btn btn-primary" id="polemic-open-ego" style="padding:4px 10px;font-size:11.5px">Open in Focus Ego</button>
+              <button type="button" class="mini-reset" id="polemic-detail-clear">Show Polemic Leaderboard</button>
+            </div>
+          </div>
+          <p class="card-subtitle" style="margin-bottom:10px">${sel.dates || formatYear(sel.year)} &bull; ${sel.era}${sel.location ? " &bull; " + sel.location : ""}</p>
+          ${critLinks.length > 0 ? `
+            <h4 style="font-size:12px;color:#dc2626;margin-bottom:6px">Critique Exchanges (${critLinks.length})</h4>
+            <table class="flow-table" style="margin-bottom:14px">
+              <thead><tr><th>Role</th><th>Counterpart</th><th>Relationship</th><th>Date</th></tr></thead>
+              <tbody>
+                ${critLinks.map(e => {
+                  const isSender = e.from === sel.id;
+                  const other = isSender ? e.to : e.from;
+                  const roleBadge = isSender
+                    ? '<span class="pill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">Critiqued &rarr;</span>'
+                    : '<span class="pill" style="background:#fee2e2;color:#dc2626;border-color:#fecaca">&larr; Critiqued by</span>';
+                  return `<tr class="polemic-jump-row" data-node="${other.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                    <td>${roleBadge}</td>
+                    <td><strong>${other}</strong></td>
+                    <td>${e.relationship}</td>
+                    <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>` : `<p style="font-size:12px;color:#64748b;margin-bottom:12px">No Critique edges coded for ${sel.id} in the current filter.</p>`}
+          ${nonCritLinks.length > 0 ? `
+            <h4 style="font-size:12px;color:#334155;margin-bottom:6px">Lineage, Transmission &amp; Synthesis (${nonCritLinks.length})</h4>
+            <table class="flow-table">
+              <thead><tr><th>Direction</th><th>Counterpart</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+              <tbody>
+                ${nonCritLinks.map(e => {
+                  const isSender = e.from === sel.id;
+                  const other = isSender ? e.to : e.from;
+                  return `<tr class="polemic-jump-row" data-node="${other.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                    <td>${isSender ? "&rarr; Outgoing" : "&larr; Incoming"}</td>
+                    <td><strong>${other}</strong></td>
+                    <td>${e.relationship}</td>
+                    <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                    <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>` : ""}
+        `;
+        document.getElementById("polemic-open-ego").addEventListener("click", () => focusEgoOn(sel.id));
+        document.getElementById("polemic-detail-clear").addEventListener("click", () => {
+          polemicSelectedNodeId = null;
+          renderPolemicScatter(nodes, edges, container);
+        });
+        detailBox.querySelectorAll(".polemic-jump-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            polemicSelectedNodeId = tr.dataset.node;
+            renderPolemicScatter(nodes, edges, container);
+          });
+        });
+      } else {
+        const ranked = [...allStats]
+          .filter(d => polemicAxisMode === "lineage" ? d.totalDeg > 0 : d.critTot > 0)
+          .sort((a, b) => b.critTot - a.critTot || b.totalDeg - a.totalDeg)
+          .slice(0, 18);
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">Most Polemically Active Entities (Top ${ranked.length})</h3>
+            <span style="font-size:11.5px;color:#64748b">Click any row to pin that thinker on the scatter plot &amp; view their debates</span>
+          </div>
+          <table class="flow-table">
+            <thead><tr><th>Entity</th><th>Era</th><th>Role</th><th>Critiques Rec.</th><th>Critiques Sent</th><th>Lineage / Trans.</th><th>Conflict Share</th></tr></thead>
+            <tbody>
+              ${ranked.map(d => {
+                let roleTxt = "Consensus / Lineage";
+                let roleCol = "#475569";
+                if (d.critRec >= 2 && d.critSent >= 2) { roleTxt = "Dual-Role Hub"; roleCol = "#7c3aed"; }
+                else if (d.critRec > d.critSent) { roleTxt = "Canonical Target"; roleCol = "#dc2626"; }
+                else if (d.critSent > d.critRec) { roleTxt = "Active Critic"; roleCol = "#2563eb"; }
+                else if (d.critTot > 0) { roleTxt = "Balanced Debate"; roleCol = "#0d9488"; }
+                return `<tr class="polemic-rank-row" data-node="${d.id.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                  <td><strong>${d.id}</strong></td>
+                  <td style="color:#64748b">${d.era}</td>
+                  <td><span class="pill" style="background:${roleCol}15;color:${roleCol};border-color:${roleCol}44">${roleTxt}</span></td>
+                  <td><strong>${d.critRec}</strong></td>
+                  <td><strong>${d.critSent}</strong></td>
+                  <td>${d.nonCritTot}</td>
+                  <td>${d.critShare}%</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+        detailBox.querySelectorAll(".polemic-rank-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            polemicSelectedNodeId = tr.dataset.node;
+            renderPolemicScatter(nodes, edges, container);
+          });
+        });
+      }
+    }
+
     // =========================================================================
     // ERA ANALYSIS (OVERVIEW BREAKDOWN + CROSS-ERA ALLUVIAL / SANKEY FLOW)
     // =========================================================================
@@ -4105,6 +5489,10 @@
       const container = document.getElementById("eras-container");
       if (erasSubTab === "sankey") {
         renderEraSankey(nodes, edges, container);
+        return;
+      }
+      if (erasSubTab === "fields") {
+        renderDisciplinaryFlows(nodes, edges, container);
         return;
       }
 
@@ -4143,12 +5531,109 @@
           </div>`;
       }).join("");
 
+      // Compute Temporal Lag Histogram (Edge Year - Source Node Anchor Year)
+      const LAG_BINS = [
+        { label: "Contemporary (<= 0 yrs)", min: -99999, max: 0, color: "#0d9488" },
+        { label: "1–25 yrs (Immediate)", min: 1, max: 25, color: "#0284c7" },
+        { label: "26–75 yrs (Next Generation)", min: 26, max: 75, color: "#2563eb" },
+        { label: "76–150 yrs (1 Century)", min: 76, max: 150, color: "#4f46e5" },
+        { label: "151–300 yrs (2–3 Centuries)", min: 151, max: 300, color: "#7c3aed" },
+        { label: "301–600 yrs (Long Revival)", min: 301, max: 600, color: "#9333ea" },
+        { label: "601–1,200 yrs (Cross-Epoch)", min: 601, max: 1200, color: "#be185d" },
+        { label: "1,200+ yrs (Millennial Echo)", min: 1201, max: 99999, color: "#dc2626" }
+      ];
+
+      const lagRecords = [];
+      edges.forEach(e => {
+        const fMeta = nodeMetadata.get(e.from);
+        if (!fMeta) return;
+        const lag = e.year - fMeta.year;
+        lagRecords.push({ ...e, lag, sourceYear: fMeta.year });
+      });
+
+      const sortedLags = lagRecords.map(r => r.lag).sort((a, b) => a - b);
+      const qVal = (arr, q) => {
+        if (!arr.length) return 0;
+        const pos = (arr.length - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        return arr[base + 1] !== undefined
+          ? Math.round(arr[base] + rest * (arr[base + 1] - arr[base]))
+          : arr[base];
+      };
+      const lagQ25 = qVal(sortedLags, 0.25);
+      const lagMed = qVal(sortedLags, 0.5);
+      const lagQ75 = qVal(sortedLags, 0.75);
+      const lagMean = sortedLags.length
+        ? Math.round(sortedLags.reduce((a, b) => a + b, 0) / sortedLags.length)
+        : 0;
+
+      const lagBinData = LAG_BINS.map((b, idx) => {
+        const items = lagRecords.filter(r => r.lag >= b.min && r.lag <= b.max).sort((a, b2) => b2.lag - a.lag);
+        return { ...b, idx, count: items.length, items };
+      });
+      const maxLagCount = Math.max(1, ...lagBinData.map(b => b.count));
+
+      if (lagSelectedBinIdx !== null && (!lagBinData[lagSelectedBinIdx] || lagBinData[lagSelectedBinIdx].count === 0)) {
+        lagSelectedBinIdx = null;
+      }
+
+      const lagBarsHtml = lagBinData.map(b => {
+        const pct = Math.round((b.count / maxLagCount) * 100);
+        const share = lagRecords.length ? ((b.count / lagRecords.length) * 100).toFixed(0) : "0";
+        const isSel = lagSelectedBinIdx === b.idx;
+        return `
+          <div class="lag-bar-row${isSel ? " selected" : ""}" data-lagidx="${b.idx}">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+              <strong>${b.label}</strong>
+              <span style="color:#64748b">${b.count} (${share}%)</span>
+            </div>
+            <div style="background:#e2e8f0;height:11px;border-radius:6px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${b.color};border-radius:6px;transition:width 0.25s"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      let lagDrawerHtml = "";
+      if (lagSelectedBinIdx !== null) {
+        const chosen = lagBinData[lagSelectedBinIdx];
+        lagDrawerHtml = `
+          <div class="lag-drawer">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong style="font-size:12px;color:#0f172a">${chosen.label} &mdash; ${chosen.count} link${chosen.count === 1 ? "" : "s"}</strong>
+              <button type="button" class="mini-reset" id="lag-drawer-close">Close</button>
+            </div>
+            <table class="flow-table" style="font-size:11.5px">
+              <thead><tr><th>From &rarr; To</th><th>Lag</th><th>Relationship</th><th>Date</th></tr></thead>
+              <tbody>
+                ${chosen.items.map(r => `<tr class="lag-edge-row" data-node="${r.from.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                  <td><strong>${r.from}</strong> &rarr; ${r.to}</td>
+                  <td style="white-space:nowrap;font-weight:600;color:${chosen.color}">${r.lag.toLocaleString()} yrs</td>
+                  <td>${r.relationship}</td>
+                  <td style="white-space:nowrap;color:#64748b">${r.displayDate}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
       container.innerHTML = `
         <div class="panel-grid">
           <div class="card-box">
             <h3>Chronological Distribution of Connections</h3>
             <p class="card-subtitle">Active chronological periods in the current view. Pre-configured post-1960 slots activate automatically when newer Excel rows are uploaded.</p>
             ${makeBars(edgeBins, maxE, "connection", () => "#1e293b")}
+          </div>
+          <div class="card-box">
+            <h3>Temporal Lag Histogram (&ldquo;Half-Life of Engagement&rdquo;)</h3>
+            <p class="card-subtitle">Distribution of <code>Edge Year &minus; Source Anchor Year</code> across filtered links. Click any bar to inspect connections in that lag bracket.</p>
+            <div class="lag-stats-strip">
+              <span class="pill" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">Median: ${lagMed.toLocaleString()} yrs</span>
+              <span class="pill">Middle 50%: ${lagQ25.toLocaleString()}&ndash;${lagQ75.toLocaleString()} yrs</span>
+              <span class="pill">Mean: ${lagMean.toLocaleString()} yrs</span>
+            </div>
+            ${lagBarsHtml}
+            ${lagDrawerHtml}
           </div>
           <div class="card-box">
             <h3>Disciplinary Fields Across Active Entities</h3>
@@ -4162,6 +5647,39 @@
           </div>
         </div>
       `;
+
+      // Bind interactive click & hover on Temporal Lag bars
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+      container.querySelectorAll(".lag-bar-row").forEach(rowEl => {
+        const idx = parseInt(rowEl.dataset.lagidx, 10);
+        const b = lagBinData[idx];
+        rowEl.addEventListener("mouseenter", () => {
+          const sample = b.items.slice(0, 3).map(r => `${r.from} &rarr; ${r.to} (${r.lag} yrs)`).join("<br/>") || "No links in this bracket";
+          edgeTooltip.innerHTML = `<strong>${b.label}</strong><br/><span style="color:#fbbf24">${b.count} connection${b.count === 1 ? "" : "s"}</span><div style="margin-top:4px;color:#93c5fd;font-size:10.5px">${sample}</div>`;
+          edgeTooltip.style.display = "block";
+        });
+        rowEl.addEventListener("mousemove", (ev) => {
+          edgeTooltip.style.left = (ev.clientX + 14) + "px";
+          edgeTooltip.style.top = (ev.clientY - 14) + "px";
+        });
+        rowEl.addEventListener("mouseleave", () => { edgeTooltip.style.display = "none"; });
+        rowEl.addEventListener("click", () => {
+          edgeTooltip.style.display = "none";
+          lagSelectedBinIdx = lagSelectedBinIdx === idx ? null : idx;
+          renderEraAnalysis(nodes, edges, locations);
+        });
+      });
+
+      const lagClose = document.getElementById("lag-drawer-close");
+      if (lagClose) {
+        lagClose.addEventListener("click", () => {
+          lagSelectedBinIdx = null;
+          renderEraAnalysis(nodes, edges, locations);
+        });
+      }
+      container.querySelectorAll(".lag-edge-row").forEach(tr => {
+        tr.addEventListener("click", () => focusEgoOn(tr.dataset.node));
+      });
     }
 
     function renderEraSankey(nodes, edges, container) {
@@ -4651,6 +6169,531 @@
       }
     }
 
+    function renderDisciplinaryFlows(nodes, edges, container) {
+      const FIELD_LIST = Object.keys(FIELD_COLORS);
+      const SHORT_FIELD = {
+        "Philosopher": "Philosopher",
+        "Theologian": "Theologian",
+        "Mathematician": "Mathematician",
+        "Astronomer": "Astronomer",
+        "Natural Philosophy & Physics": "Nat. Phil. & Physics",
+        "Medicine & Biology": "Med. & Biology",
+        "Political Theorist": "Political Theorist",
+        "Economist": "Economist",
+        "Sociologist": "Sociologist"
+      };
+
+      // Enrich filtered edges with primary fields + shared-tag check
+      const enriched = [];
+      edges.forEach(e => {
+        const fMeta = nodeMetadata.get(e.from);
+        const tMeta = nodeMetadata.get(e.to);
+        if (!fMeta || !tMeta) return;
+        const fFields = (fMeta.fields || []).filter(f => FIELD_COLORS[f]);
+        const tFields = (tMeta.fields || []).filter(f => FIELD_COLORS[f]);
+        if (fFields.length === 0 || tFields.length === 0) return;
+        const fromField = fFields[0];
+        const toField = tFields[0];
+        const tSet = new Set(tFields);
+        const sharedTags = fFields.filter(f => tSet.has(f));
+        const isStrictLeap = sharedTags.length === 0;
+        const isCrossPrimary = fromField !== toField;
+        const pairUndir = [fromField, toField].sort().join("|||");
+        const pairDir = `${fromField}|||${toField}`;
+        enriched.push({
+          ...e,
+          fromField,
+          toField,
+          fFields,
+          tFields,
+          sharedTags,
+          isStrictLeap,
+          isCrossPrimary,
+          pairUndir,
+          pairDir
+        });
+      });
+
+      const totalCount = enriched.length;
+      const crossPrimaryCount = enriched.filter(e => e.isCrossPrimary).length;
+      const strictLeapCount = enriched.filter(e => e.isStrictLeap).length;
+      const crossPct = totalCount > 0 ? ((crossPrimaryCount / totalCount) * 100).toFixed(1) : "0.0";
+
+      // Strongest cross-primary bridge
+      const crossPairCounts = new Map();
+      enriched.filter(e => e.isCrossPrimary).forEach(e => {
+        crossPairCounts.set(e.pairUndir, (crossPairCounts.get(e.pairUndir) || 0) + 1);
+      });
+      const topCrossEntry = Array.from(crossPairCounts.entries()).sort((a, b) => b[1] - a[1])[0] || null;
+      const topCrossLabel = topCrossEntry
+        ? topCrossEntry[0].split("|||").map(f => SHORT_FIELD[f] || f).join(" &harr; ")
+        : "None";
+
+      const visibleEdges = enriched.filter(e => {
+        if (discScopeFilter === "cross") return e.isCrossPrimary;
+        if (discScopeFilter === "strict") return e.isStrictLeap;
+        return true;
+      });
+
+      // Active fields present in visibleEdges
+      const activeFieldSet = new Set();
+      visibleEdges.forEach(e => { activeFieldSet.add(e.fromField); activeFieldSet.add(e.toField); });
+      const activeFieldsOrdered = FIELD_LIST.filter(f => activeFieldSet.has(f));
+
+      // Validate pinned selection still makes sense
+      if (discSelectedKey) {
+        if (discSelectedKey.startsWith("fld:")) {
+          if (!activeFieldSet.has(discSelectedKey.slice(4))) discSelectedKey = null;
+        } else if (discSelectedKey.startsWith("dir:")) {
+          const k = discSelectedKey.slice(4);
+          if (!visibleEdges.some(e => e.pairDir === k)) discSelectedKey = null;
+        } else if (discSelectedKey.startsWith("und:")) {
+          const k = discSelectedKey.slice(4);
+          if (!visibleEdges.some(e => e.pairUndir === k)) discSelectedKey = null;
+        } else {
+          discSelectedKey = null;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="card-box" style="max-width:1160px">
+          <h3>Disciplinary Flow: ${discVizMode === "chord" ? "Chord Diagram" : "9&times;9 Directed Heatmap"}</h3>
+          <p class="card-subtitle">Maps how intellectual connections bridge your 9 substantive disciplinary fields using each entity&rsquo;s <strong>Primary Field</strong>—and flags <strong>Strict Cross-Field Leaps</strong> where two connected thinkers share <em>zero</em> disciplinary tags (such as <em>Thomas Malthus &rarr; Darwin</em> or <em>Galileo &rarr; Hobbes</em>).</p>
+
+          <div class="sankey-kpi-row">
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${totalCount}</div>
+              <div class="sankey-kpi-lbl">Filtered Connections</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #4f46e5">
+              <div class="sankey-kpi-val" style="color:#4338ca">${crossPrimaryCount} <span style="font-size:12px;font-weight:600;color:#64748b">(${crossPct}%)</span></div>
+              <div class="sankey-kpi-lbl">Cross-Primary-Field Links</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #be185d">
+              <div class="sankey-kpi-val" style="color:#be185d">${strictLeapCount}</div>
+              <div class="sankey-kpi-lbl">Zero-Shared-Tag Leaps</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #0d9488">
+              <div class="sankey-kpi-val" style="color:#0f766e">${topCrossEntry ? topCrossEntry[1] + " links" : "&mdash;"}</div>
+              <div class="sankey-kpi-lbl">${topCrossLabel}</div>
+            </div>
+          </div>
+
+          <div class="sankey-controls">
+            <div class="sankey-controls-left">
+              <div class="seg-toggle" id="disc-mode-toggle" title="Switch visualization style">
+                <button type="button" class="seg-btn${discVizMode === "chord" ? " active" : ""}" data-dmode="chord">Chord Diagram</button>
+                <button type="button" class="seg-btn${discVizMode === "heatmap" ? " active" : ""}" data-dmode="heatmap">9&times;9 Heatmap</button>
+              </div>
+              <div class="seg-toggle" id="disc-scope-toggle" title="Filter disciplinary flow scope">
+                <button type="button" class="seg-btn${discScopeFilter === "all" ? " active" : ""}" data-dscope="all">All Links (${totalCount})</button>
+                <button type="button" class="seg-btn${discScopeFilter === "cross" ? " active" : ""}" data-dscope="cross">Cross-Field Only (${crossPrimaryCount})</button>
+                <button type="button" class="seg-btn${discScopeFilter === "strict" ? " active" : ""}" data-dscope="strict">Zero-Shared-Tag Leaps (${strictLeapCount})</button>
+              </div>
+            </div>
+            <div class="sankey-controls-right">
+              <span style="font-size:11.5px;color:#64748b">Click any ${discVizMode === "chord" ? "arc or chord" : "cell or field header"} to inspect links below</span>
+              ${discSelectedKey ? '<button type="button" class="mini-reset" id="disc-clear-sel">Clear selection</button>' : ""}
+            </div>
+          </div>
+
+          <div id="disc-viz-wrap"></div>
+        </div>
+        <div class="sankey-detail-box" id="disc-detail-box" style="max-width:1160px"></div>
+      `;
+
+      // Bind controls
+      container.querySelectorAll("#disc-mode-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          discVizMode = btn.dataset.dmode;
+          discSelectedKey = null;
+          renderDisciplinaryFlows(nodes, edges, container);
+        });
+      });
+
+      container.querySelectorAll("#disc-scope-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          discScopeFilter = btn.dataset.dscope;
+          discSelectedKey = null;
+          renderDisciplinaryFlows(nodes, edges, container);
+        });
+      });
+
+      const clearBtn = document.getElementById("disc-clear-sel");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          discSelectedKey = null;
+          renderDisciplinaryFlows(nodes, edges, container);
+        });
+      }
+
+      const vizWrap = document.getElementById("disc-viz-wrap");
+      const detailBox = document.getElementById("disc-detail-box");
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+
+      if (visibleEdges.length === 0 || activeFieldsOrdered.length === 0) {
+        vizWrap.innerHTML = `<div style="padding:40px 20px;color:#64748b;font-size:13px">No disciplinary connections match the current filter selection.</div>`;
+        detailBox.innerHTML = `<span style="font-size:12px;color:#64748b">Widen the era slider or switch scope to <strong>All Links</strong> to inspect disciplinary flows.</span>`;
+        return;
+      }
+
+      // Build directed matrix over activeFieldsOrdered
+      const fieldIdx = new Map(activeFieldsOrdered.map((f, i) => [f, i]));
+      const nF = activeFieldsOrdered.length;
+      const dirMatrix = Array.from({ length: nF }, () => Array(nF).fill(0));
+      const dirEdgeLookup = new Map();
+      const undirEdgeLookup = new Map();
+
+      visibleEdges.forEach(e => {
+        const i = fieldIdx.get(e.fromField);
+        const j = fieldIdx.get(e.toField);
+        dirMatrix[i][j] += 1;
+        if (!dirEdgeLookup.has(e.pairDir)) dirEdgeLookup.set(e.pairDir, []);
+        dirEdgeLookup.get(e.pairDir).push(e);
+        if (!undirEdgeLookup.has(e.pairUndir)) undirEdgeLookup.set(e.pairUndir, []);
+        undirEdgeLookup.get(e.pairUndir).push(e);
+      });
+
+      if (discVizMode === "chord") {
+        const wrapW = Math.max(540, Math.min(760, (vizWrap.clientWidth || 700) - 8));
+        const svgH = Math.min(540, Math.max(440, wrapW * 0.72));
+        const outerR = Math.min(wrapW * 0.31, svgH * 0.39);
+        const innerR = outerR - 18;
+
+        const svg = d3.select(vizWrap).append("svg")
+          .attr("width", wrapW)
+          .attr("height", svgH);
+
+        const g = svg.append("g")
+          .attr("transform", `translate(${wrapW / 2},${svgH / 2})`);
+
+        const chordGen = d3.chord()
+          .padAngle(0.05)
+          .sortSubgroups(d3.descending)
+          .sortChords(d3.descending);
+
+        const chords = chordGen(dirMatrix);
+        const arcGen = d3.arc().innerRadius(innerR).outerRadius(outerR);
+        const ribbonGen = d3.ribbon().radius(innerR - 2);
+
+        const ribbonLayer = g.append("g");
+        const groupLayer = g.append("g");
+
+        const ribbonEls = [];
+        const groupEls = [];
+
+        function chordMatches(c, key) {
+          if (!key) return true;
+          const fa = activeFieldsOrdered[c.source.index];
+          const fb = activeFieldsOrdered[c.target.index];
+          if (key.startsWith("fld:")) {
+            const targetFld = key.slice(4);
+            return fa === targetFld || fb === targetFld;
+          }
+          if (key.startsWith("und:")) {
+            return [fa, fb].sort().join("|||") === key.slice(4);
+          }
+          return false;
+        }
+
+        function applyChordVisual(hoverKey) {
+          const activeKey = hoverKey || discSelectedKey;
+          ribbonEls.forEach(({ c, el }) => {
+            if (!activeKey) {
+              const isSelf = c.source.index === c.target.index;
+              el.attr("fill-opacity", isSelf ? 0.32 : 0.56).attr("stroke-opacity", 0.35);
+            } else {
+              const hit = chordMatches(c, activeKey);
+              el.attr("fill-opacity", hit ? 0.85 : 0.06).attr("stroke-opacity", hit ? 0.9 : 0.05);
+            }
+          });
+          groupEls.forEach(({ field, el }) => {
+            if (!activeKey) {
+              el.attr("opacity", 1);
+            } else if (activeKey.startsWith("fld:")) {
+              el.attr("opacity", field === activeKey.slice(4) ? 1 : 0.35);
+            } else if (activeKey.startsWith("und:")) {
+              const parts = activeKey.slice(4).split("|||");
+              el.attr("opacity", parts.includes(field) ? 1 : 0.3);
+            }
+          });
+        }
+
+        // Draw chords (ribbons)
+        chords.forEach(c => {
+          const fa = activeFieldsOrdered[c.source.index];
+          const fb = activeFieldsOrdered[c.target.index];
+          const undKey = [fa, fb].sort().join("|||");
+          const selKey = "und:" + undKey;
+          const pairEdges = undirEdgeLookup.get(undKey) || [];
+          const aToB = dirMatrix[c.source.index][c.target.index];
+          const bToA = c.source.index === c.target.index ? 0 : dirMatrix[c.target.index][c.source.index];
+          const col = FIELD_COLORS[fa] || "#475569";
+
+          const rPath = ribbonLayer.append("path")
+            .attr("d", ribbonGen(c))
+            .attr("fill", col)
+            .attr("stroke", col)
+            .attr("stroke-width", 0.6)
+            .style("cursor", "pointer")
+            .on("mouseenter", () => {
+              applyChordVisual(selKey);
+              const dirDetail = fa === fb
+                ? `${aToB} intra-field link${aToB === 1 ? "" : "s"}`
+                : `${fa} &rarr; ${fb}: ${aToB} &bull; ${fb} &rarr; ${fa}: ${bToA}`;
+              const sample = pairEdges.slice(0, 3).map(e => `${e.from} &rarr; ${e.to}`).join(", ") + (pairEdges.length > 3 ? ` +${pairEdges.length - 3} more` : "");
+              edgeTooltip.innerHTML = `
+                <strong>${fa === fb ? fa + " (Internal)" : `${fa} &harr; ${fb}`}</strong><br/>
+                <span style="color:#fbbf24">${pairEdges.length} connection${pairEdges.length === 1 ? "" : "s"}</span><br/>
+                <span style="color:#cbd5e1;font-size:10.5px">${dirDetail}</span>
+                <div style="margin-top:4px;color:#93c5fd;font-size:10.5px">${sample}</div>
+              `;
+              edgeTooltip.style.display = "block";
+            })
+            .on("mousemove", (ev) => {
+              edgeTooltip.style.left = (ev.clientX + 14) + "px";
+              edgeTooltip.style.top = (ev.clientY - 14) + "px";
+            })
+            .on("mouseleave", () => {
+              edgeTooltip.style.display = "none";
+              applyChordVisual(null);
+            })
+            .on("click", (ev) => {
+              ev.stopPropagation();
+              discSelectedKey = discSelectedKey === selKey ? null : selKey;
+              renderDisciplinaryFlows(nodes, edges, container);
+            });
+
+          ribbonEls.push({ c, el: rPath });
+        });
+
+        // Draw outer disciplinary arcs + labels
+        chords.groups.forEach(grp => {
+          const field = activeFieldsOrdered[grp.index];
+          const col = FIELD_COLORS[field] || "#334155";
+          const selKey = "fld:" + field;
+          const isPinned = discSelectedKey === selKey;
+          const angle = (grp.startAngle + grp.endAngle) / 2;
+          const deg = (angle * 180) / Math.PI - 90;
+          const flip = angle > Math.PI;
+
+          // Unique connections touching this field
+          const touchCount = visibleEdges.filter(e => e.fromField === field || e.toField === field).length;
+
+          const gg = groupLayer.append("g").style("cursor", "pointer");
+          gg.append("path")
+            .attr("d", arcGen(grp))
+            .attr("fill", col)
+            .attr("stroke", isPinned ? "#0f172a" : "#ffffff")
+            .attr("stroke-width", isPinned ? 2.4 : 1.5);
+
+          gg.append("text")
+            .attr("dy", "0.35em")
+            .attr("transform", `rotate(${deg}) translate(${outerR + 10},0)${flip ? " rotate(180)" : ""}`)
+            .attr("text-anchor", flip ? "end" : "start")
+            .attr("font-size", isPinned ? "11.5px" : "11px")
+            .attr("font-weight", isPinned ? "700" : "600")
+            .attr("fill", "#0f172a")
+            .text(`${SHORT_FIELD[field] || field} (${touchCount})`);
+
+          gg.on("mouseenter", () => {
+            applyChordVisual(selKey);
+            const sent = dirMatrix[grp.index].reduce((a, b) => a + b, 0);
+            const rec = dirMatrix.reduce((a, row) => a + row[grp.index], 0);
+            edgeTooltip.innerHTML = `
+              <strong>${field}</strong><br/>
+              <span style="color:#fbbf24">${touchCount} visible connections</span><br/>
+              <span style="color:#cbd5e1;font-size:10.5px">${sent} outgoing &bull; ${rec} incoming</span>
+            `;
+            edgeTooltip.style.display = "block";
+          })
+          .on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          })
+          .on("mouseleave", () => {
+            edgeTooltip.style.display = "none";
+            applyChordVisual(null);
+          })
+          .on("click", (ev) => {
+            ev.stopPropagation();
+            discSelectedKey = discSelectedKey === selKey ? null : selKey;
+            renderDisciplinaryFlows(nodes, edges, container);
+          });
+
+          groupEls.push({ field, el: gg });
+        });
+
+        applyChordVisual(null);
+      } else {
+        // 9x9 Directed Heatmap (Row = Source Primary Field -> Column = Target Primary Field)
+        const maxCell = Math.max(1, ...dirMatrix.flat());
+        const table = document.createElement("table");
+        table.className = "heatmap-table";
+
+        let theadHtml = `<thead><tr><th style="background:#f8fafc;color:#64748b;font-size:10.5px">From &darr; / To &rarr;</th>`;
+        activeFieldsOrdered.forEach(f => {
+          const col = FIELD_COLORS[f] || "#334155";
+          theadHtml += `<th class="hm-col" data-fld="${f.replace(/"/g, "&quot;")}" title="Filter by ${f}">
+            <span class="dot" style="background:${col};display:block;margin:0 auto 4px"></span>${SHORT_FIELD[f] || f}
+          </th>`;
+        });
+        theadHtml += `<th style="background:#f8fafc;color:#475569;font-size:10.5px">Out</th></tr></thead>`;
+
+        let tbodyHtml = "<tbody>";
+        activeFieldsOrdered.forEach((rf, ri) => {
+          const rCol = FIELD_COLORS[rf] || "#334155";
+          const rowSum = dirMatrix[ri].reduce((a, b) => a + b, 0);
+          tbodyHtml += `<tr><th class="hm-row" data-fld="${rf.replace(/"/g, "&quot;")}" title="Filter by ${rf}">
+            <span class="dot" style="background:${rCol};margin-right:6px"></span>${SHORT_FIELD[rf] || rf}
+          </th>`;
+
+          activeFieldsOrdered.forEach((cf, ci) => {
+            const val = dirMatrix[ri][ci];
+            const isDiag = ri === ci;
+            const dKey = `dir:${rf}|||${cf}`;
+            const isSel = discSelectedKey === dKey;
+            if (val === 0) {
+              tbodyHtml += `<td class="hm-cell${isDiag ? " hm-diag" : ""}" style="background:#ffffff;color:#cbd5e1;cursor:default">&middot;</td>`;
+            } else {
+              // Sqrt intensity scaling so smaller cross-field bridges remain vivid beside Philosopher-Philosopher (49)
+              const t = Math.pow(val / maxCell, 0.55);
+              const bg = isDiag
+                ? d3.interpolateBlues(0.18 + t * 0.72)
+                : d3.interpolateYlOrRd(0.14 + t * 0.72);
+              const txtCol = t > 0.52 ? "#ffffff" : "#0f172a";
+              tbodyHtml += `<td class="hm-cell${isDiag ? " hm-diag" : ""}${isSel ? " hm-selected" : ""}" data-dkey="${dKey.replace(/"/g, "&quot;")}" style="background:${bg};color:${txtCol}">${val}</td>`;
+            }
+          });
+          tbodyHtml += `<td style="background:#f8fafc;font-weight:700;color:#334155">${rowSum}</td></tr>`;
+        });
+
+        // Column totals footer row
+        tbodyHtml += `<tr><th style="background:#f8fafc;text-align:right;color:#475569;font-size:10.5px">Incoming Total</th>`;
+        activeFieldsOrdered.forEach((cf, ci) => {
+          const colSum = dirMatrix.reduce((acc, row) => acc + row[ci], 0);
+          tbodyHtml += `<td style="background:#f8fafc;font-weight:700;color:#334155">${colSum}</td>`;
+        });
+        tbodyHtml += `<td style="background:#e2e8f0;font-weight:700;color:#0f172a">${visibleEdges.length}</td></tr></tbody>`;
+
+        table.innerHTML = theadHtml + tbodyHtml;
+        vizWrap.appendChild(table);
+
+        // Attach hover & click interactions to Heatmap cells & headers
+        table.querySelectorAll("td.hm-cell[data-dkey]").forEach(td => {
+          const dKey = td.dataset.dkey;
+          const rawKey = dKey.slice(4);
+          const [rf, cf] = rawKey.split("|||");
+          const cellEdges = dirEdgeLookup.get(rawKey) || [];
+          td.addEventListener("mouseenter", () => {
+            const sample = cellEdges.slice(0, 3).map(e => `${e.from} &rarr; ${e.to}`).join(", ") + (cellEdges.length > 3 ? ` +${cellEdges.length - 3} more` : "");
+            edgeTooltip.innerHTML = `
+              <strong>${rf} &rarr; ${cf}</strong><br/>
+              <span style="color:#fbbf24">${cellEdges.length} connection${cellEdges.length === 1 ? "" : "s"}</span>${rf === cf ? " (Same Primary Field)" : " (Cross-Field)"}<br/>
+              <div style="margin-top:4px;color:#93c5fd;font-size:10.5px">${sample}</div>
+            `;
+            edgeTooltip.style.display = "block";
+          });
+          td.addEventListener("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          });
+          td.addEventListener("mouseleave", () => { edgeTooltip.style.display = "none"; });
+          td.addEventListener("click", () => {
+            discSelectedKey = discSelectedKey === dKey ? null : dKey;
+            renderDisciplinaryFlows(nodes, edges, container);
+          });
+        });
+
+        table.querySelectorAll("th[data-fld]").forEach(th => {
+          th.addEventListener("click", () => {
+            const selKey = "fld:" + th.dataset.fld;
+            discSelectedKey = discSelectedKey === selKey ? null : selKey;
+            renderDisciplinaryFlows(nodes, edges, container);
+          });
+        });
+      }
+
+      // Render Drill-Down Detail Box
+      if (discSelectedKey) {
+        let matched = [];
+        let heading = "";
+        if (discSelectedKey.startsWith("fld:")) {
+          const fld = discSelectedKey.slice(4);
+          matched = visibleEdges.filter(e => e.fromField === fld || e.toField === fld);
+          heading = `All Connections Touching ${fld} (${matched.length})`;
+        } else if (discSelectedKey.startsWith("dir:")) {
+          const raw = discSelectedKey.slice(4);
+          const [fa, fb] = raw.split("|||");
+          matched = dirEdgeLookup.get(raw) || [];
+          heading = `${fa} &rarr; ${fb} (${matched.length} connection${matched.length === 1 ? "" : "s"})`;
+        } else if (discSelectedKey.startsWith("und:")) {
+          const raw = discSelectedKey.slice(4);
+          const [fa, fb] = raw.split("|||");
+          matched = undirEdgeLookup.get(raw) || [];
+          heading = fa === fb
+            ? `${fa} Internal Connections (${matched.length})`
+            : `${fa} &harr; ${fb} (${matched.length} connection${matched.length === 1 ? "" : "s"})`;
+        }
+        matched = [...matched].sort((a, b) => a.year - b.year);
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">${heading}</h3>
+            <button type="button" class="mini-reset" id="disc-detail-clear">Show Strict Cross-Field Leaps</button>
+          </div>
+          <p class="card-subtitle" style="margin-bottom:8px">Click any row to open that thinker in the Focused Ego-Network.</p>
+          <table class="flow-table">
+            <thead><tr><th>From (Primary Field)</th><th>To (Primary Field)</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+            <tbody>
+              ${matched.map(e => `<tr class="disc-edge-row" data-node="${e.from.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                <td><strong>${e.from}</strong> <span style="color:#64748b;font-size:11px">(${SHORT_FIELD[e.fromField] || e.fromField})</span></td>
+                <td><strong>${e.to}</strong> <span style="color:#64748b;font-size:11px">(${SHORT_FIELD[e.toField] || e.toField})</span></td>
+                <td>${e.relationship}${e.isStrictLeap ? ' <span class="pill" style="background:#fce7f3;color:#be185d;border-color:#fbcfe8">Zero Shared Tags</span>' : ""}</td>
+                <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+        document.getElementById("disc-detail-clear").addEventListener("click", () => {
+          discSelectedKey = null;
+          renderDisciplinaryFlows(nodes, edges, container);
+        });
+        detailBox.querySelectorAll(".disc-edge-row").forEach(tr => {
+          tr.addEventListener("click", () => focusEgoOn(tr.dataset.node));
+        });
+      } else {
+        const strictLeaps = visibleEdges.filter(e => e.isStrictLeap).sort((a, b) => a.year - b.year);
+        const listToShow = strictLeaps.length > 0 ? strictLeaps : visibleEdges.filter(e => e.isCrossPrimary).slice(0, 15);
+        const titleTxt = strictLeaps.length > 0
+          ? `Strict Cross-Field Leaps — Zero Shared Disciplinary Tags (${strictLeaps.length})`
+          : `Cross-Primary-Field Connections (${listToShow.length} shown)`;
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">${titleTxt}</h3>
+            <span style="font-size:11.5px;color:#64748b">Click any row to open that thinker in Focus Ego</span>
+          </div>
+          <table class="flow-table">
+            <thead><tr><th>From (All Tags)</th><th>To (All Tags)</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+            <tbody>
+              ${listToShow.map(e => `<tr class="disc-edge-row" data-node="${e.from.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                <td><strong>${e.from}</strong><div style="font-size:10.5px;color:#64748b">${e.fFields.join(", ")}</div></td>
+                <td><strong>${e.to}</strong><div style="font-size:10.5px;color:#64748b">${e.tFields.join(", ")}</div></td>
+                <td>${e.relationship}</td>
+                <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+        detailBox.querySelectorAll(".disc-edge-row").forEach(tr => {
+          tr.addEventListener("click", () => focusEgoOn(tr.dataset.node));
+        });
+      }
+    }
+
     // =========================================================================
     // MASTER RENDER & TAB ORCHESTRATION
     // =========================================================================
@@ -4667,6 +6710,7 @@
       document.getElementById("ctrl-edge-wrap").style.display = (tabName === "network" && networkLayoutMode === "full") ? "flex" : "none";
       document.getElementById("ctrl-city-wrap").style.display = tabName === "map" ? "flex" : "none";
       document.getElementById("ctrl-arrow-wrap").style.display = tabName === "map" ? "flex" : "none";
+      document.getElementById("ctrl-centroids-wrap").style.display = tabName === "map" ? "flex" : "none";
 
       renderAll();
 
@@ -4704,7 +6748,14 @@
       } else if (activeTab === "map") {
         renderMapInto(mainMap, mainRouteLayer, mainMarkerLayer, mainMarkerLookup, locations, spatialRoutes, cityStats);
       } else if (activeTab === "timeline") {
-        renderTimelineView();
+        const isArcs = tlSubTab === "arcs";
+        document.getElementById("tl-swimlanes-pane").classList.toggle("hidden", isArcs);
+        document.getElementById("tl-arcs-pane").classList.toggle("active", isArcs);
+        if (isArcs) {
+          renderTemporalArcs(nodes, edges);
+        } else {
+          renderTimelineView();
+        }
       } else if (activeTab === "tracer") {
         renderPathTracer();
       } else if (activeTab === "brokers") {
@@ -4737,11 +6788,34 @@
       });
     });
 
+    document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tlSubTab = btn.dataset.tlsub;
+        document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === tlSubTab));
+        renderAll();
+      });
+    });
+
     document.getElementById("mode-edges-btn").addEventListener("click", () => setSidebarMode("edges"));
     document.getElementById("mode-locs-btn").addEventListener("click", () => setSidebarMode("locations"));
 
     document.getElementById("era-slider").addEventListener("input", (e) => {
+      stopTimelapse();
       maxYearFilter = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("timelapse-play-btn").addEventListener("click", () => {
+      if (timelapseTimer !== null) stopTimelapse();
+      else startTimelapse();
+    });
+
+    document.getElementById("timelapse-speed").addEventListener("change", (e) => {
+      timelapseSpeed = parseFloat(e.target.value) || 1;
+    });
+
+    document.getElementById("toggle-centroids").addEventListener("change", (e) => {
+      showEraCentroids = e.target.checked;
       renderAll();
     });
 
@@ -4868,8 +6942,9 @@
       setTimeout(() => {
         if (mainMap) mainMap.invalidateSize();
         if (activeTab === "network" && networkLayoutMode === "ego") renderAll();
-        if (activeTab === "timeline") renderTimelineView();
-        if (activeTab === "eras" && erasSubTab === "sankey") renderAll();
+        if (activeTab === "timeline") renderAll();
+        if (activeTab === "eras" && (erasSubTab === "sankey" || erasSubTab === "fields")) renderAll();
+        if (activeTab === "brokers" && brokersSubTab === "polemic") renderAll();
       }, 80);
     });
 
@@ -4883,11 +6958,26 @@
       } else if (activeTab === "map") {
         fitMapToVisible(mainMap, getFilteredData().locations);
       } else if (activeTab === "timeline") {
-        initTimelineSelection();
-        renderTimelineView();
+        if (tlSubTab === "arcs") {
+          arcPinnedNodeId = null;
+          arcMinSpan = 0;
+          arcScaleMode = "even";
+          arcSplitBackward = false;
+          renderAll();
+        } else {
+          initTimelineSelection();
+          renderTimelineView();
+        }
+      } else if (activeTab === "brokers") {
+        polemicSelectedNodeId = null;
+        polemicIncludeZero = false;
+        renderAll();
       } else if (activeTab === "eras") {
         sankeySelectedKey = null;
         sankeyFlowFilter = "all";
+        discSelectedKey = null;
+        discScopeFilter = "all";
+        lagSelectedBinIdx = null;
         renderAll();
       }
     });
@@ -4905,6 +6995,7 @@
     });
 
     document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      stopTimelapse();
       activeNodeTypes = new Set(Object.keys(NODE_TYPE_COLORS));
       activeRelTypes = new Set(Object.keys(REL_COLORS));
       activeFields = new Set(Object.keys(FIELD_COLORS));
@@ -4952,13 +7043,14 @@
         document.getElementById("ctrl-edge-wrap").style.display = "none";
         document.getElementById("ctrl-city-wrap").style.display = "none";
         document.getElementById("ctrl-arrow-wrap").style.display = "none";
+        document.getElementById("ctrl-centroids-wrap").style.display = "none";
 
         if (typeof XLSX === "undefined" || typeof d3 === "undefined" || typeof L === "undefined") {
           throw new Error("A required library (SheetJS, D3, or Leaflet) failed to load from the CDN. Check internet/ad-blocker and refresh.");
         }
 
         const inst = initLeafletInstance("map-container");
-        mainMap = inst.map; mainRouteLayer = inst.routes; mainMarkerLayer = inst.markers;
+        mainMap = inst.map; mainRouteLayer = inst.routes; mainMarkerLayer = inst.markers; mainCentroidLayer = inst.centroids;
 
         const res = await fetch(encodeURI(EXCEL_FILE), { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${EXCEL_FILE}`);
