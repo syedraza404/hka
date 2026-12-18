@@ -428,60 +428,141 @@
     .view-panel.active { display: flex; flex-direction: column; }
 
     /* Graph & Map Containers */
-    #graph-container, #split-graph-container {
+    #graph-container {
       flex: 1;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
       background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
     }
 
-    #graph-svg, #split-graph-svg {
+    #graph-svg {
+      flex: 1;
       width: 100%;
-      height: 100%;
+      min-height: 0;
       display: block;
       cursor: grab;
     }
 
-    #graph-svg:active, #split-graph-svg:active { cursor: grabbing; }
+    #graph-svg:active { cursor: grabbing; }
 
-    #map-container, #split-map-container {
+    #map-container {
       flex: 1;
       width: 100%;
       min-height: 0;
       z-index: 1;
     }
 
-    /* Split View */
-    .split-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 0;
+    /* Segmented Toggle & Focused Ego-Network Bar */
+    .seg-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
     }
 
-    .split-pane {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s;
     }
 
-    .split-pane:first-child { border-right: 2px solid var(--border); }
+    .seg-btn:hover { color: var(--navy-dark); }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+    }
 
-    .split-banner {
+    .ego-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
-      padding: 6px 12px;
-      font-size: 11.5px;
-      color: var(--slate);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 12px;
+      z-index: 15;
       flex-shrink: 0;
     }
 
-    .split-banner strong { color: var(--navy-dark); }
+    .ego-bar.visible { display: flex; }
+
+    .ego-bar-left, .ego-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ego-bar select {
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      background: #ffffff;
+      max-width: 210px;
+    }
+
+    .ego-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ego-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .ego-chip:hover { background: #e2e8f0; }
+    .ego-chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .ego-stats-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      background: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ego-edge-label {
+      font-size: 9.5px;
+      font-weight: 500;
+      fill: #475569;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
 
     /* Timeline Overlaps View */
     .tl-layout {
@@ -1270,8 +1351,6 @@
     @media (max-width: 1024px) {
       .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 270px; }
       aside { border-left: none; border-top: 1px solid var(--border); }
-      .split-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
-      .split-pane:first-child { border-right: none; border-bottom: 2px solid var(--border); }
       .tl-layout { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
       .tl-controls { border-right: none; border-bottom: 1px solid var(--border); }
     }
@@ -1303,7 +1382,6 @@
       <button class="tab-btn active" data-tab="home">Home</button>
       <button class="tab-btn" data-tab="network">Network View</button>
       <button class="tab-btn" data-tab="map">Map View</button>
-      <button class="tab-btn" data-tab="split">Split View</button>
       <button class="tab-btn" data-tab="timeline">Timeline Overlaps</button>
       <button class="tab-btn" data-tab="tracer">Path Tracer</button>
       <button class="tab-btn" data-tab="brokers">Brokers &amp; Matrix</button>
@@ -1311,6 +1389,10 @@
       <button class="tab-btn" data-tab="lab">Teaching Lab</button>
     </div>
     <div class="canvas-controls">
+      <div class="seg-toggle" id="ctrl-netmode-wrap" title="Switch between Full Force Graph and Focused Ego-Network">
+        <button class="seg-btn active" id="netmode-full-btn" type="button">Full Graph</button>
+        <button class="seg-btn" id="netmode-ego-btn" type="button">Focus Ego</button>
+      </div>
       <label id="ctrl-color-wrap">Color by:
         <select id="node-color-mode">
           <option value="type">Entity Type</option>
@@ -1343,8 +1425,8 @@
               <p>This GitHub Pages repository hosts an interactive, spreadsheet-driven workspace built for undergraduate seminars, classroom demonstrations, and public scholarship. Rather than presenting intellectual history as a sequence of isolated thinkers, the atlas maps thinkers, texts, institutions, and concepts as a connected relational, geographic, and temporal system. Every visualization reads directly from a single open-access Excel workbook (<code>atlas-data.xlsx</code>), enabling students and instructors to inspect, filter, contest, and expand the underlying dataset with zero coding and zero cost.</p>
               <div class="home-cta-row">
                 <button class="btn-hero" onclick="switchTab('network')">Launch Network View</button>
+                <button class="btn-hero-ghost" onclick="openEgoDemo()">Focused Ego-Network</button>
                 <button class="btn-hero-ghost" onclick="switchTab('map')">Explore Spatial Map</button>
-                <button class="btn-hero-ghost" onclick="switchTab('split')">Open Split View</button>
                 <button class="btn-hero-ghost" onclick="switchTab('timeline')">Compare Lifespans</button>
                 <a class="btn-hero-ghost" href="atlas-data.xlsx" download>Download Dataset (.xlsx)</a>
               </div>
@@ -1401,35 +1483,31 @@
               <h3 style="font-size:14px;color:var(--navy-dark);margin-bottom:10px">Explore the Atlas Views</h3>
               <div class="home-views-grid">
                 <button class="home-view-card" onclick="switchTab('network')">
-                  <h4>1. Network View</h4>
-                  <p>Interactive D3 force-directed graph of thinkers, texts, institutions, and concepts, colorable by Entity Type, Historical Era, or Primary Field.</p>
+                  <h4>1. Network View &amp; Focus Ego</h4>
+                  <p>Interactive D3 force-directed graph with a one-click Focused Ego-Network (Upstream &rarr; Focal &rarr; Downstream, 1-hop or 2-hop) for intellectual biography diagrams.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('map')">
                   <h4>2. Map View</h4>
                   <p>Geographic hubs across Eurasia, North Africa, and the Atlantic with curved, directional routes automatically derived from the workbook.</p>
                 </button>
-                <button class="home-view-card" onclick="switchTab('split')">
-                  <h4>3. Split View</h4>
-                  <p>Synchronized network topology and spatial map driven by one shared era slider&mdash;clicking a city highlights its local thinkers, and vice versa.</p>
-                </button>
                 <button class="home-view-card" onclick="switchTab('timeline')">
-                  <h4>4. Timeline Overlaps</h4>
+                  <h4>3. Timeline Overlaps</h4>
                   <p>Build custom lifespan swimlanes for any combination of thinkers, scrub exact ages by year, and distinguish contemporary exchanges from posthumous debates.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('tracer')">
-                  <h4>5. Path Tracer</h4>
+                  <h4>4. Path Tracer</h4>
                   <p>Compute the shortest intellectual and geographic chain between any two entities in the dataset, step by step.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('brokers')">
-                  <h4>6. Brokers &amp; Matrix</h4>
+                  <h4>5. Brokers &amp; Matrix</h4>
                   <p>Dynamic Social Network Analysis rankings (Betweenness Centrality, In/Out Degree), inter-city route tables, and a directed adjacency matrix.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('eras')">
-                  <h4>7. Era Analysis</h4>
+                  <h4>6. Era Analysis</h4>
                   <p>Longitudinal distributions of connections by era, disciplinary field differentiation across time, and geographic dispersion of hubs.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('lab')">
-                  <h4>8. Teaching Lab</h4>
+                  <h4>7. Teaching Lab</h4>
                   <p>Ready-to-use seminar exercises (auditing silences, contesting edge coding, evaluating brokerage) and instructions for extending the workbook.</p>
                 </button>
               </div>
@@ -1441,6 +1519,24 @@
       <!-- 1. NETWORK VIEW -->
       <section class="view-panel" id="view-network">
         <div id="graph-container">
+          <div class="ego-bar" id="ego-bar">
+            <div class="ego-bar-left">
+              <strong style="color:var(--navy-dark)">Focal Thinker:</strong>
+              <select id="ego-focal-select" title="Choose focal entity"></select>
+              <div class="seg-toggle" title="Neighborhood depth">
+                <button class="seg-btn active" id="ego-hop-1" type="button">1-Hop</button>
+                <button class="seg-btn" id="ego-hop-2" type="button">2-Hop</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--slate)">
+                <input type="checkbox" id="ego-show-labels" checked /> Labels
+              </label>
+              <div class="ego-presets" id="ego-presets"></div>
+            </div>
+            <div class="ego-bar-right">
+              <span class="ego-stats-pill" id="ego-stats-pill"></span>
+              <button class="btn btn-light" id="ego-exit-btn" type="button" style="padding:4px 9px;font-size:11.5px">&larr; Full Graph</button>
+            </div>
+          </div>
           <svg id="graph-svg"></svg>
           <div class="inspector-card" id="inspector-card">
             <div class="inspector-header">
@@ -1457,28 +1553,6 @@
       <!-- 2. MAP VIEW -->
       <section class="view-panel" id="view-map">
         <div id="map-container"></div>
-      </section>
-
-      <!-- 3. SPLIT VIEW (SYNCED NETWORK + MAP) -->
-      <section class="view-panel" id="view-split">
-        <div class="split-grid">
-          <div class="split-pane">
-            <div class="split-banner">
-              <span><strong>Network Topology</strong> &mdash; click a node to fly to its city</span>
-              <span id="split-net-status"></span>
-            </div>
-            <div id="split-graph-container">
-              <svg id="split-graph-svg"></svg>
-            </div>
-          </div>
-          <div class="split-pane">
-            <div class="split-banner">
-              <span><strong>Spatial Geography</strong> &mdash; click a city to highlight its cluster</span>
-              <button class="mini-reset" id="split-clear-btn" style="display:none">Clear selection</button>
-            </div>
-            <div id="split-map-container"></div>
-          </div>
-        </div>
       </section>
 
       <!-- 4. TIMELINE OVERLAPS VIEW -->
@@ -1797,10 +1871,17 @@
 
     let selectedNodeId = null;
     let highlightedEdgeIdx = null;
-    let selectedCityFilter = null;
     let showEdgeLabels = false;
     let showCityLabels = true;
     let showArrows = true;
+
+    // Focused Ego-Network State
+    let networkLayoutMode = "full"; // "full" | "ego"
+    let egoFocalId = null;
+    let egoDepth = 1; // 1 | 2
+    let egoShowLabels = true;
+    let egoLastTransform = d3.zoomIdentity;
+    const EGO_QUICK_PICKS = ["Mulla Sadra", "Kant", "Locke", "Galileo", "Ibn Sina", "Aristotle", "Weber"];
 
     // Timeline Overlaps State
     let tlSelectedIds = [];
@@ -1811,9 +1892,7 @@
 
     // Graph / Map Instances
     let mainSim = null, mainZoom = null, mainNodeSel = null, mainLinkSel = null, mainLabelSel = null;
-    let splitSim = null, splitZoom = null, splitNodeSel = null, splitLinkSel = null;
     let mainMap = null, mainRouteLayer = null, mainMarkerLayer = null, mainMarkerLookup = new Map();
-    let splitMap = null, splitRouteLayer = null, splitMarkerLayer = null, splitMarkerLookup = new Map();
 
     function clean(v) { return v === undefined || v === null ? "" : String(v).trim(); }
 
@@ -2187,22 +2266,561 @@
     }
 
     // =========================================================================
-    // D3 NETWORK RENDERER
+    // D3 NETWORK RENDERER (FULL FORCE GRAPH + FOCUSED EGO-NETWORK)
     // =========================================================================
-    function renderNetworkInto(svgSelector, containerSelector, nodes, edges, isSplit) {
-      const container = document.querySelector(containerSelector);
-      const width = container.clientWidth || 720;
-      const height = container.clientHeight || 500;
-      const svg = d3.select(svgSelector);
+    function renderNetworkView(nodes, edges) {
+      updateNetworkModeUI(nodes);
+      if (networkLayoutMode === "ego") {
+        renderEgoNetwork(nodes, edges);
+      } else {
+        renderFullForceGraph(nodes, edges);
+      }
+    }
+
+    function updateNetworkModeUI(nodes) {
+      const isEgo = networkLayoutMode === "ego";
+      document.getElementById("netmode-full-btn").classList.toggle("active", !isEgo);
+      document.getElementById("netmode-ego-btn").classList.toggle("active", isEgo);
+      document.getElementById("ego-bar").classList.toggle("visible", isEgo);
+      document.getElementById("ego-hop-1").classList.toggle("active", egoDepth === 1);
+      document.getElementById("ego-hop-2").classList.toggle("active", egoDepth === 2);
+
+      // Update inspector positioning so it never overlaps the Ego bar
+      const insp = document.getElementById("inspector-card");
+      insp.style.top = isEgo ? "58px" : "14px";
+      insp.style.maxHeight = isEgo ? "calc(100% - 72px)" : "calc(100% - 28px)";
+
+      if (!isEgo) return;
+
+      // Populate focal dropdown from active filtered nodes (falling back to all nodes if empty)
+      const pool = nodes.length > 0 ? nodes : Array.from(nodeMetadata.values());
+      const poolIds = new Set(pool.map(n => n.id));
+      if (!egoFocalId || !poolIds.has(egoFocalId)) {
+        if (selectedNodeId && poolIds.has(selectedNodeId)) {
+          egoFocalId = selectedNodeId;
+        } else if (poolIds.has("Mulla Sadra")) {
+          egoFocalId = "Mulla Sadra";
+        } else if (pool.length > 0) {
+          const topNode = [...pool].sort((a, b) => (b.degree || 0) - (a.degree || 0))[0];
+          egoFocalId = topNode.id;
+        } else {
+          egoFocalId = null;
+        }
+      }
+
+      const sel = document.getElementById("ego-focal-select");
+      const sortedNames = pool.map(n => n.id).sort((a, b) => a.localeCompare(b));
+      sel.innerHTML = sortedNames.map(n => `<option value="${n.replace(/"/g, "&quot;")}">${n}</option>`).join("");
+      if (egoFocalId) sel.value = egoFocalId;
+
+      // Render quick-pick chips for figures present in the active pool
+      const presetsWrap = document.getElementById("ego-presets");
+      const activePicks = EGO_QUICK_PICKS.filter(name => poolIds.has(name));
+      presetsWrap.innerHTML = activePicks.map(name =>
+        `<button type="button" class="ego-chip${name === egoFocalId ? " active" : ""}" data-focal="${name.replace(/"/g, "&quot;")}">${name}</button>`
+      ).join("");
+      presetsWrap.querySelectorAll(".ego-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          focusEgoOn(btn.dataset.focal);
+        });
+      });
+    }
+
+    function focusEgoOn(nodeId) {
+      if (!nodeId || !nodeMetadata.has(nodeId)) return;
+      egoFocalId = nodeId;
+      selectedNodeId = nodeId;
+      highlightedEdgeIdx = null;
+      networkLayoutMode = "ego";
+      if (activeTab !== "network") {
+        switchTab("network");
+      } else {
+        document.getElementById("ctrl-edge-wrap").style.display = "none";
+        renderAll();
+      }
+      const { edges } = getFilteredData();
+      showInspector(nodeId, edges);
+    }
+
+    function openEgoDemo() {
+      networkLayoutMode = "ego";
+      if (!egoFocalId) {
+        egoFocalId = nodeMetadata.has("Mulla Sadra") ? "Mulla Sadra" : (nodeMetadata.has("Kant") ? "Kant" : null);
+      }
+      switchTab("network");
+    }
+
+    function setNetworkLayoutMode(mode) {
+      networkLayoutMode = mode;
+      if (mode === "ego" && !egoFocalId && selectedNodeId) {
+        egoFocalId = selectedNodeId;
+      }
+      document.getElementById("ctrl-edge-wrap").style.display = (activeTab === "network" && mode === "full") ? "flex" : "none";
+      renderAll();
+    }
+
+    function classifyEgoSide(focalId, otherId, pairEdges) {
+      const fMeta = nodeMetadata.get(focalId) || { year: 0 };
+      const oMeta = nodeMetadata.get(otherId) || { year: 0 };
+      const fy = fMeta.year || 0;
+      const oy = oMeta.year || 0;
+      let downVotes = 0;
+      let upVotes = 0;
+      pairEdges.forEach(e => {
+        if (e.from === focalId) {
+          if (oy >= fy) downVotes += 2;
+          else upVotes += 2; // e.g., Galileo -> Aristotle critique points to earlier thinker
+        } else {
+          if (oy > fy || (e.category === "Critique" && e.year > fy + 5)) downVotes += 2;
+          else upVotes += 2;
+        }
+      });
+      return downVotes >= upVotes ? "downstream" : "upstream";
+    }
+
+    function renderEgoNetwork(nodes, edges) {
+      const container = document.getElementById("graph-container");
+      const egoBarH = document.getElementById("ego-bar").offsetHeight || 44;
+      const width = container.clientWidth || 840;
+      const height = Math.max(360, (container.clientHeight || 540) - egoBarH);
+      const svg = d3.select("#graph-svg");
       svg.selectAll("*").remove();
 
-      if (isSplit && splitSim) splitSim.stop();
-      if (!isSplit && mainSim) mainSim.stop();
+      if (mainSim) { mainSim.stop(); mainSim = null; }
+      mainNodeSel = null; mainLinkSel = null; mainLabelSel = null;
+
+      if (!egoFocalId || !nodeMetadata.has(egoFocalId)) {
+        document.getElementById("ego-stats-pill").textContent = "No entity selected";
+        svg.append("text")
+          .attr("x", width / 2).attr("y", height / 2)
+          .attr("text-anchor", "middle").attr("fill", "#64748b").attr("font-size", "13px")
+          .text("No matching entities under current filters. Adjust filters or select a thinker above.");
+        return;
+      }
+
+      const nodeMap = new Map(nodes.map(n => [n.id, n]));
+      if (!nodeMap.has(egoFocalId)) {
+        nodeMap.set(egoFocalId, { ...nodeMetadata.get(egoFocalId), degree: 0 });
+      }
+
+      // 1-hop grouping around Focal
+      const hop1ByOther = new Map();
+      edges.forEach(e => {
+        if (e.from === egoFocalId && e.to !== egoFocalId) {
+          if (!hop1ByOther.has(e.to)) hop1ByOther.set(e.to, []);
+          hop1ByOther.get(e.to).push(e);
+        } else if (e.to === egoFocalId && e.from !== egoFocalId) {
+          if (!hop1ByOther.has(e.from)) hop1ByOther.set(e.from, []);
+          hop1ByOther.get(e.from).push(e);
+        }
+      });
+
+      const up1 = [];
+      const dn1 = [];
+      hop1ByOther.forEach((elist, otherId) => {
+        const side = classifyEgoSide(egoFocalId, otherId, elist);
+        if (side === "upstream") up1.push(otherId);
+        else dn1.push(otherId);
+      });
+
+      const placed = new Set([egoFocalId, ...up1, ...dn1]);
+      const up2Set = new Set();
+      const dn2Set = new Set();
+      const egoEdgeIds = new Set();
+      const egoEdges = [];
+
+      // Collect 1-hop edges
+      hop1ByOther.forEach(elist => {
+        elist.forEach(e => {
+          if (!egoEdgeIds.has(e.idx)) {
+            egoEdgeIds.add(e.idx);
+            egoEdges.push({ ...e, hop: 1 });
+          }
+        });
+      });
+
+      // Collect 2-hop neighbors & edges when egoDepth === 2
+      if (egoDepth === 2) {
+        up1.forEach(u1 => {
+          const byOth = new Map();
+          edges.forEach(e => {
+            if (e.from === u1 && !placed.has(e.to)) {
+              if (!byOth.has(e.to)) byOth.set(e.to, []);
+              byOth.get(e.to).push(e);
+            } else if (e.to === u1 && !placed.has(e.from)) {
+              if (!byOth.has(e.from)) byOth.set(e.from, []);
+              byOth.get(e.from).push(e);
+            }
+          });
+          byOth.forEach((elist, cand) => {
+            if (classifyEgoSide(u1, cand, elist) === "upstream") {
+              up2Set.add(cand);
+              elist.forEach(e => {
+                if (!egoEdgeIds.has(e.idx)) {
+                  egoEdgeIds.add(e.idx);
+                  egoEdges.push({ ...e, hop: 2 });
+                }
+              });
+            }
+          });
+        });
+
+        dn1.forEach(d1 => {
+          const byOth = new Map();
+          edges.forEach(e => {
+            if (e.from === d1 && !placed.has(e.to) && !up2Set.has(e.to)) {
+              if (!byOth.has(e.to)) byOth.set(e.to, []);
+              byOth.get(e.to).push(e);
+            } else if (e.to === d1 && !placed.has(e.from) && !up2Set.has(e.from)) {
+              if (!byOth.has(e.from)) byOth.set(e.from, []);
+              byOth.get(e.from).push(e);
+            }
+          });
+          byOth.forEach((elist, cand) => {
+            if (classifyEgoSide(d1, cand, elist) === "downstream") {
+              dn2Set.add(cand);
+              elist.forEach(e => {
+                if (!egoEdgeIds.has(e.idx)) {
+                  egoEdgeIds.add(e.idx);
+                  egoEdges.push({ ...e, hop: 2 });
+                }
+              });
+            }
+          });
+        });
+      }
+
+      const sortChrono = (arr) => arr.sort((a, b) => {
+        const ya = (nodeMetadata.get(a) || { year: 0 }).year;
+        const yb = (nodeMetadata.get(b) || { year: 0 }).year;
+        return ya - yb || a.localeCompare(b);
+      });
+
+      const up2 = sortChrono(Array.from(up2Set));
+      sortChrono(up1);
+      sortChrono(dn1);
+      const dn2 = sortChrono(Array.from(dn2Set));
+
+      // Update stats pill
+      if (egoDepth === 1) {
+        document.getElementById("ego-stats-pill").textContent = `${up1.length} upstream • ${dn1.length} downstream`;
+      } else {
+        document.getElementById("ego-stats-pill").textContent =
+          `${up1.length}${up2.length ? "+" + up2.length : ""} upstream • ${dn1.length}${dn2.length ? "+" + dn2.length : ""} downstream`;
+      }
+
+      // Build active columns (collapse empty outer 2-hop columns cleanly)
+      const columns = [];
+      if (egoDepth === 2 && up2.length > 0) {
+        columns.push({ key: "up2", title: "UPSTREAM (2-HOP)", ids: up2, cardW: 176, cardH: 46, bg: "#f8fafc" });
+      }
+      columns.push({ key: "up1", title: "UPSTREAM SOURCES", ids: up1, cardW: 192, cardH: 50, bg: "#f8fafc" });
+      columns.push({ key: "focal", title: "FOCAL ENTITY", ids: [egoFocalId], cardW: 224, cardH: 68, bg: "#eff6ff" });
+      columns.push({ key: "dn1", title: "DOWNSTREAM LEGACY", ids: dn1, cardW: 192, cardH: 50, bg: "#f8fafc" });
+      if (egoDepth === 2 && dn2.length > 0) {
+        columns.push({ key: "dn2", title: "DOWNSTREAM (2-HOP)", ids: dn2, cardW: 176, cardH: 46, bg: "#f8fafc" });
+      }
+
+      const colGap = egoDepth === 2 && columns.length >= 4 ? 135 : 175;
+      const padX = 36;
+      const padTop = 58;
+      const padBottom = 34;
+
+      let cursorX = padX;
+      columns.forEach(col => {
+        col.x = cursorX;
+        col.cx = cursorX + col.cardW / 2;
+        cursorX += col.cardW + colGap;
+      });
+      const contentW = cursorX - colGap + padX;
+
+      const maxRows = Math.max(1, ...columns.map(c => c.ids.length));
+      const rowGap = maxRows > 12 ? 54 : (maxRows > 7 ? 62 : 70);
+      const innerH = Math.max(360, maxRows * rowGap + 24);
+      const contentH = padTop + innerH + padBottom;
+
+      // Assign exact card coordinates
+      const posMap = new Map();
+      columns.forEach(col => {
+        const n = col.ids.length;
+        if (n === 0) return;
+        const step = n === 1 ? 0 : Math.min(rowGap, (innerH - col.cardH) / Math.max(1, n - 1));
+        const stackH = n === 1 ? col.cardH : (n - 1) * step + col.cardH;
+        const startY = padTop + (innerH - stackH) / 2;
+        col.ids.forEach((id, i) => {
+          const y = startY + i * step;
+          posMap.set(id, {
+            id,
+            colKey: col.key,
+            x: col.x,
+            y,
+            cx: col.cx,
+            cy: y + col.cardH / 2,
+            w: col.cardW,
+            h: col.cardH
+          });
+        });
+      });
+
+      // Setup SVG markers & zoom
+      const defs = svg.append("defs");
+      Object.entries(REL_COLORS).forEach(([cat, color]) => {
+        const id = "ego-arrow-" + cat.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+        defs.append("marker")
+          .attr("id", id)
+          .attr("viewBox", "0 -5 10 10")
+          .attr("refX", 9)
+          .attr("refY", 0)
+          .attr("markerWidth", 6)
+          .attr("markerHeight", 6)
+          .attr("orient", "auto")
+          .append("path")
+          .attr("d", "M0,-4.5L9,0L0,4.5Z")
+          .attr("fill", color);
+      });
+
+      const g = svg.append("g");
+      const zb = d3.zoom().scaleExtent([0.25, 2.5]).on("zoom", (ev) => {
+        egoLastTransform = ev.transform;
+        g.attr("transform", ev.transform);
+      });
+      svg.call(zb);
+      mainZoom = zb;
+
+      // Auto-fit into viewport
+      const fitScale = Math.min(1.05, Math.min((width - 28) / contentW, (height - 20) / contentH));
+      const tx = (width - contentW * fitScale) / 2;
+      const ty = (height - contentH * fitScale) / 2;
+      const initT = d3.zoomIdentity.translate(tx, ty).scale(fitScale);
+      egoLastTransform = initT;
+      svg.call(zb.transform, initT);
+
+      svg.on("click", (ev) => {
+        if (ev.target.tagName === "svg") {
+          highlightedEdgeIdx = null;
+          document.getElementById("inspector-card").classList.remove("visible");
+          resetEgoFocusOpacity();
+        }
+      });
+
+      // Draw subtle column lanes & headers
+      columns.forEach(col => {
+        g.append("rect")
+          .attr("x", col.x - 12).attr("y", 14)
+          .attr("width", col.cardW + 24).attr("height", contentH - 26)
+          .attr("rx", 10).attr("fill", col.bg)
+          .attr("stroke", col.key === "focal" ? "#bfdbfe" : "#e2e8f0")
+          .attr("stroke-width", col.key === "focal" ? 1.5 : 1);
+
+        g.append("text")
+          .attr("x", col.cx).attr("y", 36)
+          .attr("text-anchor", "middle")
+          .attr("font-size", "10.5px").attr("font-weight", "700")
+          .attr("letter-spacing", "0.6px")
+          .attr("fill", col.key === "focal" ? "#1d4ed8" : "#64748b")
+          .text(col.key === "focal" ? col.title : `${col.title} (${col.ids.length})`);
+
+        if (col.ids.length === 0) {
+          g.append("text")
+            .attr("x", col.cx).attr("y", padTop + innerH / 2)
+            .attr("text-anchor", "middle")
+            .attr("font-size", "11.5px").attr("fill", "#94a3b8")
+            .text("None in filtered view");
+        }
+      });
+
+      // Count parallel edges between same unordered pair to curve them apart cleanly
+      const pairTotals = new Map();
+      const pairSeen = new Map();
+      egoEdges.forEach(e => {
+        const k = [e.from, e.to].sort().join("|||");
+        pairTotals.set(k, (pairTotals.get(k) || 0) + 1);
+      });
+
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+      const linkLayer = g.append("g");
+      const labelLayer = g.append("g");
+      const cardLayer = g.append("g");
+
+      const drawnLinks = [];
+
+      egoEdges.forEach(e => {
+        const sPos = posMap.get(e.from);
+        const tPos = posMap.get(e.to);
+        if (!sPos || !tPos) return;
+
+        const k = [e.from, e.to].sort().join("|||");
+        const total = pairTotals.get(k) || 1;
+        const pIdx = pairSeen.get(k) || 0;
+        pairSeen.set(k, pIdx + 1);
+        const offsetY = total === 1 ? 0 : (pIdx - (total - 1) / 2) * 18;
+
+        // Connect left-to-right or right-to-left cleanly from card edge to card edge
+        const goingRight = sPos.cx < tPos.cx;
+        const x1 = goingRight ? (sPos.x + sPos.w) : sPos.x;
+        const y1 = sPos.cy + offsetY * 0.45;
+        const x2 = goingRight ? tPos.x : (tPos.x + tPos.w);
+        const y2 = tPos.cy + offsetY * 0.45;
+        const dx = Math.abs(x2 - x1);
+        const bend = Math.max(42, dx * 0.48);
+        const cx1 = goingRight ? x1 + bend : x1 - bend;
+        const cx2 = goingRight ? x2 - bend : x2 + bend;
+        const cy1 = y1 + offsetY;
+        const cy2 = y2 + offsetY;
+
+        const pathD = `M${x1},${y1} C${cx1},${cy1} ${cx2},${cy2} ${x2},${y2}`;
+        const color = REL_COLORS[e.category] || "#475569";
+        const markerId = "ego-arrow-" + e.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+        const isHop2 = e.hop === 2;
+
+        const pathEl = linkLayer.append("path")
+          .attr("d", pathD)
+          .attr("fill", "none")
+          .attr("stroke", color)
+          .attr("stroke-width", isHop2 ? 1.5 : 2.1)
+          .attr("stroke-dasharray", e.category === "Critique" ? "5 4" : null)
+          .attr("opacity", isHop2 ? 0.55 : 0.85)
+          .attr("marker-end", `url(#${markerId})`)
+          .style("cursor", "pointer");
+
+        // Midpoint of cubic Bezier at t = 0.5
+        const mx = 0.125 * x1 + 0.375 * cx1 + 0.375 * cx2 + 0.125 * x2;
+        const my = 0.125 * y1 + 0.375 * cy1 + 0.375 * cy2 + 0.125 * y2;
+
+        let lblEl = null;
+        if (egoShowLabels && (!isHop2 || egoEdges.length <= 22)) {
+          const shortRel = e.relationship.length > 26 ? e.relationship.slice(0, 24) + "…" : e.relationship;
+          lblEl = labelLayer.append("text")
+            .attr("class", "ego-edge-label")
+            .attr("x", mx).attr("y", my - 4)
+            .attr("text-anchor", "middle")
+            .text(shortRel);
+        }
+
+        const hoverEnter = () => {
+          pathEl.attr("stroke-width", 3.2).attr("opacity", 1);
+          edgeTooltip.innerHTML = `<strong>${e.from} &rarr; ${e.to}</strong><br/><span style="color:#93c5fd">${e.category}</span> &bull; ${e.relationship} (${e.displayDate})${e.notes ? `<div style="margin-top:4px;color:#cbd5e1;font-size:11px">${e.notes}</div>` : ""}`;
+          edgeTooltip.style.display = "block";
+        };
+        const hoverMove = (ev) => {
+          edgeTooltip.style.left = (ev.clientX + 14) + "px";
+          edgeTooltip.style.top = (ev.clientY - 12) + "px";
+        };
+        const hoverLeave = () => {
+          pathEl.attr("stroke-width", isHop2 ? 1.5 : 2.1).attr("opacity", isHop2 ? 0.55 : 0.85);
+          edgeTooltip.style.display = "none";
+        };
+
+        pathEl.on("mouseenter", hoverEnter).on("mousemove", hoverMove).on("mouseleave", hoverLeave);
+        drawnLinks.push({ e, pathEl, lblEl, isHop2 });
+      });
+
+      // Draw Node Cards
+      const drawnCards = new Map();
+      posMap.forEach((pos, id) => {
+        const meta = nodeMap.get(id) || nodeMetadata.get(id) || { id, type: "People", era: "", fields: [], location: "", dates: "" };
+        const isFocal = id === egoFocalId;
+        const accentColor = getNodeColor(meta);
+
+        const cardG = cardLayer.append("g")
+          .attr("transform", `translate(${pos.x},${pos.y})`)
+          .style("cursor", "pointer");
+
+        // Card container
+        cardG.append("rect")
+          .attr("width", pos.w).attr("height", pos.h)
+          .attr("rx", 8).attr("ry", 8)
+          .attr("fill", isFocal ? "#ffffff" : "#ffffff")
+          .attr("stroke", isFocal ? "#1e293b" : "#cbd5e1")
+          .attr("stroke-width", isFocal ? 2.4 : 1.2)
+          .style("filter", isFocal ? "drop-shadow(0 6px 14px rgba(15,23,42,0.16))" : "drop-shadow(0 1px 3px rgba(15,23,42,0.06))");
+
+        // Left colored accent strip
+        cardG.append("rect")
+          .attr("x", 0).attr("y", 0)
+          .attr("width", isFocal ? 7 : 5).attr("height", pos.h)
+          .attr("rx", 3)
+          .attr("fill", accentColor);
+
+        // Title
+        const maxChars = isFocal ? 24 : (pos.w > 180 ? 22 : 19);
+        const dispName = meta.id.length > maxChars ? meta.id.slice(0, maxChars - 1) + "…" : meta.id;
+        cardG.append("text")
+          .attr("x", isFocal ? 15 : 12)
+          .attr("y", isFocal ? 23 : 20)
+          .attr("font-size", isFocal ? "13.5px" : "12px")
+          .attr("font-weight", "700")
+          .attr("fill", "#0f172a")
+          .text(dispName);
+
+        // Subtitle: Dates • Location
+        const subParts = [meta.dates || formatYear(meta.year), meta.location].filter(Boolean).join(" • ");
+        const maxSub = isFocal ? 32 : (pos.w > 180 ? 27 : 24);
+        const dispSub = subParts.length > maxSub ? subParts.slice(0, maxSub - 1) + "…" : subParts;
+        cardG.append("text")
+          .attr("x", isFocal ? 15 : 12)
+          .attr("y", isFocal ? 41 : 37)
+          .attr("font-size", "10.5px")
+          .attr("fill", "#64748b")
+          .text(dispSub);
+
+        if (isFocal && meta.fields && meta.fields.length) {
+          const fTxt = meta.fields.slice(0, 2).join(" · ");
+          cardG.append("text")
+            .attr("x", 15).attr("y", 57)
+            .attr("font-size", "10px").attr("font-weight", "600")
+            .attr("fill", "#2563eb")
+            .text(fTxt.length > 34 ? fTxt.slice(0, 33) + "…" : fTxt);
+        }
+
+        cardG.append("title").text(isFocal ? `${meta.id} (Focal Entity)` : `${meta.id} — Click to inspect • Double-click to center Ego-Network`);
+
+        cardG.on("mouseenter", () => {
+          if (isFocal) return;
+          const connectedIds = new Set([id]);
+          drawnLinks.forEach(item => {
+            const hit = item.e.from === id || item.e.to === id;
+            if (hit) { connectedIds.add(item.e.from); connectedIds.add(item.e.to); }
+            item.pathEl.attr("opacity", hit ? 1 : 0.12).attr("stroke-width", hit ? 2.8 : 1.3);
+            if (item.lblEl) item.lblEl.attr("opacity", hit ? 1 : 0.1);
+          });
+          drawnCards.forEach((cg, cid) => cg.attr("opacity", connectedIds.has(cid) ? 1 : 0.35));
+        }).on("mouseleave", () => {
+          resetEgoFocusOpacity();
+        }).on("click", (ev) => {
+          ev.stopPropagation();
+          selectedNodeId = id;
+          highlightedEdgeIdx = null;
+          showInspector(id, edges);
+        }).on("dblclick", (ev) => {
+          ev.stopPropagation();
+          if (id !== egoFocalId) focusEgoOn(id);
+        });
+
+        drawnCards.set(id, cardG);
+      });
+
+      function resetEgoFocusOpacity() {
+        drawnLinks.forEach(item => {
+          item.pathEl.attr("opacity", item.isHop2 ? 0.55 : 0.85).attr("stroke-width", item.isHop2 ? 1.5 : 2.1);
+          if (item.lblEl) item.lblEl.attr("opacity", 1);
+        });
+        drawnCards.forEach(cg => cg.attr("opacity", 1));
+      }
+    }
+
+    function renderFullForceGraph(nodes, edges) {
+      const container = document.getElementById("graph-container");
+      const width = container.clientWidth || 720;
+      const height = container.clientHeight || 500;
+      const svg = d3.select("#graph-svg");
+      svg.selectAll("*").remove();
+
+      if (mainSim) mainSim.stop();
 
       const defs = svg.append("defs");
-      const prefix = isSplit ? "sp-arrow-" : "arrow-";
       Object.entries(REL_COLORS).forEach(([cat, color]) => {
-        const id = prefix + cat.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+        const id = "arrow-" + cat.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
         defs.append("marker")
           .attr("id", id)
           .attr("viewBox", "0 -5 10 10")
@@ -2224,10 +2842,7 @@
         if (ev.target.tagName === "svg") {
           selectedNodeId = null;
           highlightedEdgeIdx = null;
-          selectedCityFilter = null;
           document.getElementById("inspector-card").classList.remove("visible");
-          document.getElementById("split-clear-btn").style.display = "none";
-          document.getElementById("split-net-status").textContent = "";
           applyGraphHighlighting();
         }
       });
@@ -2236,8 +2851,8 @@
       const simLinks = edges.map(e => ({ ...e, source: e.from, target: e.to }));
 
       const sim = d3.forceSimulation(simNodes)
-        .force("link", d3.forceLink(simLinks).id(d => d.id).distance(isSplit ? 95 : 115))
-        .force("charge", d3.forceManyBody().strength(isSplit ? -260 : -340))
+        .force("link", d3.forceLink(simLinks).id(d => d.id).distance(115))
+        .force("charge", d3.forceManyBody().strength(-340))
         .force("center", d3.forceCenter(width / 2, height / 2))
         .force("collide", d3.forceCollide().radius(d => 20 + d.degree * 1.8));
 
@@ -2249,19 +2864,16 @@
         .attr("stroke", d => REL_COLORS[d.category] || "#64748b")
         .attr("stroke-width", 1.6)
         .attr("opacity", 0.72)
-        .attr("marker-end", d => `url(#${prefix}${d.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()})`);
+        .attr("marker-end", d => `url(#arrow-${d.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()})`);
 
-      let labelSel = null;
-      if (!isSplit) {
-        labelSel = g.append("g")
-          .selectAll("text")
-          .data(simLinks)
-          .join("text")
-          .attr("class", "edge-label")
-          .attr("text-anchor", "middle")
-          .style("display", showEdgeLabels ? "block" : "none")
-          .text(d => d.relationship);
-      }
+      const labelSel = g.append("g")
+        .selectAll("text")
+        .data(simLinks)
+        .join("text")
+        .attr("class", "edge-label")
+        .attr("text-anchor", "middle")
+        .style("display", showEdgeLabels ? "block" : "none")
+        .text(d => d.relationship);
 
       const nodeSel = g.append("g")
         .selectAll("g")
@@ -2289,21 +2901,12 @@
       nodeSel.on("click", (ev, d) => {
         ev.stopPropagation();
         highlightedEdgeIdx = null;
-        selectedCityFilter = null;
         selectedNodeId = d.id;
-        if (!isSplit) {
-          showInspector(d.id, edges);
-        } else {
-          document.getElementById("split-net-status").textContent = `${d.id} (${d.location || "No city"})`;
-          document.getElementById("split-clear-btn").style.display = "inline";
-          if (d.location && locationMap.has(d.location) && splitMap) {
-            const loc = locationMap.get(d.location);
-            splitMap.flyTo([loc.lat, loc.lng], Math.max(splitMap.getZoom(), 5), { duration: 0.55 });
-            const mk = splitMarkerLookup.get(d.location);
-            if (mk) setTimeout(() => mk.openPopup(), 420);
-          }
-        }
+        showInspector(d.id, edges);
         applyGraphHighlighting();
+      }).on("dblclick", (ev, d) => {
+        ev.stopPropagation();
+        focusEgoOn(d.id);
       });
 
       sim.on("tick", () => {
@@ -2312,79 +2915,61 @@
           const dr = Math.sqrt(dx * dx + dy * dy) * 1.45;
           return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
         });
-        if (labelSel) {
-          labelSel
-            .attr("x", d => (d.source.x + d.target.x) / 2)
-            .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
-        }
+        labelSel
+          .attr("x", d => (d.source.x + d.target.x) / 2)
+          .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
         nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
       });
 
-      if (isSplit) {
-        splitSim = sim; splitZoom = zb; splitNodeSel = nodeSel; splitLinkSel = linkSel;
-      } else {
-        mainSim = sim; mainZoom = zb; mainNodeSel = nodeSel; mainLinkSel = linkSel; mainLabelSel = labelSel;
-      }
+      mainSim = sim; mainZoom = zb; mainNodeSel = nodeSel; mainLinkSel = linkSel; mainLabelSel = labelSel;
       applyGraphHighlighting();
     }
 
     function applyGraphHighlighting() {
-      const pairs = [
-        { nodeSel: mainNodeSel, linkSel: mainLinkSel, labelSel: mainLabelSel },
-        { nodeSel: splitNodeSel, linkSel: splitLinkSel, labelSel: null }
-      ];
+      if (!mainNodeSel || !mainLinkSel) return;
 
-      pairs.forEach(({ nodeSel, linkSel, labelSel }) => {
-        if (!nodeSel || !linkSel) return;
+      if (!selectedNodeId && highlightedEdgeIdx === null) {
+        mainNodeSel.attr("opacity", 1);
+        mainLinkSel.attr("opacity", 0.72).attr("stroke-width", 1.6);
+        if (mainLabelSel) mainLabelSel.attr("opacity", 0.9);
+        return;
+      }
 
-        if (!selectedNodeId && highlightedEdgeIdx === null && !selectedCityFilter) {
-          nodeSel.attr("opacity", 1);
-          linkSel.attr("opacity", 0.72).attr("stroke-width", 1.6);
-          if (labelSel) labelSel.attr("opacity", 0.9);
-          return;
-        }
+      const focusSet = new Set();
+      if (selectedNodeId) focusSet.add(selectedNodeId);
 
-        const focusSet = new Set();
-        if (selectedCityFilter) {
-          nodeSel.each(d => { if (d.location === selectedCityFilter) focusSet.add(d.id); });
-        } else if (selectedNodeId) {
-          focusSet.add(selectedNodeId);
-        }
-
-        linkSel.each(d => {
-          const sId = typeof d.source === "object" ? d.source.id : d.source;
-          const tId = typeof d.target === "object" ? d.target.id : d.target;
-          if (highlightedEdgeIdx !== null && d.idx === highlightedEdgeIdx) {
-            focusSet.add(sId); focusSet.add(tId);
-          } else if (selectedNodeId && highlightedEdgeIdx === null && (sId === selectedNodeId || tId === selectedNodeId)) {
-            focusSet.add(sId); focusSet.add(tId);
-          }
-        });
-
-        nodeSel.attr("opacity", d => focusSet.has(d.id) ? 1 : 0.18);
-        linkSel
-          .attr("opacity", d => {
-            const sId = typeof d.source === "object" ? d.source.id : d.source;
-            const tId = typeof d.target === "object" ? d.target.id : d.target;
-            if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.08;
-            if (selectedCityFilter) return (focusSet.has(sId) || focusSet.has(tId)) ? 0.92 : 0.08;
-            return (sId === selectedNodeId || tId === selectedNodeId) ? 0.95 : 0.08;
-          })
-          .attr("stroke-width", d => {
-            const sId = typeof d.source === "object" ? d.source.id : d.source;
-            const tId = typeof d.target === "object" ? d.target.id : d.target;
-            if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 3 : 1.3;
-            return (focusSet.has(sId) && focusSet.has(tId)) ? 2.5 : 1.3;
-          });
-        if (labelSel) {
-          labelSel.attr("opacity", d => {
-            const sId = typeof d.source === "object" ? d.source.id : d.source;
-            const tId = typeof d.target === "object" ? d.target.id : d.target;
-            if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.06;
-            return (sId === selectedNodeId || tId === selectedNodeId) ? 1 : 0.06;
-          });
+      mainLinkSel.each(d => {
+        const sId = typeof d.source === "object" ? d.source.id : d.source;
+        const tId = typeof d.target === "object" ? d.target.id : d.target;
+        if (highlightedEdgeIdx !== null && d.idx === highlightedEdgeIdx) {
+          focusSet.add(sId); focusSet.add(tId);
+        } else if (selectedNodeId && highlightedEdgeIdx === null && (sId === selectedNodeId || tId === selectedNodeId)) {
+          focusSet.add(sId); focusSet.add(tId);
         }
       });
+
+      mainNodeSel.attr("opacity", d => focusSet.has(d.id) ? 1 : 0.18);
+      mainLinkSel
+        .attr("opacity", d => {
+          const sId = typeof d.source === "object" ? d.source.id : d.source;
+          const tId = typeof d.target === "object" ? d.target.id : d.target;
+          if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.08;
+          return (sId === selectedNodeId || tId === selectedNodeId) ? 0.95 : 0.08;
+        })
+        .attr("stroke-width", d => {
+          const sId = typeof d.source === "object" ? d.source.id : d.source;
+          const tId = typeof d.target === "object" ? d.target.id : d.target;
+          if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 3 : 1.3;
+          return (focusSet.has(sId) && focusSet.has(tId)) ? 2.5 : 1.3;
+        });
+      if (mainLabelSel) {
+        mainLabelSel.attr("opacity", d => {
+          const sId = typeof d.source === "object" ? d.source.id : d.source;
+          const tId = typeof d.target === "object" ? d.target.id : d.target;
+          if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.06;
+          return (sId === selectedNodeId || tId === selectedNodeId) ? 1 : 0.06;
+        });
+      }
     }
 
     function showInspector(nodeId, edges) {
@@ -2399,6 +2984,11 @@
         `<span class="pill" style="background:${FIELD_COLORS[f] || '#64748b'}1a;border-color:${FIELD_COLORS[f] || '#cbd5e1'}55">${f}</span>`
       ).join("");
 
+      const egoBtnLabel = (networkLayoutMode === "ego" && egoFocalId === meta.id)
+        ? "&#x2190; Back to Full Graph"
+        : (networkLayoutMode === "ego" ? "&#x25CE; Center Ego Here" : "&#x25CE; Focus Ego-Network");
+      const egoBtn = `<span class="pill pill-link" id="insp-ego-jump" style="background:#1e293b;color:#ffffff;border-color:#1e293b">${egoBtnLabel}</span>`;
+
       const locBtn = meta.location && locationMap.has(meta.location)
         ? `<span class="pill pill-link" id="insp-loc-jump" title="Jump to ${meta.location} on Map">&#x1F4CD; ${meta.location} &rarr; Map</span>`
         : "";
@@ -2406,12 +2996,24 @@
       const tlBtn = `<span class="pill pill-link" id="insp-tl-jump" title="Compare ${meta.id} on Timeline Overlaps">&#x23F1; Compare Lifespan</span>`;
 
       document.getElementById("insp-meta").innerHTML = `
+        ${egoBtn}
         <span class="pill" style="background:${NODE_TYPE_COLORS[meta.type] || '#64748b'}22">${meta.type}</span>
         <span class="pill">${meta.era}</span>
         ${locBtn}
         ${tlBtn}
         ${fieldPills}
       `;
+
+      const egoJumpEl = document.getElementById("insp-ego-jump");
+      if (egoJumpEl) {
+        egoJumpEl.addEventListener("click", () => {
+          if (networkLayoutMode === "ego" && egoFocalId === meta.id) {
+            setNetworkLayoutMode("full");
+          } else {
+            focusEgoOn(meta.id);
+          }
+        });
+      }
 
       const jumpEl = document.getElementById("insp-loc-jump");
       if (jumpEl) {
@@ -2441,7 +3043,7 @@
     // =========================================================================
     // LEAFLET MAP RENDERER
     // =========================================================================
-    function renderMapInto(mapObj, routeLayer, markerLayer, markerLookup, locations, spatialRoutes, cityStats, isSplit) {
+    function renderMapInto(mapObj, routeLayer, markerLayer, markerLookup, locations, spatialRoutes, cityStats) {
       if (!mapObj) return;
       routeLayer.clearLayers();
       markerLayer.clearLayers();
@@ -2529,17 +3131,6 @@
           });
         }
 
-        marker.on("click", () => {
-          if (isSplit) {
-            selectedNodeId = null;
-            highlightedEdgeIdx = null;
-            selectedCityFilter = loc.location;
-            document.getElementById("split-net-status").textContent = `Hub: ${loc.location} (${loc.entities.length} entities)`;
-            document.getElementById("split-clear-btn").style.display = "inline";
-            applyGraphHighlighting();
-          }
-        });
-
         marker.addTo(markerLayer);
         markerLookup.set(loc.location, marker);
       });
@@ -2553,13 +3144,10 @@
 
     function flyToLocation(locName, openPop) {
       const loc = locationMap.get(locName);
-      if (!loc) return;
-      const targetMap = activeTab === "split" ? splitMap : mainMap;
-      const lookup = activeTab === "split" ? splitMarkerLookup : mainMarkerLookup;
-      if (!targetMap) return;
-      targetMap.flyTo([loc.lat, loc.lng], Math.max(targetMap.getZoom(), 5), { duration: 0.6 });
-      if (openPop && lookup.has(locName)) {
-        setTimeout(() => lookup.get(locName).openPopup(), 450);
+      if (!loc || !mainMap) return;
+      mainMap.flyTo([loc.lat, loc.lng], Math.max(mainMap.getZoom(), 5), { duration: 0.6 });
+      if (openPop && mainMarkerLookup.has(locName)) {
+        setTimeout(() => mainMarkerLookup.get(locName).openPopup(), 450);
       }
     }
 
@@ -3073,8 +3661,9 @@
           tr.addEventListener("click", () => {
             highlightedEdgeIdx = highlightedEdgeIdx === e.idx ? null : e.idx;
             selectedNodeId = e.from;
-            selectedCityFilter = null;
-            if (activeTab !== "network" && activeTab !== "split") switchTab("network");
+            if (networkLayoutMode === "ego") egoFocalId = e.from;
+            if (activeTab !== "network") switchTab("network");
+            else if (networkLayoutMode === "ego") renderAll();
             showInspector(e.from, edges);
             renderSidebar(edges, locations);
             applyGraphHighlighting();
@@ -3085,7 +3674,6 @@
         thead.innerHTML = `<tr><th>Location</th><th>Era</th><th>Entities</th></tr>`;
         locations.forEach(loc => {
           const tr = document.createElement("tr");
-          if (selectedCityFilter === loc.location) tr.classList.add("highlighted");
           const color = ERA_COLORS[loc.era] || "#475569";
           const names = (loc.entities || []).map(e => e.id).join(", ");
           tr.innerHTML = `
@@ -3094,7 +3682,7 @@
             <td style="color:#475569">${names}</td>
           `;
           tr.addEventListener("click", () => {
-            if (activeTab !== "map" && activeTab !== "split") switchTab("map");
+            if (activeTab !== "map") switchTab("map");
             setTimeout(() => flyToLocation(loc.location, true), 120);
           });
           tbody.appendChild(tr);
@@ -3462,10 +4050,11 @@
       if (tabName === "map") setSidebarMode("locations", false);
       else if (tabName === "network") setSidebarMode("edges", false);
 
-      document.getElementById("ctrl-color-wrap").style.display = (tabName === "network" || tabName === "split") ? "flex" : "none";
-      document.getElementById("ctrl-edge-wrap").style.display = tabName === "network" ? "flex" : "none";
-      document.getElementById("ctrl-city-wrap").style.display = (tabName === "map" || tabName === "split") ? "flex" : "none";
-      document.getElementById("ctrl-arrow-wrap").style.display = (tabName === "map" || tabName === "split") ? "flex" : "none";
+      document.getElementById("ctrl-netmode-wrap").style.display = tabName === "network" ? "inline-flex" : "none";
+      document.getElementById("ctrl-color-wrap").style.display = tabName === "network" ? "flex" : "none";
+      document.getElementById("ctrl-edge-wrap").style.display = (tabName === "network" && networkLayoutMode === "full") ? "flex" : "none";
+      document.getElementById("ctrl-city-wrap").style.display = tabName === "map" ? "flex" : "none";
+      document.getElementById("ctrl-arrow-wrap").style.display = tabName === "map" ? "flex" : "none";
 
       renderAll();
 
@@ -3477,17 +4066,6 @@
             mainMapFitted = true;
           }
         }, 60);
-      } else if (tabName === "split") {
-        if (!splitMap) {
-          const inst = initLeafletInstance("split-map-container");
-          splitMap = inst.map; splitRouteLayer = inst.routes; splitMarkerLayer = inst.markers;
-        }
-        setTimeout(() => {
-          splitMap.invalidateSize();
-          const data = getFilteredData();
-          renderMapInto(splitMap, splitRouteLayer, splitMarkerLayer, splitMarkerLookup, data.locations, data.spatialRoutes, data.cityStats, true);
-          fitMapToVisible(splitMap, data.locations);
-        }, 80);
       }
     }
 
@@ -3510,14 +4088,9 @@
       renderSidebar(edges, locations);
 
       if (activeTab === "network") {
-        renderNetworkInto("#graph-svg", "#graph-container", nodes, edges, false);
+        renderNetworkView(nodes, edges);
       } else if (activeTab === "map") {
-        renderMapInto(mainMap, mainRouteLayer, mainMarkerLayer, mainMarkerLookup, locations, spatialRoutes, cityStats, false);
-      } else if (activeTab === "split") {
-        renderNetworkInto("#split-graph-svg", "#split-graph-container", nodes, edges, true);
-        if (splitMap) {
-          renderMapInto(splitMap, splitRouteLayer, splitMarkerLayer, splitMarkerLookup, locations, spatialRoutes, cityStats, true);
-        }
+        renderMapInto(mainMap, mainRouteLayer, mainMarkerLayer, mainMarkerLookup, locations, spatialRoutes, cityStats);
       } else if (activeTab === "timeline") {
         renderTimelineView();
       } else if (activeTab === "tracer") {
@@ -3584,12 +4157,26 @@
       applyGraphHighlighting();
     });
 
-    document.getElementById("split-clear-btn").addEventListener("click", () => {
-      selectedNodeId = null;
-      selectedCityFilter = null;
-      document.getElementById("split-clear-btn").style.display = "none";
-      document.getElementById("split-net-status").textContent = "";
-      applyGraphHighlighting();
+    // Focused Ego-Network Controls
+    document.getElementById("netmode-full-btn").addEventListener("click", () => setNetworkLayoutMode("full"));
+    document.getElementById("netmode-ego-btn").addEventListener("click", () => setNetworkLayoutMode("ego"));
+    document.getElementById("ego-exit-btn").addEventListener("click", () => setNetworkLayoutMode("full"));
+    document.getElementById("ego-focal-select").addEventListener("change", (e) => {
+      egoFocalId = e.target.value;
+      selectedNodeId = egoFocalId;
+      renderAll();
+    });
+    document.getElementById("ego-hop-1").addEventListener("click", () => {
+      egoDepth = 1;
+      renderAll();
+    });
+    document.getElementById("ego-hop-2").addEventListener("click", () => {
+      egoDepth = 2;
+      renderAll();
+    });
+    document.getElementById("ego-show-labels").addEventListener("change", (e) => {
+      egoShowLabels = e.target.checked;
+      renderAll();
     });
 
     // Timeline Overlaps Controls
@@ -3660,19 +4247,20 @@
       e.target.textContent = collapsed ? "Show Sidebar" : "Hide Sidebar";
       setTimeout(() => {
         if (mainMap) mainMap.invalidateSize();
-        if (splitMap) splitMap.invalidateSize();
+        if (activeTab === "network" && networkLayoutMode === "ego") renderAll();
         if (activeTab === "timeline") renderTimelineView();
       }, 80);
     });
 
     document.getElementById("reset-view-btn").addEventListener("click", () => {
       if (activeTab === "network" && mainZoom) {
-        d3.select("#graph-svg").transition().duration(350).call(mainZoom.transform, d3.zoomIdentity);
+        if (networkLayoutMode === "ego") {
+          renderAll();
+        } else {
+          d3.select("#graph-svg").transition().duration(350).call(mainZoom.transform, d3.zoomIdentity);
+        }
       } else if (activeTab === "map") {
         fitMapToVisible(mainMap, getFilteredData().locations);
-      } else if (activeTab === "split") {
-        if (splitZoom) d3.select("#split-graph-svg").transition().duration(350).call(splitZoom.transform, d3.zoomIdentity);
-        fitMapToVisible(splitMap, getFilteredData().locations);
       } else if (activeTab === "timeline") {
         initTimelineSelection();
         renderTimelineView();
@@ -3702,7 +4290,6 @@
       maxYearFilter = parseInt(slider.max, 10);
       selectedNodeId = null;
       highlightedEdgeIdx = null;
-      selectedCityFilter = null;
       buildFilterControls();
       renderAll();
     });
@@ -3735,6 +4322,7 @@
     async function init() {
       try {
         buildFilterControls();
+        document.getElementById("ctrl-netmode-wrap").style.display = "none";
         document.getElementById("ctrl-color-wrap").style.display = "none";
         document.getElementById("ctrl-edge-wrap").style.display = "none";
         document.getElementById("ctrl-city-wrap").style.display = "none";
