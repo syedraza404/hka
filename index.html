@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Historical Knowledge Atlas — Lineage, Map & Lifespan Overlaps</title>
+  <title>Historical Knowledge Atlas — Lineage Network, Spatial Map &amp; Timeline Overlaps</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -38,34 +38,64 @@
     header {
       background: var(--navy);
       color: #fff;
-      padding: 10px 18px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       border-bottom: 1px solid #334155;
       flex-shrink: 0;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-icon {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
-    }
-    .brand h1 { font-size: 14.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
-    .brand p { font-size: 11.5px; color: #cbd5e1; margin-top: 1px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .source-badge { font-size: 11px; color: #cbd5e1; text-align: right; margin-right: 4px; }
-    .source-badge strong { color: #fff; display: block; font-size: 11.5px; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .brand p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+
+    .source-badge {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      text-align: right;
+      margin-right: 4px;
+    }
+
+    .source-badge strong { color: #fff; display: block; font-size: 12px; }
 
     .btn {
-      background: #334155; color: #fff; border: 1px solid #475569;
-      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
-      cursor: pointer; transition: background 0.15s; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 5px;
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
+
     .btn:hover { background: #475569; }
     .btn-light { background: #fff; color: var(--navy); border: 1px solid var(--border); }
     .btn-light:hover { background: #f1f5f9; }
@@ -74,255 +104,890 @@
 
     /* Sub-nav Tabs */
     .tab-bar {
-      background: #fff; border-bottom: 1px solid var(--border);
-      padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-shrink: 0; overflow-x: auto;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      overflow-x: auto;
     }
-    .tabs { display: flex; gap: 1px; flex-shrink: 0; }
-    .tab-btn {
-      background: none; border: none; border-bottom: 2px solid transparent;
-      padding: 10px 11px; font-size: 12.5px; font-weight: 500; color: var(--slate);
-      cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn:hover { color: var(--navy-dark); }
-    .tab-btn.active { color: var(--navy-dark); border-bottom-color: var(--navy); font-weight: 700; }
 
-    .canvas-controls { display: flex; align-items: center; gap: 11px; font-size: 12px; color: var(--slate); flex-shrink: 0; }
-    .canvas-controls label { display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
-    .canvas-controls select { font-size: 11.5px; padding: 3px 6px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: var(--navy-dark); }
+    .tabs { display: flex; gap: 2px; flex-shrink: 0; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--navy-dark); }
+    .tab-btn.active {
+      color: var(--navy-dark);
+      border-bottom-color: var(--navy);
+      font-weight: 700;
+    }
+
+    .canvas-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--slate);
+      flex-shrink: 0;
+    }
+
+    .canvas-controls label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .canvas-controls select {
+      font-size: 12px;
+      padding: 3px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--navy-dark);
+    }
 
     /* Main Workspace */
-    .workspace { flex: 1; display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      min-height: 0;
+    }
+
     .workspace.sidebar-collapsed { grid-template-columns: 1fr 0px; }
     .workspace.sidebar-collapsed aside { display: none; }
 
-    .main-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; background: #fff; }
-    .view-panel { display: none; flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .view-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
     .view-panel.active { display: flex; flex-direction: column; }
 
     /* Graph & Map Containers */
     #graph-container, #split-graph-container {
-      flex: 1; position: relative; overflow: hidden;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
       background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
     }
-    #graph-svg, #split-graph-svg { width: 100%; height: 100%; display: block; cursor: grab; }
+
+    #graph-svg, #split-graph-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
     #graph-svg:active, #split-graph-svg:active { cursor: grabbing; }
-    #map-container, #split-map-container { flex: 1; width: 100%; min-height: 0; z-index: 1; }
+
+    #map-container, #split-map-container {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      z-index: 1;
+    }
 
     /* Split View */
-    .split-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-    .split-pane { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-    .split-pane:first-child { border-right: 2px solid var(--border); }
-    .split-banner {
-      background: #f8fafc; border-bottom: 1px solid var(--border);
-      padding: 6px 12px; font-size: 11.5px; color: var(--slate);
-      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+    .split-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
     }
+
+    .split-pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .split-pane:first-child { border-right: 2px solid var(--border); }
+
+    .split-banner {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      color: var(--slate);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .split-banner strong { color: var(--navy-dark); }
 
-    /* Floating Node Inspector */
+    /* Timeline Overlaps View */
+    .tl-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 0;
+      background: #f8fafc;
+    }
+
+    .tl-controls {
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .tl-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .tl-search-wrap { position: relative; }
+
+    .tl-search-wrap input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .tl-search-wrap input:focus { border-color: var(--navy); }
+
+    .tl-dropdown {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      z-index: 40;
+      display: none;
+    }
+
+    .tl-dropdown.open { display: block; }
+
+    .tl-dropdown-item {
+      padding: 6px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tl-dropdown-item:hover { background: #f1f5f9; }
+    .tl-dropdown-item.selected { background: #eff6ff; font-weight: 600; color: #1d4ed8; }
+
+    .tl-selected-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 225px;
+      overflow-y: auto;
+    }
+
+    .tl-selected-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    .tl-selected-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tl-selected-name {
+      font-weight: 600;
+      color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tl-selected-dates {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tl-remove-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .tl-remove-btn:hover { color: #dc2626; }
+
+    .tl-option-group {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .tl-option-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .tl-summary-box {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .tl-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .tl-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tl-chart-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    #tl-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    #tl-scrubber-card {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      width: 245px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+      display: none;
+      z-index: 30;
+    }
+
+    #tl-scrubber-card.visible { display: block; }
+
+    .tl-scrubber-year {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 4px;
+    }
+
+    .tl-scrubber-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .tl-edge-tooltip {
+      position: fixed;
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      pointer-events: none;
+      z-index: 2000;
+      max-width: 280px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+
+    .tl-pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+    }
+
+    .tl-pair-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #0d9488;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .tl-pair-card.gap { border-left-color: #94a3b8; }
+    .tl-pair-names { font-weight: 700; color: var(--navy-dark); margin-bottom: 3px; }
+    .tl-pair-metric { font-weight: 600; color: #0f766e; font-size: 12.5px; margin-bottom: 3px; }
+    .tl-pair-card.gap .tl-pair-metric { color: #64748b; }
+    .tl-pair-meta { font-size: 11px; color: var(--slate); line-height: 1.38; }
+
+    /* Floating Node Inspector Card */
     .inspector-card {
-      position: absolute; top: 14px; left: 14px; width: 320px; max-height: calc(100% - 28px);
-      overflow-y: auto; background: rgba(255, 255, 255, 0.97); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
-      display: none; z-index: 25;
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 320px;
+      max-height: calc(100% - 28px);
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      display: none;
+      z-index: 25;
     }
+
     .inspector-card.visible { display: block; }
-    .inspector-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .inspector-title { font-size: 14.5px; font-weight: 700; color: var(--navy-dark); }
-    .inspector-close { background: none; border: none; font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; }
-    .inspector-meta { font-size: 11.5px; color: var(--slate); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
-    .pill {
-      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px;
-      font-weight: 600; background: #f1f5f9; color: var(--navy); border: 1px solid #e2e8f0;
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
     }
-    .pill-link { cursor: pointer; background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+    .inspector-title { font-size: 14.5px; font-weight: 700; color: var(--navy-dark); }
+
+    .inspector-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .inspector-meta {
+      font-size: 11.5px;
+      color: var(--slate);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #e2e8f0;
+    }
+
+    .pill-link {
+      cursor: pointer;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
     .pill-link:hover { background: #dbeafe; }
-    .inspector-desc { font-size: 12.5px; line-height: 1.48; color: #334155; margin-bottom: 10px; }
-    .inspector-links { border-top: 1px solid var(--border); padding-top: 8px; font-size: 12px; }
-    .inspector-links h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 6px; }
-    .inspector-links ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+    .inspector-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .inspector-links {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 12px;
+    }
+
+    .inspector-links h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .inspector-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .inspector-links li { line-height: 1.35; color: #334155; }
 
-    /* Leaflet Styling */
+    /* Custom Leaflet Popups & Tooltips */
     .city-label-tooltip {
-      background: rgba(255, 255, 255, 0.9); border: 1px solid #cbd5e1; border-radius: 4px;
-      padding: 1px 5px; font-size: 10.5px; font-weight: 600; color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #0f172a;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
     .city-label-tooltip::before { display: none; }
-    .leaflet-popup-content-wrapper { border-radius: 10px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16); border: 1px solid #e2e8f0; }
-    .leaflet-popup-content { margin: 12px 14px; width: 280px !important; font-family: inherit; }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      border: 1px solid #e2e8f0;
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      width: 280px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
     .popup-title { font-size: 14px; font-weight: 700; color: var(--navy-dark); margin-bottom: 3px; }
     .popup-coords { font-size: 11px; color: var(--muted); margin-bottom: 7px; }
-    .popup-entities { font-size: 11.5px; color: #1e293b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 8px; margin-bottom: 7px; line-height: 1.4; }
+    .popup-entities {
+      font-size: 11.5px;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      line-height: 1.4;
+    }
     .popup-notes { font-size: 12px; line-height: 1.45; color: #334155; margin-bottom: 8px; }
-    .popup-badge { display: inline-block; background: #f1f5f9; border: 1px solid #e2e8f0; color: var(--navy); font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
+    .popup-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
 
     /* Shared Era Slider Footer */
-    .era-bar { background: #fff; border-top: 1px solid var(--border); padding: 9px 18px 11px; flex-shrink: 0; }
-    .era-bar.hidden { display: none; }
-    .era-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 12px; }
+    .era-bar {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 20px 12px;
+      flex-shrink: 0;
+    }
+
+    .era-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
     .era-bar-top strong { color: var(--navy-dark); }
     .era-count { color: var(--muted); font-size: 11.5px; }
+
     #era-slider { width: 100%; accent-color: var(--navy); cursor: pointer; }
-    .era-ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 3px; gap: 4px; }
+
+    .era-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      gap: 4px;
+    }
 
     /* Right Sidebar */
-    aside { border-left: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; min-height: 0; }
-    .sidebar-top { padding: 9px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-direction: column; gap: 7px; }
-    .sidebar-top input { width: 100%; padding: 6px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; outline: none; }
+    aside {
+      border-left: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-top {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sidebar-top input {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+
     .sidebar-top input:focus { border-color: var(--navy); }
+
     .sidebar-mode-row { display: flex; gap: 6px; }
-    .mode-pill { flex: 1; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 8px; font-size: 11.5px; font-weight: 600; color: var(--slate); cursor: pointer; }
-    .mode-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .mode-pill {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
     .table-wrap { flex: 1; overflow-y: auto; min-height: 0; }
 
     table.data-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    table.data-table thead th { position: sticky; top: 0; background: #f1f5f9; color: var(--navy); text-align: left; padding: 7px 8px; font-weight: 600; border-bottom: 1px solid var(--border); z-index: 2; }
-    table.data-table tbody td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: top; line-height: 1.32; }
+    table.data-table thead th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: var(--navy);
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+
+    table.data-table tbody td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.32;
+    }
+
     table.data-table tbody tr { cursor: pointer; }
     table.data-table tbody tr:hover { background: #f8fafc; }
     table.data-table tbody tr.highlighted { background: #e0f2fe; }
 
-    .filters-box { border-top: 1px solid var(--border); padding: 10px 12px; background: #f8fafc; flex-shrink: 0; max-height: 265px; overflow-y: auto; }
-    .filters-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-    .filters-box h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--slate); }
-    .mini-reset { background: none; border: none; color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; }
-    .filters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+    .filters-box {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: #f8fafc;
+      flex-shrink: 0;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .filters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .filters-box h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate);
+    }
+
+    .mini-reset {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-reset:hover { text-decoration: underline; }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
     .filter-col h4 { font-size: 11px; color: var(--navy); margin-bottom: 5px; }
-    .filter-item { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: #334155; margin-bottom: 4px; cursor: pointer; }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: #334155;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
-    .field-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-    .field-chip { font-size: 10.5px; padding: 3px 7px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-    .field-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-    /* ============================================================ */
-    /* TIMELINE OVERLAPS (LIFESPAN SWIMLANE TAB)                    */
-    /* ============================================================ */
-    .overlaps-shell { flex: 1; display: grid; grid-template-columns: 270px 1fr; min-height: 0; background: #f8fafc; }
-    .ov-controls {
-      background: #ffffff; border-right: 1px solid var(--border);
-      padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
-    }
-    .ov-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.45px; color: var(--muted); font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .ov-search-wrap { position: relative; }
-    .ov-search-wrap input { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; outline: none; }
-    .ov-search-wrap input:focus { border-color: var(--navy); }
-    .ov-suggestions {
-      position: absolute; top: 100%; left: 0; right: 0; background: #fff;
-      border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 3px; max-height: 210px;
-      overflow-y: auto; z-index: 40; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); display: none;
-    }
-    .ov-suggestions.open { display: block; }
-    .ov-sugg-item { padding: 6px 9px; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
-    .ov-sugg-item:hover { background: #f1f5f9; }
-
-    .ov-selected-list { display: flex; flex-direction: column; gap: 5px; max-height: 235px; overflow-y: auto; }
-    .ov-sel-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 11.5px;
-    }
-    .ov-sel-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .ov-sel-name { font-weight: 600; color: var(--navy-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ov-sel-dates { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-    .ov-remove-btn { background: none; border: none; color: #94a3b8; font-size: 15px; line-height: 1; cursor: pointer; padding: 0 2px; }
-    .ov-remove-btn:hover { color: #dc2626; }
-
-    .ov-contemp-row { display: flex; gap: 5px; }
-    .ov-contemp-row select { flex: 1; min-width: 0; padding: 5px 7px; font-size: 11.5px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
-
-    .ov-opt-group { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #334155; }
-    .ov-opt-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-
-    .ov-summary-card {
-      background: #f1f5f9; border: 1px solid #cbd5e1; border-left: 3px solid #d97706;
-      border-radius: 7px; padding: 10px 11px; font-size: 11.5px; line-height: 1.5; color: #334155;
-    }
-    .ov-summary-card strong { color: var(--navy-dark); }
-
-    .ov-main { overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    .ov-head-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
-    .ov-head-row h2 { font-size: 16px; color: var(--navy-dark); }
-    .ov-head-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .ov-chart-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 14px 10px; position: relative; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    #ov-chart-wrap { position: relative; width: 100%; overflow-x: auto; }
-    #ov-svg { display: block; width: 100%; min-width: 640px; }
-
-    .ov-scrubber-box {
-      position: absolute; top: 12px; right: 14px; width: 235px;
-      background: rgba(15, 23, 42, 0.94); color: #f8fafc;
-      border-radius: 8px; padding: 10px 12px; font-size: 11.5px; line-height: 1.45;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25); pointer-events: none; display: none; z-index: 20;
-    }
-    .ov-scrubber-box.visible { display: block; }
-    .ov-scrubber-yr { font-size: 12.5px; font-weight: 700; color: #fbbf24; margin-bottom: 5px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-    .ov-scrubber-line { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-
-    .ov-tooltip {
-      position: fixed; background: rgba(15, 23, 42, 0.95); color: #fff;
-      padding: 7px 10px; border-radius: 6px; font-size: 11.5px; line-height: 1.4;
-      pointer-events: none; z-index: 2000; display: none; max-width: 280px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    .field-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
     }
 
-    .ov-pairwise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 11px; }
-    .ov-pair-card {
-      background: #fff; border: 1px solid var(--border); border-top: 3px solid #0d9488;
-      border-radius: 8px; padding: 11px 13px; font-size: 12px;
+    .field-chip {
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
     }
-    .ov-pair-card.is-gap { border-top-color: #94a3b8; }
-    .ov-pair-names { font-weight: 700; color: var(--navy-dark); margin-bottom: 3px; font-size: 12.5px; }
-    .ov-pair-metric { font-weight: 600; color: #0f766e; margin-bottom: 4px; }
-    .ov-pair-card.is-gap .ov-pair-metric { color: #64748b; }
-    .ov-pair-note { font-size: 11.5px; color: #475569; line-height: 1.4; }
+
+    .field-chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
 
     /* Secondary Analytical Panes */
     .scroll-pane { flex: 1; overflow: auto; padding: 20px; background: #f8fafc; }
-    .card-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+
+    .card-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
     .card-box h3 { font-size: 14.5px; color: var(--navy-dark); margin-bottom: 10px; }
     .card-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
-    .panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; max-width: 1160px; }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      max-width: 1160px;
+    }
 
     /* Path Tracer */
-    .tracer-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
+    .tracer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
     .tracer-field { display: flex; flex-direction: column; gap: 4px; min-width: 210px; }
     .tracer-field label { font-size: 11.5px; font-weight: 600; color: var(--slate); }
-    .tracer-field select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; background: #fff; }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font-size: 11.5px; color: var(--muted); }
-    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; color: var(--navy); cursor: pointer; font-weight: 500; }
+    .tracer-field select {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .preset-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 500;
+    }
     .preset-btn:hover { background: #e2e8f0; }
 
     .path-chain { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
-    .path-step { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 8px; padding: 11px 14px; }
-    .path-step-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-    .path-arrow { display: flex; align-items: center; gap: 8px; padding-left: 16px; font-size: 12px; color: var(--slate); }
+
+    .path-step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .path-step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .path-arrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--slate);
+    }
 
     /* Sub-tabs inside Brokers & Matrix */
     .subtab-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .subtab-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: var(--slate); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .subtab-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .subtab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
     .flow-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .flow-table th, .flow-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e2e8f0; }
+    .flow-table th, .flow-table td {
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 1px solid #e2e8f0;
+    }
     .flow-table th { background: #f8fafc; color: var(--navy); font-weight: 600; }
 
     .matrix-table { border-collapse: collapse; font-size: 10.5px; background: #fff; }
     .matrix-table th, .matrix-table td { border: 1px solid #e2e8f0; padding: 4px 5px; text-align: center; }
-    .matrix-table th.row-head { text-align: right; white-space: nowrap; background: #f8fafc; position: sticky; left: 0; z-index: 1; }
-    .matrix-table th.col-head { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; background: #f8fafc; max-height: 145px; }
+    .matrix-table th.row-head {
+      text-align: right;
+      white-space: nowrap;
+      background: #f8fafc;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+    .matrix-table th.col-head {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      background: #f8fafc;
+      max-height: 145px;
+    }
     .matrix-cell-active { color: #fff; font-weight: 700; }
 
     /* Teaching Lab & Docs */
-    .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 14px 0 20px; }
-    .prompt-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--navy); border-radius: 8px; padding: 14px 16px; }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin: 14px 0 22px;
+    }
+
+    .prompt-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
     .prompt-card h4 { font-size: 13.5px; color: var(--navy-dark); margin-bottom: 6px; }
     .prompt-card p { font-size: 12.5px; line-height: 1.5; color: #334155; }
+
     .help-content { max-width: 960px; line-height: 1.6; font-size: 13.5px; color: #334155; }
     .help-content h2 { font-size: 17px; color: var(--navy-dark); margin-bottom: 8px; }
     .help-content h3 { font-size: 14px; color: var(--navy); margin: 16px 0 6px; }
@@ -331,39 +996,65 @@
 
     /* Status Overlay */
     #status-overlay {
-      position: absolute; inset: 0; background: rgba(255, 255, 255, 0.96);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; z-index: 1200; gap: 12px;
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 1200;
+      gap: 12px;
     }
     #status-overlay.hidden { display: none; }
 
     /* SVG Typography */
-    .node-label { font-size: 10.5px; font-weight: 600; fill: #0f172a; pointer-events: none; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
-    .edge-label { font-size: 9px; font-style: italic; fill: #64748b; pointer-events: none; paint-order: stroke; stroke: #ffffff; stroke-width: 2.4px; }
+    .node-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #0f172a;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
 
-    @media (max-width: 1040px) {
-      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 260px; }
+    .edge-label {
+      font-size: 9px;
+      font-style: italic;
+      fill: #64748b;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 2.4px;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 270px; }
       aside { border-left: none; border-top: 1px solid var(--border); }
       .split-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
       .split-pane:first-child { border-right: none; border-bottom: 2px solid var(--border); }
-      .overlaps-shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow-y: auto; }
-      .ov-controls { border-right: none; border-bottom: 1px solid var(--border); }
+      .tl-layout { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
+      .tl-controls { border-right: none; border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-icon">☉</div>
+      <div class="brand-icon">&#x2609;</div>
       <div>
         <h1>Historical Knowledge Atlas</h1>
-        <p>Intellectual Lineage, Spatial Map & Lifespan Overlaps • Driven by atlas-data.xlsx</p>
+        <p>Intellectual Lineage, Spatial Map &amp; Lifespan Overlaps &bull; Driven by atlas-data.xlsx</p>
       </div>
     </div>
     <div class="header-actions">
       <div class="source-badge">
         <strong id="source-label">DATA SOURCE: atlas-data.xlsx</strong>
-        <span id="source-span">Antiquity – Classical Modernity</span>
+        <span id="source-span">Antiquity &ndash; Classical Modernity</span>
       </div>
       <input type="file" id="local-file-input" accept=".xlsx,.xls" style="display:none" />
       <button class="btn" onclick="document.getElementById('local-file-input').click()">Load Local .xlsx</button>
@@ -377,9 +1068,9 @@
       <button class="tab-btn active" data-tab="network">Network View</button>
       <button class="tab-btn" data-tab="map">Map View</button>
       <button class="tab-btn" data-tab="split">Split View</button>
-      <button class="tab-btn" data-tab="overlaps">Timeline Overlaps</button>
+      <button class="tab-btn" data-tab="timeline">Timeline Overlaps</button>
       <button class="tab-btn" data-tab="tracer">Path Tracer</button>
-      <button class="tab-btn" data-tab="brokers">Brokers & Matrix</button>
+      <button class="tab-btn" data-tab="brokers">Brokers &amp; Matrix</button>
       <button class="tab-btn" data-tab="eras">Era Analysis</button>
       <button class="tab-btn" data-tab="lab">Teaching Lab</button>
     </div>
@@ -413,7 +1104,7 @@
           <div class="inspector-card" id="inspector-card">
             <div class="inspector-header">
               <div class="inspector-title" id="insp-title"></div>
-              <button class="inspector-close" id="insp-close" title="Close">×</button>
+              <button class="inspector-close" id="insp-close" title="Close">&times;</button>
             </div>
             <div class="inspector-meta" id="insp-meta"></div>
             <div class="inspector-desc" id="insp-desc"></div>
@@ -427,19 +1118,21 @@
         <div id="map-container"></div>
       </section>
 
-      <!-- 3. SPLIT VIEW -->
+      <!-- 3. SPLIT VIEW (SYNCED NETWORK + MAP) -->
       <section class="view-panel" id="view-split">
         <div class="split-grid">
           <div class="split-pane">
             <div class="split-banner">
-              <span><strong>Network Topology</strong> — click a node to fly to its city</span>
+              <span><strong>Network Topology</strong> &mdash; click a node to fly to its city</span>
               <span id="split-net-status"></span>
             </div>
-            <div id="split-graph-container"><svg id="split-graph-svg"></svg></div>
+            <div id="split-graph-container">
+              <svg id="split-graph-svg"></svg>
+            </div>
           </div>
           <div class="split-pane">
             <div class="split-banner">
-              <span><strong>Spatial Geography</strong> — click a city to highlight its cluster</span>
+              <span><strong>Spatial Geography</strong> &mdash; click a city to highlight its cluster</span>
               <button class="mini-reset" id="split-clear-btn" style="display:none">Clear selection</button>
             </div>
             <div id="split-map-container"></div>
@@ -447,73 +1140,69 @@
         </div>
       </section>
 
-      <!-- 4. TIMELINE OVERLAPS (LIFESPAN SWIMLANES) -->
-      <section class="view-panel" id="view-overlaps">
-        <div class="overlaps-shell">
-          <div class="ov-controls">
+      <!-- 4. TIMELINE OVERLAPS VIEW -->
+      <section class="view-panel" id="view-timeline">
+        <div class="tl-layout">
+          <div class="tl-controls">
             <div>
-              <div class="ov-section-title">
-                <span>Select Thinkers (<span id="ov-count">0</span>)</span>
-                <button class="mini-reset" id="ov-clear-btn">Clear list</button>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="tl-section-title" style="margin:0">Select Thinkers (<span id="tl-count">0</span>)</div>
+                <button class="mini-reset" id="tl-clear-btn">Clear list</button>
               </div>
-              <div class="ov-search-wrap">
-                <input type="text" id="ov-search" placeholder="Search & add thinkers..." autocomplete="off" />
-                <div class="ov-suggestions" id="ov-suggestions"></div>
-              </div>
-              <div class="ov-selected-list" id="ov-selected-list" style="margin-top:8px"></div>
-            </div>
-
-            <div>
-              <div class="ov-section-title"><span>Find Contemporaries</span></div>
-              <div class="ov-contemp-row">
-                <select id="ov-contemp-select"></select>
-                <button class="btn btn-primary" id="ov-contemp-btn" style="padding:5px 9px;font-size:11.5px">Load</button>
+              <div class="tl-search-wrap" style="margin-top:6px">
+                <input type="text" id="tl-search" placeholder="Search &amp; click to add thinker..." autocomplete="off" />
+                <div class="tl-dropdown" id="tl-dropdown"></div>
               </div>
             </div>
 
-            <div>
-              <div class="ov-section-title"><span>Timeline View Options</span></div>
-              <div class="ov-opt-group">
-                <label><input type="radio" name="ov-mode" id="ov-mode-prop" value="proportional" checked /> Proportional (Strict Chronology)</label>
-                <label><input type="radio" name="ov-mode" id="ov-mode-comp" value="compressed" /> Compressed Gaps (<code>//</code> axis breaks)</label>
-                <hr style="border:none;border-top:1px solid #e2e8f0;margin:3px 0" />
-                <label><input type="checkbox" id="ov-opt-overlap" checked /> Show Overlap Band</label>
-                <label><input type="checkbox" id="ov-opt-scrubber" checked /> Live Age Scrubber</label>
-                <label><input type="checkbox" id="ov-opt-links" checked /> Historical Links (Live vs. Posthumous)</label>
-              </div>
-            </div>
+            <div class="tl-selected-list" id="tl-selected-list"></div>
 
             <div>
-              <div class="ov-section-title"><span>Overlap Summary</span></div>
-              <div class="ov-summary-card" id="ov-summary-card">Select at least two thinkers to inspect shared lifetimes and historical gaps.</div>
+              <button class="btn btn-light" id="tl-contemp-btn" style="width:100%;justify-content:center;font-size:11.5px">
+                Find Contemporaries of 1st Thinker
+              </button>
             </div>
+
+            <div class="tl-option-group">
+              <div class="tl-section-title" style="margin:0">Timeline Scale</div>
+              <label><input type="radio" name="tl-scale" value="proportional" checked /> Proportional (Strict Chronology)</label>
+              <label><input type="radio" name="tl-scale" value="compressed" /> Compressed Gaps (Axis Break //)</label>
+            </div>
+
+            <div class="tl-option-group">
+              <div class="tl-section-title" style="margin:0">Overlays</div>
+              <label><input type="checkbox" id="tl-opt-overlap" checked /> Mutual overlap ribbon</label>
+              <label><input type="checkbox" id="tl-opt-scrubber" checked /> Live age-at-year scrubber</label>
+              <label><input type="checkbox" id="tl-opt-links" checked /> Dataset links (Live vs. Posthumous)</label>
+            </div>
+
+            <div class="tl-summary-box" id="tl-summary-box"></div>
           </div>
 
-          <div class="ov-main">
-            <div class="ov-head-row">
+          <div class="tl-main">
+            <div class="tl-header-row">
               <div>
-                <h2 id="ov-main-title">Timeline Swimlane View: Shared Lifespans</h2>
-                <div class="ov-head-sub" id="ov-span-subtitle">Hover across the chart to inspect ages at any year; solid connectors mark live dialogue and dashed connectors mark posthumous engagement.</div>
+                <h3 style="font-size:15px;color:var(--navy-dark)" id="tl-title">Lifespan Swimlane View</h3>
+                <p style="font-size:12px;color:var(--muted);margin-top:2px">Hover across bars to inspect everyone&rsquo;s exact age in any year. Solid vertical connectors mark contemporary exchanges; dashed connectors mark posthumous engagement.</p>
               </div>
               <div class="preset-row" style="margin:0">
-                <button class="preset-btn ov-preset" data-set="sci17">17th c. Sci. Rev.</button>
-                <button class="preset-btn ov-preset" data-set="soc">Classical Sociology</button>
-                <button class="preset-btn ov-preset" data-set="islamic">Islamicate Golden Age</button>
-                <button class="preset-btn ov-preset" data-set="scholastic">Scholastic & Andalusi</button>
-                <button class="preset-btn ov-preset" data-set="cosmos">Long-Arc Cosmology</button>
+                <button class="preset-btn tl-preset" data-group="sci17">17th c. Mechanics &amp; Politics</button>
+                <button class="preset-btn tl-preset" data-group="islamicate">Islamicate Golden Age</button>
+                <button class="preset-btn tl-preset" data-group="sociology">Classical Sociology</button>
+                <button class="preset-btn tl-preset" data-group="cosmology">Long-Arc Cosmology</button>
               </div>
             </div>
 
-            <div class="ov-chart-card">
-              <div id="ov-chart-wrap">
-                <svg id="ov-svg"></svg>
-                <div class="ov-scrubber-box" id="ov-scrubber-box"></div>
+            <div class="tl-chart-card">
+              <div id="tl-svg-wrap">
+                <svg id="tl-svg"></svg>
               </div>
+              <div id="tl-scrubber-card"></div>
             </div>
 
             <div>
-              <h3 style="font-size:14px;color:var(--navy-dark);margin-bottom:10px">Pairwise Overlap & Gap Analysis</h3>
-              <div class="ov-pairwise-grid" id="ov-pairwise-grid"></div>
+              <h3 style="font-size:13.5px;color:var(--navy-dark);margin-bottom:8px">Pairwise Overlap &amp; Gap Analysis</h3>
+              <div class="tl-pairs-grid" id="tl-pairs-grid"></div>
             </div>
           </div>
         </div>
@@ -523,8 +1212,8 @@
       <section class="view-panel" id="view-tracer">
         <div class="scroll-pane">
           <div class="card-box" style="max-width:960px">
-            <h3>Path Tracer: “How Did X Reach Y?”</h3>
-            <p class="card-subtitle">Trace the shortest intellectual and geographic chain between any two entities. Toggle undirected traversal to include reverse critiques (e.g., <em>Galileo → Aristotle</em>).</p>
+            <h3>Path Tracer: &ldquo;How Did X Reach Y?&rdquo;</h3>
+            <p class="card-subtitle">Trace the shortest intellectual and geographic chain between any two entities in your filtered atlas. Toggle undirected traversal to include reverse critiques (e.g., <em>Galileo &rarr; Aristotle</em>).</p>
             <div class="tracer-controls">
               <div class="tracer-field">
                 <label for="trace-from">Starting Entity</label>
@@ -541,11 +1230,11 @@
             </div>
             <div class="preset-row">
               <span>Classroom presets:</span>
-              <button class="preset-btn trace-preset" data-from="Aryabhata" data-to="Newton">Aryabhata → Newton</button>
-              <button class="preset-btn trace-preset" data-from="Nasir al-Din al-Tusi" data-to="Newton">Al-Tusi → Newton</button>
-              <button class="preset-btn trace-preset" data-from="Adam Smith" data-to="Darwin">Adam Smith → Darwin</button>
-              <button class="preset-btn trace-preset" data-from="Aristotle" data-to="W. E. B. Du Bois">Aristotle → Du Bois</button>
-              <button class="preset-btn trace-preset" data-from="Thales" data-to="Weber">Thales → Weber</button>
+              <button class="preset-btn tracer-preset" data-from="Aryabhata" data-to="Newton">Aryabhata &rarr; Newton</button>
+              <button class="preset-btn tracer-preset" data-from="Nasir al-Din al-Tusi" data-to="Newton">Al-Tusi &rarr; Newton</button>
+              <button class="preset-btn tracer-preset" data-from="Adam Smith" data-to="Darwin">Adam Smith &rarr; Darwin</button>
+              <button class="preset-btn tracer-preset" data-from="Aristotle" data-to="W. E. B. Du Bois">Aristotle &rarr; Du Bois</button>
+              <button class="preset-btn tracer-preset" data-from="Thales" data-to="Weber">Thales &rarr; Weber</button>
             </div>
             <div id="tracer-output"></div>
           </div>
@@ -556,8 +1245,8 @@
       <section class="view-panel" id="view-brokers">
         <div class="scroll-pane">
           <div class="subtab-bar">
-            <button class="subtab-btn active" data-sub="sna">SNA Brokerage & Centrality</button>
-            <button class="subtab-btn" data-sub="routes">Spatial Routes & Flow</button>
+            <button class="subtab-btn active" data-sub="sna">SNA Brokerage &amp; Centrality</button>
+            <button class="subtab-btn" data-sub="routes">Spatial Routes &amp; Flow</button>
             <button class="subtab-btn" data-sub="matrix">Adjacency Matrix</button>
           </div>
           <div id="brokers-content"></div>
@@ -574,47 +1263,47 @@
         <div class="scroll-pane">
           <div class="help-content">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-              <h2 style="margin:0">Teaching Lab & Methodology</h2>
+              <h2 style="margin:0">Teaching Lab &amp; Methodology</h2>
               <a class="btn btn-primary" href="atlas-data.xlsx" download>Download atlas-data.xlsx</a>
             </div>
-            <p>This open-access atlas treats intellectual history as a relational, spatial, and temporal network rather than a list of isolated geniuses. Every view updates live from one Excel workbook (<code>atlas-data.xlsx</code>), enabling students and faculty to interrogate, contest, and extend the dataset with zero coding.</p>
+            <p>This open-access atlas treats intellectual history as a relational, spatial, and temporal network rather than a list of isolated geniuses. Every visualization updates live from one Excel workbook (<code>atlas-data.xlsx</code>), enabling students and instructors to interrogate, contest, and extend the dataset with zero coding.</p>
 
             <h3>Seminar Exercises</h3>
             <div class="lab-grid">
               <div class="prompt-card">
                 <h4>1. Audit the Silences</h4>
-                <p>Filter the atlas by <strong>Sociologist</strong> or scrub to <strong>1400 CE</strong>. Notice how Ibn Khaldun sits in Tunis outside the Paris–London citation loop. Which knowledge traditions, oral networks, or regions fall off this map—and what evidence would bring them in?</p>
+                <p>Filter the atlas by <strong>Sociologist</strong> or scrub the slider to <strong>1400 CE</strong>. Notice how Ibn Khaldun sits in Tunis outside the Paris&ndash;London citation loop. Which knowledge traditions, oral networks, or regions fall off this map&mdash;and what data would bring them in?</p>
               </div>
               <div class="prompt-card">
-                <h4>2. Live Dialogue vs. Retroactive Canon</h4>
-                <p>Open <strong>Timeline Overlaps</strong> with the <em>17th c. Sci. Rev.</em> or <em>Classical Sociology</em> preset. Hover to compare exact ages (e.g., Marx at 57 while Durkheim is 17 and Weber is 11) and contrast solid contemporary links against dashed posthumous critiques.</p>
+                <h4>2. Contest the Coding</h4>
+                <p>Inspect any <strong>Critique</strong> edge (such as <em>Galileo &rarr; Aristotle</em> or <em>Marx &rarr; Hegel</em>). What continuities are hidden when we code a relationship as Critique rather than Lineage? Download the spreadsheet, recode three edges, and re-upload locally to test how the graph shifts.</p>
               </div>
               <div class="prompt-card">
-                <h4>3. Brokerage vs. “Transmission Belt”</h4>
-                <p>Open <strong>Brokers & Matrix</strong> and compare <em>Betweenness Centrality</em> against <em>Total Degree</em>. Observe how hubs like Baghdad, Toledo, Al-Khwarizmi, and Newton emerge as structural brokers mathematically—without reducing Islamicate scholars to passive translators.</p>
+                <h4>3. Live vs. Posthumous Dialogue</h4>
+                <p>Open <strong>Timeline Overlaps</strong> and load <em>17th c. Mechanics &amp; Politics</em> or <em>Classical Sociology</em>. Scrub across <strong>1636</strong> and <strong>1875</strong> to compare real-time generational overlap against retrospective canon-building.</p>
               </div>
               <div class="prompt-card">
-                <h4>4. Contest the Coding</h4>
-                <p>Inspect any <strong>Critique</strong> edge (such as <em>Galileo → Aristotle</em> or <em>Marx → Hegel</em>). What continuities disappear when an edge is coded as Critique? Download <code>atlas-data.xlsx</code>, recode three rows, and re-upload locally via <strong>Load Local .xlsx</strong>.</p>
+                <h4>4. Brokerage vs. &ldquo;Transmission Belt&rdquo;</h4>
+                <p>Open <strong>Brokers &amp; Matrix</strong> and compare <em>Betweenness Centrality</em> against <em>Total Degree</em>. Why do hubs like Baghdad, Toledo, Al-Khwarizmi, and Newton emerge as structural brokers mathematically&mdash;without labeling Islamicate or medieval scholars as mere translators?</p>
               </div>
             </div>
 
-            <h3>Extending Beyond 1920 (Auto-Activating Placeholders)</h3>
-            <p>Both <code>atlas-data.xlsx</code> and this webpage already include pre-wired hooks for <strong>Postmodern & STS Turn (1961–1999)</strong> and <strong>Contemporary Era (2000+)</strong>:</p>
+            <h3>How to Extend Beyond 1920 (Built-In Placeholders)</h3>
+            <p>The current dataset concludes at <strong>1920 (Classical Modernity)</strong>, but both <code>atlas-data.xlsx</code> and this webpage already include pre-configured hooks for <strong>Postmodern &amp; STS Turn (1961&ndash;1999)</strong> and <strong>Contemporary Era (2000+)</strong>:</p>
             <ul>
-              <li>Add thinkers (e.g., <em>Robert K. Merton</em>, <em>Thomas Kuhn</em>, <em>Michel Foucault</em>, <em>Donna Haraway</em>, <em>Bruno Latour</em>) to the <code>Nodes</code> tab with birth–death ranges in <code>Dates</code> (e.g., <code>1926–1984 CE</code> or <code>b. 1944</code>).</li>
-              <li>Add any new cities to <code>Locations</code> and connections to <code>Edges</code>.</li>
-              <li>Replace <code>atlas-data.xlsx</code> on GitHub (or load locally): era ticks, distribution bars, lifespan swimlanes, spatial routes, and centrality rankings activate automatically with zero HTML edits.</li>
+              <li><strong>Add thinkers</strong> (e.g., <em>Robert K. Merton</em>, <em>Thomas Kuhn</em>, <em>Michel Foucault</em>, <em>Donna Haraway</em>, <em>Bruno Latour</em>) to the <code>Nodes</code> tab using the existing Era dropdown, birth&ndash;death <code>Dates</code> (for automatic swimlane rendering), and comma-separated <code>Fields</code>.</li>
+              <li><strong>Add cities</strong> (if not already present) to the <code>Locations</code> tab with decimal <code>Latitude</code> and <code>Longitude</code>.</li>
+              <li><strong>Add links</strong> to the <code>Edges</code> tab with numeric <code>Year</code> values. Spatial routes, era slider ticks, distribution buckets, swimlane links, and SNA centrality rankings activate automatically as soon as you replace <code>atlas-data.xlsx</code> on GitHub or click <strong>Load Local .xlsx</strong>.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <!-- SHARED BOTTOM ERA SLIDER -->
-      <div class="era-bar" id="era-bar-footer">
+      <div class="era-bar">
         <div class="era-bar-top">
-          <div><strong>Filter by Era:</strong> <span id="era-range-label">600 BCE — 1920 CE</span></div>
-          <div class="era-count" id="visible-stats">0 entities • 0 connections • 0 hubs</div>
+          <div><strong>Filter by Era:</strong> <span id="era-range-label">600 BCE &mdash; 1920 CE</span></div>
+          <div class="era-count" id="visible-stats">0 entities &bull; 0 connections &bull; 0 hubs</div>
         </div>
         <input type="range" id="era-slider" min="-600" max="1950" step="10" value="1950" />
         <div class="era-ticks" id="era-ticks"></div>
@@ -638,7 +1327,7 @@
       </div>
       <div class="filters-box">
         <div class="filters-header">
-          <h3>Legend & Filters</h3>
+          <h3>Legend &amp; Filters</h3>
           <button class="mini-reset" id="reset-filters-btn">Reset All</button>
         </div>
         <div class="filters-grid">
@@ -659,9 +1348,18 @@
     </aside>
   </div>
 
-  <div class="ov-tooltip" id="ov-tooltip"></div>
+  <div class="tl-edge-tooltip" id="tl-edge-tooltip"></div>
 
   <script>
+    window.addEventListener("error", function(ev) {
+      const box = document.getElementById("status-text");
+      const btn = document.getElementById("fallback-upload-btn");
+      if (box && !document.getElementById("status-overlay").classList.contains("hidden")) {
+        box.innerHTML = "Startup error: <code>" + (ev.message || "Unknown script error") + "</code>";
+        if (btn) btn.style.display = "inline-block";
+      }
+    });
+
     const EXCEL_FILE = "atlas-data.xlsx";
 
     const NODE_TYPE_COLORS = {
@@ -678,7 +1376,6 @@
       "Critique": "#dc2626"
     };
 
-    // Pre-wired through Contemporary Era — future eras auto-activate upon Excel upload
     const ERA_COLORS = {
       "Antiquity": "#d99b26",
       "Classical Indian Math": "#d96b27",
@@ -705,34 +1402,32 @@
       "Sociologist": "#be185d"
     };
 
-    const SWIMLANE_PALETTE = [
-      "#0d9488", "#4f46e5", "#7c3aed", "#d97706", "#e11d48",
-      "#0284c7", "#16a34a", "#b45309", "#2563eb", "#9333ea"
-    ];
-
     const ERA_BINS = [
-      { label: "Antiquity (≤ 450 CE)", tick: "Antiquity", min: -9999, max: 450 },
-      { label: "Classical Indian Math (451–749)", tick: "Indian Math", min: 451, max: 749 },
-      { label: "Islamicate Golden Age (750–1050)", tick: "Islamicate", min: 750, max: 1050 },
-      { label: "Medieval Scholastic & Andalusi (1051–1399)", tick: "Medieval", min: 1051, max: 1399 },
-      { label: "Renaissance (1400–1530)", tick: "Renaissance", min: 1400, max: 1530 },
-      { label: "Scientific Revolution (1531–1688)", tick: "Sci. Rev.", min: 1531, max: 1688 },
-      { label: "Enlightenment (1689–1799)", tick: "Enlightenment", min: 1689, max: 1799 },
-      { label: "19th c. Modernity (1800–1899)", tick: "19th c.", min: 1800, max: 1899 },
-      { label: "Early–Mid 20th c. (1900–1960)", tick: "Early 20th c.", min: 1900, max: 1960 },
-      { label: "Postmodern & STS Turn (1961–1999)", tick: "Postmodern / STS", min: 1961, max: 1999 },
+      { label: "Antiquity (<= 450 CE)", tick: "Antiquity", min: -9999, max: 450 },
+      { label: "Classical Indian Math (451-749)", tick: "Indian Math", min: 451, max: 749 },
+      { label: "Islamicate Golden Age (750-1050)", tick: "Islamicate", min: 750, max: 1050 },
+      { label: "Medieval Scholastic & Andalusi (1051-1399)", tick: "Medieval", min: 1051, max: 1399 },
+      { label: "Renaissance (1400-1530)", tick: "Renaissance", min: 1400, max: 1530 },
+      { label: "Scientific Revolution (1531-1688)", tick: "Sci. Rev.", min: 1531, max: 1688 },
+      { label: "Enlightenment (1689-1799)", tick: "Enlightenment", min: 1689, max: 1799 },
+      { label: "19th c. Modernity (1800-1899)", tick: "19th c.", min: 1800, max: 1899 },
+      { label: "Early-Mid 20th c. (1900-1960)", tick: "Early 20th c.", min: 1900, max: 1960 },
+      { label: "Postmodern & STS Turn (1961-1999)", tick: "Postmodern / STS", min: 1961, max: 1999 },
       { label: "Contemporary Era (2000+)", tick: "Contemporary", min: 2000, max: 9999 }
     ];
 
-    const OVERLAP_PRESETS = {
+    const TIMELINE_PRESETS = {
       sci17: ["Galileo", "Hobbes", "Descartes", "Locke", "Spinoza", "Newton"],
-      soc: ["Marx", "Durkheim", "Simmel", "Weber", "W. E. B. Du Bois"],
-      islamic: ["Al-Khwarizmi", "Hunayn ibn Ishaq", "Ibn al-Haytham", "Ibn Sina"],
-      scholastic: ["Ibn Rushd", "Thomas Aquinas", "Roger Bacon", "John Duns Scotus", "William of Ockham", "Ibn Khaldun"],
-      cosmos: ["Aristotle", "Ptolemy", "Nasir al-Din al-Tusi", "Copernicus", "Galileo", "Friedrich Bessel"]
+      islamicate: ["Al-Khwarizmi", "Hunayn ibn Ishaq", "Gerbert of Aurillac", "Ibn al-Haytham", "Ibn Sina"],
+      sociology: ["Comte", "Tocqueville", "Harriet Martineau", "Marx", "Durkheim", "Simmel", "Weber", "W. E. B. Du Bois"],
+      cosmology: ["Aristotle", "Ptolemy", "Nasir al-Din al-Tusi", "Copernicus", "Tycho Brahe", "Kepler", "Galileo", "Newton"]
     };
 
-    // State
+    const SWIMLANE_PALETTE = [
+      "#0d9488", "#4f46e5", "#7c3aed", "#d97706", "#e11d48", "#0284c7", "#16a34a", "#b45309", "#2563eb", "#64748b"
+    ];
+
+    // Core Application State
     let allEdges = [];
     let nodeMetadata = new Map();
     let locationMap = new Map();
@@ -756,14 +1451,14 @@
     let showCityLabels = true;
     let showArrows = true;
 
-    // Overlaps Tab State
-    let overlapSelected = [];
-    let overlapMode = "proportional";
-    let ovShowOverlap = true;
-    let ovShowScrubber = true;
-    let ovShowLinks = true;
+    // Timeline Overlaps State
+    let tlSelectedIds = [];
+    let tlScaleMode = "proportional";
+    let tlShowOverlap = true;
+    let tlShowScrubber = true;
+    let tlShowLinks = true;
 
-    // Graph / Map Handles
+    // Graph / Map Instances
     let mainSim = null, mainZoom = null, mainNodeSel = null, mainLinkSel = null, mainLabelSel = null;
     let splitSim = null, splitZoom = null, splitNodeSel = null, splitLinkSel = null;
     let mainMap = null, mainRouteLayer = null, mainMarkerLayer = null, mainMarkerLookup = new Map();
@@ -773,7 +1468,9 @@
 
     function normalizeRow(raw) {
       const out = {};
-      for (const k of Object.keys(raw)) out[k.trim().toLowerCase().replace(/\s+/g, "_")] = raw[k];
+      for (const k of Object.keys(raw)) {
+        out[k.trim().toLowerCase().replace(/\s+/g, "_")] = raw[k];
+      }
       return out;
     }
 
@@ -782,62 +1479,62 @@
       return REL_COLORS[cat] ? cat : "Intellectual Lineage";
     }
 
-    function formatYear(y) {
-      const n = Math.round(y);
-      return n < 0 ? `${Math.abs(n)} BCE` : `${n} CE`;
-    }
+    function formatYear(y) { return y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`; }
 
-    function formatYearShort(y) {
-      const n = Math.round(y);
-      return n < 0 ? `${Math.abs(n)} BCE` : `${n}`;
-    }
+    function formatShortYear(y) { return y < 0 ? `${Math.abs(y)} BCE` : `${y}`; }
 
-    function calendarSpan(y1, y2) {
+    function yearSpanDiff(y1, y2) {
       const lo = Math.min(y1, y2), hi = Math.max(y1, y2);
       const raw = hi - lo;
       return (lo < 0 && hi > 0) ? Math.max(0, raw - 1) : raw;
     }
 
-    function formatCoords(lat, lng) {
-      return `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? "E" : "W"}`;
-    }
-
-    // Parse birth-death spans automatically from Excel Dates column
     function parseLifespan(datesStr, fallbackYear) {
       const s = clean(datesStr);
-      const isBCE = /\b(BCE|BC)\b/i.test(s);
+      const fb = Number.isNaN(fallbackYear) ? 0 : fallbackYear;
+      if (!s) return { start: fb, end: fb, isPoint: true };
 
-      const mCent = s.match(/(\d+)(?:st|nd|rd|th)\s*[–\-]\s*(\d+)(?:st|nd|rd|th)\s*c\./i);
-      if (mCent) return { start: (parseInt(mCent[1], 10) - 1) * 100, end: parseInt(mCent[2], 10) * 100, isPoint: false };
+      const hasBce = /\bBCE?\b/i.test(s);
+      const hasCe = /(?:^|[^A-Za-z])(?:CE|AD)\b/i.test(s);
 
-      const mPres = s.match(/(?:b\.\s*)?(\d{3,4})\s*[–\-]\s*(?:present|now)/i);
-      if (mPres) return { start: parseInt(mPres[1], 10), end: new Date().getFullYear(), isPoint: false };
+      const mCent = s.match(/(\d+)(?:st|nd|rd|th)\s*[–—-]\s*(\d+)(?:st|nd|rd|th)\s*c\./i);
+      if (mCent) {
+        const c1 = parseInt(mCent[1], 10), c2 = parseInt(mCent[2], 10);
+        if (hasBce && !hasCe) return { start: -c1 * 100, end: -(c2 - 1) * 100, isPoint: false };
+        return { start: (c1 - 1) * 100, end: c2 * 100 - 1, isPoint: false };
+      }
 
-      const mBorn = s.match(/\bb\.\s*(\d{3,4})/i);
-      if (mBorn) return { start: parseInt(mBorn[1], 10), end: new Date().getFullYear(), isPoint: false };
+      const mCross = s.match(/(\d+)\s*BCE?\s*[–—-]\s*(\d+)\s*(?:CE|AD)/i);
+      if (mCross) {
+        return { start: -parseInt(mCross[1], 10), end: parseInt(mCross[2], 10), isPoint: false };
+      }
 
-      const mRange = s.match(/(\d{1,4})\s*(BCE|BC|CE|AD)?\s*[–\-]\s*(\d{1,4})\s*(BCE|BC|CE|AD)?/i);
+      const mPres = s.match(/(\d+)\s*[–—-]\s*present/i);
+      if (mPres) {
+        return { start: parseInt(mPres[1], 10), end: new Date().getFullYear(), isPoint: false };
+      }
+
+      const mRange = s.match(/(\d+)\s*[–—-]\s*(\d+)/);
       if (mRange) {
         let y1 = parseInt(mRange[1], 10);
-        const e1 = (mRange[2] || "").toUpperCase();
-        let y2 = parseInt(mRange[3], 10);
-        const e2 = (mRange[4] || "").toUpperCase();
-        if (e1 === "BCE" || e1 === "BC") y1 = -y1;
-        else if ((e2 === "BCE" || e2 === "BC") && !e1) { y1 = -y1; y2 = -y2; }
-        else if (e2 === "BCE" || e2 === "BC") y2 = -y2;
+        let y2 = parseInt(mRange[2], 10);
+        if (hasBce && !hasCe) { y1 = -y1; y2 = -y2; }
         if (y1 > y2) { const tmp = y1; y1 = y2; y2 = tmp; }
         return { start: y1, end: y2, isPoint: false };
       }
 
-      const mSingle = s.match(/(\d{1,4})/);
+      const mSingle = s.match(/(\d+)/);
       if (mSingle) {
         let y = parseInt(mSingle[1], 10);
-        if (isBCE) y = -y;
+        if (hasBce && !hasCe) y = -y;
         return { start: y, end: y, isPoint: true };
       }
 
-      const fy = Number.isFinite(fallbackYear) ? fallbackYear : 0;
-      return { start: fy, end: fy, isPoint: true };
+      return { start: fb, end: fb, isPoint: true };
+    }
+
+    function formatCoords(lat, lng) {
+      return `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? "E" : "W"}`;
     }
 
     function getNodeColor(node) {
@@ -853,23 +1550,37 @@
       const m = L.map(containerId, { center: [42.0, 18.0], zoom: 4, minZoom: 2, maxZoom: 12 });
       const lightGray = L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-        { attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ", maxZoom: 16 }
+        { attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ", maxZoom: 16 }
       ).addTo(m);
-      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 19 });
+      const osm = L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 }
+      );
       L.control.layers({ "Light Gray (Minimal)": lightGray, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(m);
-      return { map: m, routes: L.layerGroup().addTo(m), markers: L.layerGroup().addTo(m) };
+      return {
+        map: m,
+        routes: L.layerGroup().addTo(m),
+        markers: L.layerGroup().addTo(m)
+      };
     }
 
     function buildCurvedLatLngs(lat1, lng1, lat2, lng2, curveOffset) {
-      const midLat = (lat1 + lat2) / 2, midLng = (lng1 + lng2) / 2;
-      const dx = lng2 - lng1, dy = lat2 - lat1;
+      const midLat = (lat1 + lat2) / 2;
+      const midLng = (lng1 + lng2) / 2;
+      const dx = lng2 - lng1;
+      const dy = lat2 - lat1;
       const dist = Math.sqrt(dx * dx + dy * dy) || 1;
       const bend = Math.min(7.5, dist * 0.16) * curveOffset;
-      const ctrlLat = midLat + (dx / dist) * bend, ctrlLng = midLng - (dy / dist) * bend;
+      const ctrlLat = midLat + (dx / dist) * bend;
+      const ctrlLng = midLng - (dy / dist) * bend;
       const pts = [];
-      for (let i = 0; i <= 24; i++) {
-        const t = i / 24, inv = 1 - t;
-        pts.push([inv * inv * lat1 + 2 * inv * t * ctrlLat + t * t * lat2, inv * inv * lng1 + 2 * inv * t * ctrlLng + t * t * lng2]);
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, inv = 1 - t;
+        pts.push([
+          inv * inv * lat1 + 2 * inv * t * ctrlLat + t * t * lat2,
+          inv * inv * lng1 + 2 * inv * t * ctrlLng + t * t * lng2
+        ]);
       }
       return pts;
     }
@@ -880,7 +1591,8 @@
       Object.entries(NODE_TYPE_COLORS).forEach(([type, color]) => {
         const lbl = document.createElement("label");
         lbl.className = "filter-item";
-        lbl.innerHTML = `<input type="checkbox" ${activeNodeTypes.has(type) ? "checked" : ""} /><span class="dot" style="background:${color}"></span><span>${type}</span>`;
+        lbl.innerHTML = `<input type="checkbox" ${activeNodeTypes.has(type) ? "checked" : ""} />
+          <span class="dot" style="background:${color}"></span><span>${type}</span>`;
         lbl.querySelector("input").addEventListener("change", (e) => {
           if (e.target.checked) activeNodeTypes.add(type); else activeNodeTypes.delete(type);
           renderAll();
@@ -893,7 +1605,8 @@
       Object.entries(REL_COLORS).forEach(([cat, color]) => {
         const lbl = document.createElement("label");
         lbl.className = "filter-item";
-        lbl.innerHTML = `<input type="checkbox" ${activeRelTypes.has(cat) ? "checked" : ""} /><span class="swatch" style="background:${color}"></span><span>${cat}</span>`;
+        lbl.innerHTML = `<input type="checkbox" ${activeRelTypes.has(cat) ? "checked" : ""} />
+          <span class="swatch" style="background:${color}"></span><span>${cat}</span>`;
         lbl.querySelector("input").addEventListener("change", (e) => {
           if (e.target.checked) activeRelTypes.add(cat); else activeRelTypes.delete(cat);
           renderAll();
@@ -933,13 +1646,16 @@
         XLSX.utils.sheet_to_json(workbook.Sheets[locSheet], { defval: "" }).forEach(r => {
           const row = normalizeRow(r);
           const name = clean(row.location || row.city || row.name);
-          const lat = parseFloat(row.latitude ?? row.lat);
-          const lng = parseFloat(row.longitude ?? row.lon ?? row.lng);
+          const lat = parseFloat(row.latitude !== undefined && row.latitude !== "" ? row.latitude : row.lat);
+          const lng = parseFloat(row.longitude !== undefined && row.longitude !== "" ? row.longitude : (row.lon !== undefined && row.lon !== "" ? row.lon : row.lng));
           if (!name || Number.isNaN(lat) || Number.isNaN(lng)) return;
           const yr = parseInt(row.year, 10);
           const obj = {
-            location: name, hubTitle: clean(row.hub_title || row.title) || name, lat, lng,
-            era: clean(row.era) || "Historical", year: Number.isNaN(yr) ? 0 : yr,
+            location: name,
+            hubTitle: clean(row.hub_title || row.title) || name,
+            lat, lng,
+            era: clean(row.era) || "Historical",
+            year: Number.isNaN(yr) ? 0 : yr,
             displayDate: clean(row.display_date || row.dates) || (Number.isNaN(yr) ? "" : formatYear(yr)),
             notes: clean(row.notes || row.description)
           };
@@ -955,9 +1671,13 @@
           const name = clean(row.node || row.name || row.id);
           if (!name) return;
           const yr = parseInt(row.year, 10);
+          const safeYr = Number.isNaN(yr) ? 0 : yr;
           const datesStr = clean(row.dates);
-          const span = parseLifespan(datesStr, Number.isNaN(yr) ? 0 : yr);
-          const fieldArr = clean(row.fields || row.field || row.discipline).split(",").map(s => s.trim()).filter(Boolean);
+          const span = parseLifespan(datesStr, safeYr);
+          const fieldArr = clean(row.fields || row.field || row.discipline)
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
           nodeMetadata.set(name, {
             id: name,
             type: NODE_TYPE_COLORS[clean(row.node_type || row.type)] ? clean(row.node_type || row.type) : "People",
@@ -965,9 +1685,9 @@
             fields: fieldArr,
             location: clean(row.location || row.city),
             dates: datesStr,
-            year: Number.isNaN(yr) ? span.start : yr,
-            birthYear: span.start,
-            deathYear: span.end,
+            year: safeYr,
+            startYear: span.start,
+            endYear: span.end,
             isPointDate: span.isPoint,
             description: clean(row.description || row.notes)
           });
@@ -981,39 +1701,52 @@
         const to = clean(row.to || row.target);
         if (!from || !to) return;
         const yr = parseInt(row.year, 10);
+        const safeYr = Number.isNaN(yr) ? 0 : yr;
         const cat = normalizeCategory(clean(row.category));
         allEdges.push({
           idx, from, to,
           relationship: clean(row.relationship || row.label) || "Connected to",
           category: cat,
-          year: Number.isNaN(yr) ? 0 : yr,
+          year: safeYr,
           displayDate: clean(row.display_date || row.year_era) || (Number.isNaN(yr) ? "" : formatYear(yr)),
           notes: clean(row.notes || row.description)
         });
         [from, to].forEach(n => {
           if (!nodeMetadata.has(n)) {
-            nodeMetadata.set(n, { id: n, type: "People", era: "Historical", fields: [], location: "", dates: "", year: 0, birthYear: 0, deathYear: 0, isPointDate: true, description: "" });
+            nodeMetadata.set(n, {
+              id: n, type: "People", era: "Historical", fields: [], location: "",
+              dates: "", year: safeYr, startYear: safeYr, endYear: safeYr, isPointDate: true, description: ""
+            });
           }
         });
       });
 
       if (allEdges.length === 0) throw new Error("No valid rows with 'From' and 'To' columns found.");
 
-      const allYears = [...allEdges.map(e => e.year), ...Array.from(nodeMetadata.values()).map(n => n.year)];
-      const minRaw = Math.min(...allYears), maxRaw = Math.max(...allYears);
-      const minY = Math.floor(minRaw / 50) * 50, maxY = Math.ceil(maxRaw / 50) * 50;
+      const allYears = [
+        ...allEdges.map(e => e.year),
+        ...Array.from(nodeMetadata.values()).map(n => n.year)
+      ];
+      const minRaw = Math.min(...allYears);
+      const maxRaw = Math.max(...allYears);
+      const minY = Math.floor(minRaw / 50) * 50;
+      const maxY = Math.ceil(maxRaw / 50) * 50;
 
       const slider = document.getElementById("era-slider");
-      slider.min = minY; slider.max = maxY; slider.value = maxY;
+      slider.min = minY;
+      slider.max = maxY;
+      slider.value = maxY;
       maxYearFilter = maxY;
+
       document.getElementById("source-span").textContent = `${formatYear(minRaw)} – ${formatYear(maxRaw)}`;
 
       document.getElementById("era-ticks").innerHTML = ERA_BINS
         .filter(b => b.min <= maxRaw)
-        .map(b => `<span>${b.tick}</span>`).join("");
+        .map(b => `<span>${b.tick}</span>`)
+        .join("");
 
       populateTracerDropdowns();
-      initOverlapsControls();
+      initTimelineSelection();
       document.getElementById("status-overlay").classList.add("hidden");
       renderAll();
       fitMapToVisible(mainMap, getFilteredData().locations);
@@ -1031,10 +1764,12 @@
 
     function getFilteredData() {
       const q = searchQuery.toLowerCase();
+
       const edges = allEdges.filter(e => {
         if (e.year > maxYearFilter) return false;
         if (!activeRelTypes.has(e.category)) return false;
-        const fMeta = nodeMetadata.get(e.from), tMeta = nodeMetadata.get(e.to);
+        const fMeta = nodeMetadata.get(e.from);
+        const tMeta = nodeMetadata.get(e.to);
         if (!fMeta || !tMeta || !nodePassesFilters(fMeta) || !nodePassesFilters(tMeta)) return false;
         if (q) {
           const hay = `${e.from} ${e.to} ${e.relationship} ${e.category} ${e.displayDate} ${e.notes} ${fMeta.location} ${tMeta.location} ${fMeta.fields.join(" ")} ${tMeta.fields.join(" ")}`.toLowerCase();
@@ -1049,7 +1784,10 @@
         degreeMap.set(e.to, (degreeMap.get(e.to) || 0) + 1);
       });
 
-      const nodes = Array.from(degreeMap.keys()).map(id => ({ ...nodeMetadata.get(id), degree: degreeMap.get(id) || 1 }));
+      const nodes = Array.from(degreeMap.keys()).map(id => {
+        const meta = nodeMetadata.get(id);
+        return { ...meta, degree: degreeMap.get(id) || 1 };
+      });
 
       const cityEntities = new Map();
       nodes.forEach(n => {
@@ -1067,13 +1805,14 @@
       edges.forEach(e => {
         const fLoc = (nodeMetadata.get(e.from) || {}).location;
         const tLoc = (nodeMetadata.get(e.to) || {}).location;
-        if (!fLoc || !tLoc || fLoc === tLoc || !locationMap.has(fLoc) || !locationMap.has(tLoc)) return;
+        if (!fLoc || !tLoc || fLoc === tLoc) return;
+        if (!locationMap.has(fLoc) || !locationMap.has(tLoc)) return;
         const isTrans = e.category === "Translation & Synthesis";
         spatialRoutes.push({
           ...e,
           fromCity: isTrans ? tLoc : fLoc,
           toCity: isTrans ? fLoc : tLoc,
-          thinkerLink: isTrans ? `${e.to} → ${e.from}` : `${e.from} → ${e.to}`
+          thinkerLink: isTrans ? `${e.to} -> ${e.from}` : `${e.from} -> ${e.to}`
         });
       });
 
@@ -1088,11 +1827,12 @@
     }
 
     // =========================================================================
-    // D3 NETWORK RENDERER (Main + Split)
+    // D3 NETWORK RENDERER
     // =========================================================================
     function renderNetworkInto(svgSelector, containerSelector, nodes, edges, isSplit) {
       const container = document.querySelector(containerSelector);
-      const width = container.clientWidth || 720, height = container.clientHeight || 500;
+      const width = container.clientWidth || 720;
+      const height = container.clientHeight || 500;
       const svg = d3.select(svgSelector);
       svg.selectAll("*").remove();
 
@@ -1103,9 +1843,17 @@
       const prefix = isSplit ? "sp-arrow-" : "arrow-";
       Object.entries(REL_COLORS).forEach(([cat, color]) => {
         const id = prefix + cat.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
-        defs.append("marker").attr("id", id).attr("viewBox", "0 -5 10 10").attr("refX", 20).attr("refY", 0)
-          .attr("markerWidth", 5.5).attr("markerHeight", 5.5).attr("orient", "auto")
-          .append("path").attr("d", "M0,-5L10,0L0,5").attr("fill", color);
+        defs.append("marker")
+          .attr("id", id)
+          .attr("viewBox", "0 -5 10 10")
+          .attr("refX", 20)
+          .attr("refY", 0)
+          .attr("markerWidth", 5.5)
+          .attr("markerHeight", 5.5)
+          .attr("orient", "auto")
+          .append("path")
+          .attr("d", "M0,-5L10,0L0,5")
+          .attr("fill", color);
       });
 
       const g = svg.append("g");
@@ -1114,7 +1862,9 @@
 
       svg.on("click", (ev) => {
         if (ev.target.tagName === "svg") {
-          selectedNodeId = null; highlightedEdgeIdx = null; selectedCityFilter = null;
+          selectedNodeId = null;
+          highlightedEdgeIdx = null;
+          selectedCityFilter = null;
           document.getElementById("inspector-card").classList.remove("visible");
           document.getElementById("split-clear-btn").style.display = "none";
           document.getElementById("split-net-status").textContent = "";
@@ -1131,33 +1881,56 @@
         .force("center", d3.forceCenter(width / 2, height / 2))
         .force("collide", d3.forceCollide().radius(d => 20 + d.degree * 1.8));
 
-      const linkSel = g.append("g").selectAll("path").data(simLinks).join("path")
-        .attr("fill", "none").attr("stroke", d => REL_COLORS[d.category] || "#64748b")
-        .attr("stroke-width", 1.6).attr("opacity", 0.72)
+      const linkSel = g.append("g")
+        .selectAll("path")
+        .data(simLinks)
+        .join("path")
+        .attr("fill", "none")
+        .attr("stroke", d => REL_COLORS[d.category] || "#64748b")
+        .attr("stroke-width", 1.6)
+        .attr("opacity", 0.72)
         .attr("marker-end", d => `url(#${prefix}${d.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()})`);
 
       let labelSel = null;
       if (!isSplit) {
-        labelSel = g.append("g").selectAll("text").data(simLinks).join("text")
-          .attr("class", "edge-label").attr("text-anchor", "middle")
-          .style("display", showEdgeLabels ? "block" : "none").text(d => d.relationship);
+        labelSel = g.append("g")
+          .selectAll("text")
+          .data(simLinks)
+          .join("text")
+          .attr("class", "edge-label")
+          .attr("text-anchor", "middle")
+          .style("display", showEdgeLabels ? "block" : "none")
+          .text(d => d.relationship);
       }
 
-      const nodeSel = g.append("g").selectAll("g").data(simNodes).join("g").style("cursor", "pointer")
+      const nodeSel = g.append("g")
+        .selectAll("g")
+        .data(simNodes)
+        .join("g")
+        .style("cursor", "pointer")
         .call(d3.drag()
           .on("start", (ev, d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
           .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
           .on("end", (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; })
         );
 
-      nodeSel.append("circle").attr("r", d => Math.min(20, 7.5 + d.degree * 1.45))
-        .attr("fill", d => getNodeColor(d)).attr("stroke", "#ffffff").attr("stroke-width", 2);
-      nodeSel.append("text").attr("class", "node-label").attr("dy", d => Math.min(20, 7.5 + d.degree * 1.45) + 12)
-        .attr("text-anchor", "middle").text(d => d.id);
+      nodeSel.append("circle")
+        .attr("r", d => Math.min(20, 7.5 + d.degree * 1.45))
+        .attr("fill", d => getNodeColor(d))
+        .attr("stroke", "#ffffff")
+        .attr("stroke-width", 2);
+
+      nodeSel.append("text")
+        .attr("class", "node-label")
+        .attr("dy", d => Math.min(20, 7.5 + d.degree * 1.45) + 12)
+        .attr("text-anchor", "middle")
+        .text(d => d.id);
 
       nodeSel.on("click", (ev, d) => {
         ev.stopPropagation();
-        highlightedEdgeIdx = null; selectedCityFilter = null; selectedNodeId = d.id;
+        highlightedEdgeIdx = null;
+        selectedCityFilter = null;
+        selectedNodeId = d.id;
         if (!isSplit) {
           showInspector(d.id, edges);
         } else {
@@ -1179,125 +1952,184 @@
           const dr = Math.sqrt(dx * dx + dy * dy) * 1.45;
           return `M${d.source.x},${d.source.y}A${dr},${dr} 0 0,1 ${d.target.x},${d.target.y}`;
         });
-        if (labelSel) labelSel.attr("x", d => (d.source.x + d.target.x) / 2).attr("y", d => (d.source.y + d.target.y) / 2 - 4);
+        if (labelSel) {
+          labelSel
+            .attr("x", d => (d.source.x + d.target.x) / 2)
+            .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
+        }
         nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
       });
 
-      if (isSplit) { splitSim = sim; splitZoom = zb; splitNodeSel = nodeSel; splitLinkSel = linkSel; }
-      else { mainSim = sim; mainZoom = zb; mainNodeSel = nodeSel; mainLinkSel = linkSel; mainLabelSel = labelSel; }
+      if (isSplit) {
+        splitSim = sim; splitZoom = zb; splitNodeSel = nodeSel; splitLinkSel = linkSel;
+      } else {
+        mainSim = sim; mainZoom = zb; mainNodeSel = nodeSel; mainLinkSel = linkSel; mainLabelSel = labelSel;
+      }
       applyGraphHighlighting();
     }
 
     function applyGraphHighlighting() {
-      [{ nodeSel: mainNodeSel, linkSel: mainLinkSel, labelSel: mainLabelSel }, { nodeSel: splitNodeSel, linkSel: splitLinkSel, labelSel: null }]
-        .forEach(({ nodeSel, linkSel, labelSel }) => {
-          if (!nodeSel || !linkSel) return;
-          if (!selectedNodeId && highlightedEdgeIdx === null && !selectedCityFilter) {
-            nodeSel.attr("opacity", 1); linkSel.attr("opacity", 0.72).attr("stroke-width", 1.6);
-            if (labelSel) labelSel.attr("opacity", 0.9);
-            return;
-          }
-          const focusSet = new Set();
-          if (selectedCityFilter) nodeSel.each(d => { if (d.location === selectedCityFilter) focusSet.add(d.id); });
-          else if (selectedNodeId) focusSet.add(selectedNodeId);
+      const pairs = [
+        { nodeSel: mainNodeSel, linkSel: mainLinkSel, labelSel: mainLabelSel },
+        { nodeSel: splitNodeSel, linkSel: splitLinkSel, labelSel: null }
+      ];
 
-          linkSel.each(d => {
+      pairs.forEach(({ nodeSel, linkSel, labelSel }) => {
+        if (!nodeSel || !linkSel) return;
+
+        if (!selectedNodeId && highlightedEdgeIdx === null && !selectedCityFilter) {
+          nodeSel.attr("opacity", 1);
+          linkSel.attr("opacity", 0.72).attr("stroke-width", 1.6);
+          if (labelSel) labelSel.attr("opacity", 0.9);
+          return;
+        }
+
+        const focusSet = new Set();
+        if (selectedCityFilter) {
+          nodeSel.each(d => { if (d.location === selectedCityFilter) focusSet.add(d.id); });
+        } else if (selectedNodeId) {
+          focusSet.add(selectedNodeId);
+        }
+
+        linkSel.each(d => {
+          const sId = typeof d.source === "object" ? d.source.id : d.source;
+          const tId = typeof d.target === "object" ? d.target.id : d.target;
+          if (highlightedEdgeIdx !== null && d.idx === highlightedEdgeIdx) {
+            focusSet.add(sId); focusSet.add(tId);
+          } else if (selectedNodeId && highlightedEdgeIdx === null && (sId === selectedNodeId || tId === selectedNodeId)) {
+            focusSet.add(sId); focusSet.add(tId);
+          }
+        });
+
+        nodeSel.attr("opacity", d => focusSet.has(d.id) ? 1 : 0.18);
+        linkSel
+          .attr("opacity", d => {
             const sId = typeof d.source === "object" ? d.source.id : d.source;
             const tId = typeof d.target === "object" ? d.target.id : d.target;
-            if (highlightedEdgeIdx !== null && d.idx === highlightedEdgeIdx) { focusSet.add(sId); focusSet.add(tId); }
-            else if (selectedNodeId && highlightedEdgeIdx === null && (sId === selectedNodeId || tId === selectedNodeId)) { focusSet.add(sId); focusSet.add(tId); }
+            if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.08;
+            if (selectedCityFilter) return (focusSet.has(sId) || focusSet.has(tId)) ? 0.92 : 0.08;
+            return (sId === selectedNodeId || tId === selectedNodeId) ? 0.95 : 0.08;
+          })
+          .attr("stroke-width", d => {
+            const sId = typeof d.source === "object" ? d.source.id : d.source;
+            const tId = typeof d.target === "object" ? d.target.id : d.target;
+            if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 3 : 1.3;
+            return (focusSet.has(sId) && focusSet.has(tId)) ? 2.5 : 1.3;
           });
-
-          nodeSel.attr("opacity", d => focusSet.has(d.id) ? 1 : 0.18);
-          linkSel
-            .attr("opacity", d => {
-              const sId = typeof d.source === "object" ? d.source.id : d.source, tId = typeof d.target === "object" ? d.target.id : d.target;
-              if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.08;
-              if (selectedCityFilter) return (focusSet.has(sId) || focusSet.has(tId)) ? 0.92 : 0.08;
-              return (sId === selectedNodeId || tId === selectedNodeId) ? 0.95 : 0.08;
-            })
-            .attr("stroke-width", d => {
-              const sId = typeof d.source === "object" ? d.source.id : d.source, tId = typeof d.target === "object" ? d.target.id : d.target;
-              if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 3 : 1.3;
-              return (focusSet.has(sId) && focusSet.has(tId)) ? 2.5 : 1.3;
-            });
-          if (labelSel) labelSel.attr("opacity", d => {
-            const sId = typeof d.source === "object" ? d.source.id : d.source, tId = typeof d.target === "object" ? d.target.id : d.target;
+        if (labelSel) {
+          labelSel.attr("opacity", d => {
+            const sId = typeof d.source === "object" ? d.source.id : d.source;
+            const tId = typeof d.target === "object" ? d.target.id : d.target;
             if (highlightedEdgeIdx !== null) return d.idx === highlightedEdgeIdx ? 1 : 0.06;
             return (sId === selectedNodeId || tId === selectedNodeId) ? 1 : 0.06;
           });
-        });
+        }
+      });
     }
 
     function showInspector(nodeId, edges) {
       const card = document.getElementById("inspector-card");
       const meta = nodeMetadata.get(nodeId);
       if (!meta) return;
+
       const connected = edges.filter(e => e.from === nodeId || e.to === nodeId);
       document.getElementById("insp-title").textContent = meta.dates ? `${meta.id} (${meta.dates})` : meta.id;
 
       const fieldPills = (meta.fields || []).map(f =>
         `<span class="pill" style="background:${FIELD_COLORS[f] || '#64748b'}1a;border-color:${FIELD_COLORS[f] || '#cbd5e1'}55">${f}</span>`
       ).join("");
+
       const locBtn = meta.location && locationMap.has(meta.location)
-        ? `<span class="pill pill-link" id="insp-loc-jump">📍 ${meta.location} → Map</span>` : "";
-      const contempBtn = `<span class="pill pill-link" id="insp-contemp-jump">⏱ Contemporaries</span>`;
+        ? `<span class="pill pill-link" id="insp-loc-jump" title="Jump to ${meta.location} on Map">&#x1F4CD; ${meta.location} &rarr; Map</span>`
+        : "";
+
+      const tlBtn = `<span class="pill pill-link" id="insp-tl-jump" title="Compare ${meta.id} on Timeline Overlaps">&#x23F1; Compare Lifespan</span>`;
 
       document.getElementById("insp-meta").innerHTML = `
         <span class="pill" style="background:${NODE_TYPE_COLORS[meta.type] || '#64748b'}22">${meta.type}</span>
-        <span class="pill">${meta.era}</span>${locBtn}${contempBtn}${fieldPills}
+        <span class="pill">${meta.era}</span>
+        ${locBtn}
+        ${tlBtn}
+        ${fieldPills}
       `;
 
       const jumpEl = document.getElementById("insp-loc-jump");
-      if (jumpEl) jumpEl.addEventListener("click", () => { switchTab("map"); setTimeout(() => flyToLocation(meta.location, true), 120); });
-      document.getElementById("insp-contemp-jump").addEventListener("click", () => {
-        loadContemporariesOf(meta.id);
-        switchTab("overlaps");
-      });
+      if (jumpEl) {
+        jumpEl.addEventListener("click", () => {
+          switchTab("map");
+          setTimeout(() => flyToLocation(meta.location, true), 120);
+        });
+      }
+
+      const tlJumpEl = document.getElementById("insp-tl-jump");
+      if (tlJumpEl) {
+        tlJumpEl.addEventListener("click", () => {
+          if (!tlSelectedIds.includes(meta.id)) tlSelectedIds.unshift(meta.id);
+          switchTab("timeline");
+        });
+      }
 
       document.getElementById("insp-desc").textContent = meta.description || "Click connected nodes or scrub the era slider to explore this entity.";
-      const linksHtml = connected.map(e =>
-        e.from === nodeId
-          ? `<li>→ <strong>${e.to}</strong> <em>(${e.relationship}, ${e.displayDate})</em></li>`
-          : `<li>← <strong>${e.from}</strong> <em>(${e.relationship}, ${e.displayDate})</em></li>`
-      ).join("");
+      const linksHtml = connected.map(e => {
+        if (e.from === nodeId) return `<li>&rarr; <strong>${e.to}</strong> <em>(${e.relationship}, ${e.displayDate})</em></li>`;
+        return `<li>&larr; <strong>${e.from}</strong> <em>(${e.relationship}, ${e.displayDate})</em></li>`;
+      }).join("");
       document.getElementById("insp-links").innerHTML = `<h4>Connections (${connected.length})</h4><ul>${linksHtml}</ul>`;
       card.classList.add("visible");
     }
 
     // =========================================================================
-    // LEAFLET MAP RENDERER (Main + Split)
+    // LEAFLET MAP RENDERER
     // =========================================================================
     function renderMapInto(mapObj, routeLayer, markerLayer, markerLookup, locations, spatialRoutes, cityStats, isSplit) {
       if (!mapObj) return;
-      routeLayer.clearLayers(); markerLayer.clearLayers(); markerLookup.clear();
+      routeLayer.clearLayers();
+      markerLayer.clearLayers();
+      markerLookup.clear();
 
-      const pairTotals = new Map(), pairSeen = new Map();
+      const pairTotals = new Map();
+      const pairSeen = new Map();
       spatialRoutes.forEach(r => {
         const key = [r.fromCity, r.toCity].sort().join("|||");
         pairTotals.set(key, (pairTotals.get(key) || 0) + 1);
       });
 
       spatialRoutes.forEach(r => {
-        const fromLoc = locationMap.get(r.fromCity), toLoc = locationMap.get(r.toCity);
+        const fromLoc = locationMap.get(r.fromCity);
+        const toLoc = locationMap.get(r.toCity);
         if (!fromLoc || !toLoc) return;
+
         const key = [r.fromCity, r.toCity].sort().join("|||");
-        const total = pairTotals.get(key) || 1, idx = pairSeen.get(key) || 0;
+        const total = pairTotals.get(key) || 1;
+        const idx = pairSeen.get(key) || 0;
         pairSeen.set(key, idx + 1);
+
         const spread = total === 1 ? 1 : 0.65 + (idx - (total - 1) / 2) * 0.45;
         const pts = buildCurvedLatLngs(fromLoc.lat, fromLoc.lng, toLoc.lat, toLoc.lng, spread);
         const color = REL_COLORS[r.category] || "#475569";
 
-        const line = L.polyline(pts, { color, weight: 2, opacity: 0.68, dashArray: r.category === "Critique" ? "3 5" : "6 5" });
-        line.bindTooltip(`<strong>${r.fromCity} → ${r.toCity}</strong><br/>${r.thinkerLink} <em>(${r.relationship}, ${r.displayDate})</em>`, { sticky: true, opacity: 0.96 });
+        const line = L.polyline(pts, {
+          color,
+          weight: 2,
+          opacity: 0.68,
+          dashArray: r.category === "Critique" ? "3 5" : "6 5"
+        });
+        line.bindTooltip(
+          `<strong>${r.fromCity} &rarr; ${r.toCity}</strong><br/>${r.thinkerLink} <em>(${r.relationship}, ${r.displayDate})</em>`,
+          { sticky: true, opacity: 0.96 }
+        );
         line.addTo(routeLayer);
 
         if (showArrows && pts.length >= 18) {
           const p1 = pts[15], p2 = pts[17];
           const angle = Math.atan2(-(p2[0] - p1[0]), p2[1] - p1[1]) * (180 / Math.PI);
           const arrowIcon = L.divIcon({
-            className: "", iconSize: [11, 11], iconAnchor: [5.5, 5.5],
-            html: `<svg width="11" height="11" viewBox="0 0 12 12" style="transform:rotate(${angle}deg);overflow:visible"><path d="M2,2 L10,6 L2,10 L4.2,6 Z" fill="${color}" /></svg>`
+            className: "",
+            iconSize: [11, 11],
+            iconAnchor: [5.5, 5.5],
+            html: `<svg width="11" height="11" viewBox="0 0 12 12" style="transform:rotate(${angle}deg);overflow:visible">
+              <path d="M2,2 L10,6 L2,10 L4.2,6 Z" fill="${color}" />
+            </svg>`
           });
           L.marker(p2, { icon: arrowIcon, interactive: false }).addTo(routeLayer);
         }
@@ -1309,28 +2141,45 @@
         const color = ERA_COLORS[loc.era] || "#334155";
         const radius = Math.min(13, 6 + degree * 0.55);
 
-        const marker = L.circleMarker([loc.lat, loc.lng], { radius, fillColor: color, color: "#fff", weight: 2.2, opacity: 1, fillOpacity: 0.94 });
+        const marker = L.circleMarker([loc.lat, loc.lng], {
+          radius,
+          fillColor: color,
+          color: "#ffffff",
+          weight: 2.2,
+          opacity: 1,
+          fillOpacity: 0.94
+        });
+
         const entityList = (loc.entities || []).map(e => e.id).join(", ");
-        marker.bindPopup(`
+        const popupHtml = `
           <div class="popup-title">${loc.hubTitle}</div>
-          <div class="popup-coords">${formatCoords(loc.lat, loc.lng)} • ${loc.era}</div>
+          <div class="popup-coords">${formatCoords(loc.lat, loc.lng)} &bull; ${loc.era}</div>
           <div class="popup-entities"><strong>Active Entities (${loc.entities.length}):</strong> ${entityList}</div>
           <div class="popup-notes">${loc.notes}</div>
-          <div class="popup-badge">${st.incoming} incoming / ${st.outgoing} outgoing • Hub degree: ${degree}</div>
-        `, { maxWidth: 310 });
+          <div class="popup-badge">${st.incoming} incoming / ${st.outgoing} outgoing &bull; Hub degree: ${degree}</div>
+        `;
+        marker.bindPopup(popupHtml, { maxWidth: 310 });
 
         if (showCityLabels) {
-          marker.bindTooltip(loc.location, { permanent: true, direction: "bottom", offset: [0, radius + 2], className: "city-label-tooltip" });
+          marker.bindTooltip(loc.location, {
+            permanent: true,
+            direction: "bottom",
+            offset: [0, radius + 2],
+            className: "city-label-tooltip"
+          });
         }
 
         marker.on("click", () => {
           if (isSplit) {
-            selectedNodeId = null; highlightedEdgeIdx = null; selectedCityFilter = loc.location;
+            selectedNodeId = null;
+            highlightedEdgeIdx = null;
+            selectedCityFilter = loc.location;
             document.getElementById("split-net-status").textContent = `Hub: ${loc.location} (${loc.entities.length} entities)`;
             document.getElementById("split-clear-btn").style.display = "inline";
             applyGraphHighlighting();
           }
         });
+
         marker.addTo(markerLayer);
         markerLookup.set(loc.location, marker);
       });
@@ -1338,7 +2187,8 @@
 
     function fitMapToVisible(mapObj, locations) {
       if (!mapObj || !locations || locations.length === 0) return;
-      mapObj.fitBounds(L.latLngBounds(locations.map(l => [l.lat, l.lng])), { padding: [38, 38], maxZoom: 6 });
+      const bounds = L.latLngBounds(locations.map(l => [l.lat, l.lng]));
+      mapObj.fitBounds(bounds, { padding: [38, 38], maxZoom: 6 });
     }
 
     function flyToLocation(locName, openPop) {
@@ -1348,381 +2198,1207 @@
       const lookup = activeTab === "split" ? splitMarkerLookup : mainMarkerLookup;
       if (!targetMap) return;
       targetMap.flyTo([loc.lat, loc.lng], Math.max(targetMap.getZoom(), 5), { duration: 0.6 });
-      if (openPop && lookup.has(locName)) setTimeout(() => lookup.get(locName).openPopup(), 450);
+      if (openPop && lookup.has(locName)) {
+        setTimeout(() => lookup.get(locName).openPopup(), 450);
+      }
     }
 
     // =========================================================================
-    // TIMELINE OVERLAPS (LIFESPAN SWIMLANES, AXIS BREAKS & AGE SCRUBBER)
+    // TIMELINE OVERLAPS (LIFESPAN SWIMLANES, COMPRESSED GAPS & LIVE SCRUBBER)
     // =========================================================================
-    function initOverlapsControls() {
+    function initTimelineSelection() {
+      const defaults = TIMELINE_PRESETS.sci17.filter(id => nodeMetadata.has(id));
+      if (defaults.length >= 2) {
+        tlSelectedIds = defaults;
+      } else {
+        tlSelectedIds = Array.from(nodeMetadata.values())
+          .filter(n => !n.isPointDate)
+          .slice(0, 6)
+          .map(n => n.id);
+      }
+    }
+
+    function renderTimelineDropdown(filterText) {
+      const dd = document.getElementById("tl-dropdown");
+      const q = (filterText || "").toLowerCase();
       const allSorted = Array.from(nodeMetadata.values())
-        .filter(n => n.type === "People" || !n.isPointDate)
-        .sort((a, b) => a.birthYear - b.birthYear || a.id.localeCompare(b.id));
+        .filter(n => !q || n.id.toLowerCase().includes(q) || (n.era || "").toLowerCase().includes(q) || (n.location || "").toLowerCase().includes(q))
+        .sort((a, b) => a.startYear - b.startYear);
 
-      const contempSel = document.getElementById("ov-contemp-select");
-      contempSel.innerHTML = allSorted.map(n => `<option value="${n.id}">${n.id}</option>`).join("");
-      if (nodeMetadata.has("Ibn Sina")) contempSel.value = "Ibn Sina";
-
-      // Load default 17th-century preset (or fallback to first 5 people)
-      const defList = OVERLAP_PRESETS.sci17.filter(id => nodeMetadata.has(id));
-      overlapSelected = defList.length >= 2 ? defList : allSorted.slice(0, 5).map(n => n.id);
-      renderOverlapsList();
-    }
-
-    function loadContemporariesOf(targetId) {
-      const target = nodeMetadata.get(targetId);
-      if (!target) return;
-      const matches = Array.from(nodeMetadata.values())
-        .filter(n => n.type === "People" && !n.isPointDate)
-        .filter(n => n.id === targetId || (Math.max(n.birthYear, target.birthYear) <= Math.min(n.deathYear, target.deathYear)))
-        .sort((a, b) => a.birthYear - b.birthYear)
-        .slice(0, 10)
-        .map(n => n.id);
-      overlapSelected = matches.length ? matches : [targetId];
-      renderOverlapsList();
-      if (activeTab === "overlaps") renderOverlapsTab();
-    }
-
-    function renderOverlapsList() {
-      const list = document.getElementById("ov-selected-list");
-      document.getElementById("ov-count").textContent = overlapSelected.length;
-      list.innerHTML = "";
-      overlapSelected.forEach((id, i) => {
-        const meta = nodeMetadata.get(id);
-        if (!meta) return;
-        const col = SWIMLANE_PALETTE[i % SWIMLANE_PALETTE.length];
-        const row = document.createElement("div");
-        row.className = "ov-sel-row";
-        row.innerHTML = `
-          <div class="ov-sel-left">
-            <span class="dot" style="background:${col}"></span>
-            <div style="min-width:0">
-              <div class="ov-sel-name" title="${meta.id}">${meta.id}</div>
-              <div class="ov-sel-dates">${meta.dates || formatYear(meta.birthYear)}</div>
-            </div>
-          </div>
-          <button class="ov-remove-btn" title="Remove">×</button>
-        `;
-        row.querySelector(".ov-remove-btn").addEventListener("click", () => {
-          overlapSelected = overlapSelected.filter(x => x !== id);
-          renderOverlapsList();
-          renderOverlapsTab();
-        });
-        list.appendChild(row);
-      });
-    }
-
-    function findPeakOverlapWindow(items) {
-      const spanned = items.filter(d => !d.isPointDate);
-      if (spanned.length < 2) return null;
-
-      // First check if ALL spanned thinkers overlapped simultaneously
-      const allStart = Math.max(...spanned.map(d => d.birthYear));
-      const allEnd = Math.min(...spanned.map(d => d.deathYear));
-      if (allStart <= allEnd) {
-        return { start: allStart, end: allEnd, members: spanned.map(d => d.id), isAll: true };
-      }
-
-      // Otherwise find the peak simultaneous subset via sweep-line events
-      const events = [];
-      spanned.forEach(d => {
-        events.push({ year: d.birthYear, type: 1, id: d.id });
-        events.push({ year: d.deathYear, type: -1, id: d.id });
-      });
-      events.sort((a, b) => a.year - b.year || b.type - a.type);
-
-      const active = new Set();
-      let best = null;
-      for (let i = 0; i < events.length - 1; i++) {
-        if (events[i].type === 1) active.add(events[i].id);
-        else active.delete(events[i].id);
-        const y0 = events[i].year, y1 = events[i + 1].year;
-        if (active.size >= 2 && y1 >= y0) {
-          const dur = calendarSpan(y0, y1);
-          if (!best || active.size > best.members.length || (active.size === best.members.length && dur > calendarSpan(best.start, best.end))) {
-            best = { start: y0, end: y1, members: Array.from(active), isAll: false };
-          }
-        }
-      }
-      return best;
-    }
-
-    function renderOverlapsTab() {
-      const svg = d3.select("#ov-svg");
-      const summaryEl = document.getElementById("ov-summary-card");
-      const pairwiseEl = document.getElementById("ov-pairwise-grid");
-      const scrubBox = document.getElementById("ov-scrubber-box");
-      const tooltip = document.getElementById("ov-tooltip");
-      scrubBox.classList.remove("visible");
-
-      const items = overlapSelected
-        .map((id, origIdx) => {
-          const m = nodeMetadata.get(id);
-          return m ? { ...m, barColor: SWIMLANE_PALETTE[origIdx % SWIMLANE_PALETTE.length] } : null;
-        })
-        .filter(Boolean)
-        .sort((a, b) => a.birthYear - b.birthYear || a.deathYear - b.deathYear);
-
-      if (items.length === 0) {
-        svg.selectAll("*").remove();
-        svg.attr("height", 140);
-        summaryEl.innerHTML = "Use the search box or pick a classroom preset to compare lifespans.";
-        pairwiseEl.innerHTML = "";
+      dd.innerHTML = "";
+      if (allSorted.length === 0) {
+        dd.innerHTML = `<div class="tl-dropdown-item" style="color:#94a3b8;cursor:default">No matching entities</div>`;
         return;
       }
 
-      const minY = Math.min(...items.map(d => d.birthYear));
-      const maxY = Math.max(...items.map(d => d.deathYear));
-      document.getElementById("ov-main-title").textContent = `Timeline Swimlane View: Shared Lifespans (${formatYear(minY)} – ${formatYear(maxY)})`;
-
-      // Compute Piecewise Scale (Proportional vs. Compressed Gaps)
-      const wrapWidth = Math.max(660, document.getElementById("ov-chart-wrap").clientWidth || 760);
-      const margin = { top: 52, right: 34, bottom: 42, left: 26 };
-      const laneH = 44, laneGap = 14;
-      const chartH = margin.top + items.length * (laneH + laneGap) + margin.bottom + 14;
-      const plotLeft = margin.left, plotRight = wrapWidth - margin.right;
-      const plotW = plotRight - plotLeft;
-
-      let segments = [];
-      let axisBreaks = [];
-
-      if (overlapMode === "compressed") {
-        // Group items into clusters separated by gaps > 100 years
-        const clusters = [];
-        items.forEach(d => {
-          const last = clusters[clusters.length - 1];
-          if (!last || d.birthYear - last.end > 100) {
-            clusters.push({ start: d.birthYear, end: Math.max(d.deathYear, d.birthYear + 10) });
+      allSorted.slice(0, 40).forEach(n => {
+        const isSel = tlSelectedIds.includes(n.id);
+        const div = document.createElement("div");
+        div.className = "tl-dropdown-item" + (isSel ? " selected" : "");
+        div.innerHTML = `<span>${isSel ? "&#x2713; " : ""}${n.id}</span><span style="font-size:10.5px;color:#64748b">${n.dates || formatYear(n.year)}</span>`;
+        div.addEventListener("mousedown", (ev) => {
+          ev.preventDefault();
+          if (isSel) {
+            tlSelectedIds = tlSelectedIds.filter(id => id !== n.id);
           } else {
-            last.end = Math.max(last.end, d.deathYear);
+            tlSelectedIds.push(n.id);
           }
+          renderTimelineView();
+          renderTimelineDropdown(document.getElementById("tl-search").value);
         });
+        dd.appendChild(div);
+      });
+    }
 
-        if (clusters.length > 1) {
-          const breakW = 54;
-          const totalBreakW = breakW * (clusters.length - 1);
-          const availW = Math.max(200, plotW - totalBreakW);
-          const padded = clusters.map(c => {
-            const pad = Math.max(12, Math.round((c.end - c.start) * 0.1));
-            return { y0: c.start - pad, y1: c.end + pad };
-          });
-          const weights = padded.map(p => Math.max(40, p.y1 - p.y0));
-          const sumW = weights.reduce((a, b) => a + b, 0);
+    function buildPiecewiseScale(items, innerW, compressed) {
+      // Build continuous intervals; in compressed mode, collapse empty gaps > 120 years into a clean visual break
+      const rawMin = Math.min(...items.map(d => d.startYear));
+      const rawMax = Math.max(...items.map(d => d.endYear));
+      const span = Math.max(20, rawMax - rawMin);
+      const pad = Math.max(8, Math.round(span * 0.05));
 
-          let cursorX = plotLeft;
-          padded.forEach((p, idx) => {
-            const segW = Math.max(availW * 0.14, (weights[idx] / sumW) * availW);
-            segments.push({ y0: p.y0, y1: p.y1, x0: cursorX, x1: cursorX + segW });
-            cursorX += segW;
-            if (idx < padded.length - 1) {
-              axisBreaks.push({
-                x0: cursorX, x1: cursorX + breakW,
-                fromY: clusters[idx].end, toY: clusters[idx + 1].start,
-                gapYears: calendarSpan(clusters[idx].end, clusters[idx + 1].start)
-              });
-              cursorX += breakW;
-            }
-          });
-          // Normalize exact right edge
-          const scaleAdj = plotW / (cursorX - plotLeft);
-          segments.forEach(s => { s.x0 = plotLeft + (s.x0 - plotLeft) * scaleAdj; s.x1 = plotLeft + (s.x1 - plotLeft) * scaleAdj; });
-          axisBreaks.forEach(b => { b.x0 = plotLeft + (b.x0 - plotLeft) * scaleAdj; b.x1 = plotLeft + (b.x1 - plotLeft) * scaleAdj; });
-        }
+      if (!compressed || items.length < 2) {
+        const dMin = rawMin - pad;
+        const dMax = rawMax + pad;
+        const scale = d3.scaleLinear().domain([dMin, dMax]).range([0, innerW]);
+        return {
+          xOf: (yr) => scale(yr),
+          yearOf: (px) => Math.round(scale.invert(px)),
+          segments: [{ min: dMin, max: dMax, x0: 0, x1: innerW }],
+          breaks: [],
+          domainMin: dMin,
+          domainMax: dMax
+        };
       }
 
-      if (segments.length === 0) {
-        const span = Math.max(40, maxY - minY);
-        const pad = Math.max(10, Math.round(span * 0.08));
-        segments = [{ y0: minY - pad, y1: maxY + pad, x0: plotLeft, x1: plotRight }];
+      // Merge overlapping intervals into clusters
+      const intervals = items.map(d => ({ s: d.startYear, e: d.endYear })).sort((a, b) => a.s - b.s);
+      const clusters = [];
+      intervals.forEach(iv => {
+        if (clusters.length === 0 || iv.s > clusters[clusters.length - 1].e + 120) {
+          clusters.push({ s: iv.s, e: iv.e });
+        } else {
+          clusters[clusters.length - 1].e = Math.max(clusters[clusters.length - 1].e, iv.e);
+        }
+      });
+
+      if (clusters.length <= 1) {
+        const dMin = rawMin - pad;
+        const dMax = rawMax + pad;
+        const scale = d3.scaleLinear().domain([dMin, dMax]).range([0, innerW]);
+        return {
+          xOf: (yr) => scale(yr),
+          yearOf: (px) => Math.round(scale.invert(px)),
+          segments: [{ min: dMin, max: dMax, x0: 0, x1: innerW }],
+          breaks: [],
+          domainMin: dMin,
+          domainMax: dMax
+        };
       }
 
-      function yearToX(y) {
-        for (const s of segments) {
-          if (y >= s.y0 && y <= s.y1) return s.x0 + ((y - s.y0) / Math.max(1, s.y1 - s.y0)) * (s.x1 - s.x0);
+      const breakW = 46;
+      const totalBreakW = breakW * (clusters.length - 1);
+      const availW = Math.max(200, innerW - totalBreakW);
+      const paddedClusters = clusters.map(c => {
+        const cPad = Math.max(10, Math.round((c.e - c.s) * 0.08));
+        return { min: c.s - cPad, max: c.e + cPad, yrs: Math.max(30, (c.e - c.s) + 2 * cPad) };
+      });
+      const totalYrs = paddedClusters.reduce((acc, c) => acc + c.yrs, 0);
+
+      const segments = [];
+      const breaks = [];
+      let curX = 0;
+      paddedClusters.forEach((c, i) => {
+        const w = Math.max(70, (c.yrs / totalYrs) * availW);
+        segments.push({ min: c.min, max: c.max, x0: curX, x1: curX + w });
+        if (i < paddedClusters.length - 1) {
+          const gapYrs = yearSpanDiff(clusters[i].e, clusters[i + 1].s);
+          breaks.push({ x0: curX + w, x1: curX + w + breakW, gapYrs });
         }
-        for (let i = 0; i < segments.length - 1; i++) {
-          if (y > segments[i].y1 && y < segments[i + 1].y0) {
-            const b = axisBreaks[i];
-            const ratio = (y - segments[i].y1) / Math.max(1, segments[i + 1].y0 - segments[i].y1);
-            return b.x0 + ratio * (b.x1 - b.x0);
+        curX += w + breakW;
+      });
+      // Normalize to exact innerW
+      const finalW = segments[segments.length - 1].x1;
+      const ratio = innerW / finalW;
+      segments.forEach(s => { s.x0 *= ratio; s.x1 *= ratio; });
+      breaks.forEach(b => { b.x0 *= ratio; b.x1 *= ratio; });
+
+      function xOf(yr) {
+        for (let i = 0; i < segments.length; i++) {
+          const seg = segments[i];
+          if (yr >= seg.min && yr <= seg.max) {
+            return seg.x0 + ((yr - seg.min) / (seg.max - seg.min)) * (seg.x1 - seg.x0);
+          }
+          if (i < segments.length - 1 && yr > seg.max && yr < segments[i + 1].min) {
+            const b = breaks[i];
+            return (b.x0 + b.x1) / 2;
           }
         }
-        if (y < segments[0].y0) return segments[0].x0;
-        return segments[segments.length - 1].x1;
+        if (yr < segments[0].min) return 0;
+        return innerW;
       }
 
-      function xToYear(px) {
-        for (const s of segments) {
-          if (px >= s.x0 && px <= s.x1) return Math.round(s.y0 + ((px - s.x0) / Math.max(1, s.x1 - s.x0)) * (s.y1 - s.y0));
-        }
-        for (let i = 0; i < axisBreaks.length; i++) {
-          const b = axisBreaks[i];
-          if (px >= b.x0 && px <= b.x1) {
-            const ratio = (px - b.x0) / Math.max(1, b.x1 - b.x0);
-            return Math.round(segments[i].y1 + ratio * (segments[i + 1].y0 - segments[i].y1));
+      function yearOf(px) {
+        for (let i = 0; i < segments.length; i++) {
+          const seg = segments[i];
+          if (px >= seg.x0 && px <= seg.x1) {
+            return Math.round(seg.min + ((px - seg.x0) / (seg.x1 - seg.x0)) * (seg.max - seg.min));
+          }
+          if (i < breaks.length && px > breaks[i].x0 && px < breaks[i].x1) {
+            return null; // hovering inside collapsed gap
           }
         }
         return null;
       }
 
+      return { xOf, yearOf, segments, breaks, domainMin: paddedClusters[0].min, domainMax: paddedClusters[paddedClusters.length - 1].max };
+    }
+
+    function renderTimelineView() {
+      const items = tlSelectedIds
+        .map(id => nodeMetadata.get(id))
+        .filter(Boolean)
+        .sort((a, b) => a.startYear - b.startYear || a.endYear - b.endYear);
+
+      document.getElementById("tl-count").textContent = items.length;
+
+      // Render left selected list
+      const listEl = document.getElementById("tl-selected-list");
+      listEl.innerHTML = "";
+      items.forEach((n, i) => {
+        const col = SWIMLANE_PALETTE[i % SWIMLANE_PALETTE.length];
+        const row = document.createElement("div");
+        row.className = "tl-selected-item";
+        row.innerHTML = `
+          <div class="tl-selected-left">
+            <span class="dot" style="background:${col}"></span>
+            <div style="min-width:0">
+              <div class="tl-selected-name">${n.id}</div>
+              <div class="tl-selected-dates">${n.dates || formatYear(n.year)}</div>
+            </div>
+          </div>
+          <button class="tl-remove-btn" title="Remove">&times;</button>
+        `;
+        row.querySelector(".tl-remove-btn").addEventListener("click", () => {
+          tlSelectedIds = tlSelectedIds.filter(id => id !== n.id);
+          renderTimelineView();
+        });
+        listEl.appendChild(row);
+      });
+
+      const svg = d3.select("#tl-svg");
       svg.selectAll("*").remove();
-      svg.attr("width", wrapWidth).attr("height", chartH);
+      const summaryBox = document.getElementById("tl-summary-box");
+      const pairsGrid = document.getElementById("tl-pairs-grid");
+      const scrubberCard = document.getElementById("tl-scrubber-card");
+      scrubberCard.classList.remove("visible");
 
-      const gridG = svg.append("g");
-      const bandG = svg.append("g");
-      const barG = svg.append("g");
-      const linkG = svg.append("g");
-      const scrubG = svg.append("g").style("pointer-events", "none");
-
-      // Draw axis ticks & vertical gridlines per segment
-      segments.forEach(s => {
-        const tickCount = Math.max(2, Math.round((s.x1 - s.x0) / 85));
-        const scale = d3.scaleLinear().domain([s.y0, s.y1]).range([s.x0, s.x1]);
-        scale.ticks(tickCount).forEach(t => {
-          const tx = scale(t);
-          if (tx < s.x0 - 2 || tx > s.x1 + 2) return;
-          gridG.append("line")
-            .attr("x1", tx).attr("x2", tx).attr("y1", margin.top - 8).attr("y2", chartH - margin.bottom)
-            .attr("stroke", "#e2e8f0").attr("stroke-dasharray", "3 3");
-          gridG.append("text")
-            .attr("x", tx).attr("y", chartH - margin.bottom + 18).attr("text-anchor", "middle")
-            .attr("font-size", 11).attr("fill", "#64748b").text(formatYearShort(t));
-        });
-        gridG.append("line")
-          .attr("x1", s.x0).attr("x2", s.x1).attr("y1", chartH - margin.bottom).attr("y2", chartH - margin.bottom)
-          .attr("stroke", "#cbd5e1").attr("stroke-width", 1.2);
-      });
-
-      // Draw compressed axis break glyphs ("//") and gap labels
-      axisBreaks.forEach(b => {
-        const midX = (b.x0 + b.x1) / 2;
-        gridG.append("rect")
-          .attr("x", b.x0).attr("y", margin.top - 8).attr("width", b.x1 - b.x0).attr("height", chartH - margin.bottom - margin.top + 8)
-          .attr("fill", "#f8fafc");
-        [-5, 5].forEach(off => {
-          gridG.append("line")
-            .attr("x1", midX + off - 4).attr("x2", midX + off + 4)
-            .attr("y1", chartH - margin.bottom + 8).attr("y2", chartH - margin.bottom - 8)
-            .attr("stroke", "#64748b").attr("stroke-width", 1.8);
-        });
-        gridG.append("text")
-          .attr("x", midX).attr("y", margin.top + 10).attr("text-anchor", "middle")
-          .attr("font-size", 10).attr("font-weight", 700).attr("fill", "#64748b")
-          .text(`${b.gapYears.toLocaleString()}y gap`);
-      });
-
-      // Mutual / Peak Overlap Ribbon
-      const peak = findPeakOverlapWindow(items);
-      if (ovShowOverlap && peak) {
-        const rx0 = yearToX(peak.start), rx1 = Math.max(rx0 + 4, yearToX(peak.end));
-        const dur = calendarSpan(peak.start, peak.end);
-        bandG.append("rect")
-          .attr("x", rx0).attr("y", margin.top - 10)
-          .attr("width", rx1 - rx0).attr("height", chartH - margin.bottom - margin.top + 10)
-          .attr("fill", "#f59e0b").attr("fill-opacity", 0.14)
-          .attr("stroke", "#d97706").attr("stroke-dasharray", "4 3").attr("stroke-width", 1.3);
-
-        const labelX = Math.max(plotLeft + 115, Math.min(plotRight - 115, (rx0 + rx1) / 2));
-        const titlePrefix = peak.isAll ? "MUTUAL OVERLAP" : `PEAK OVERLAP (${peak.members.length} of ${items.length})`;
-        bandG.append("text")
-          .attr("x", labelX).attr("y", 20).attr("text-anchor", "middle")
-          .attr("font-size", 11).attr("font-weight", 700).attr("fill", "#b45309")
-          .text(`${titlePrefix}: ${formatYearShort(peak.start)}–${formatYearShort(peak.end)} (${dur} yr${dur === 1 ? "" : "s"})`);
-        bandG.append("text")
-          .attr("x", labelX).attr("y", 34).attr("text-anchor", "middle")
-          .attr("font-size", 10).attr("fill", "#78350f")
-          .text(peak.members.join(", "));
+      if (items.length === 0) {
+        document.getElementById("tl-title").textContent = "Lifespan Swimlane View";
+        summaryBox.innerHTML = "<span style='color:#64748b'>Add 2 or more thinkers from the search box or click a preset to compare overlapping lifetimes.</span>";
+        pairsGrid.innerHTML = "";
+        svg.attr("width", 600).attr("height", 140)
+          .append("text").attr("x", 300).attr("y", 75).attr("text-anchor", "middle")
+          .attr("fill", "#64748b").attr("font-size", "13px")
+          .text("Select thinkers on the left or pick a classroom preset above.");
+        return;
       }
 
-      // Draw Lifespan Bars & Gap Brackets
-      const laneCenterY = new Map();
-      items.forEach((d, idx) => {
-        const yTop = margin.top + idx * (laneH + laneGap);
-        const yMid = yTop + laneH / 2;
-        laneCenterY.set(d.id, yMid);
+      const rawMin = Math.min(...items.map(d => d.startYear));
+      const rawMax = Math.max(...items.map(d => d.endYear));
+      document.getElementById("tl-title").textContent = `Lifespan Swimlane View (${formatYear(rawMin)} – ${formatYear(rawMax)})`;
 
-        // Subtle lane guide
-        barG.append("line")
-          .attr("x1", plotLeft).attr("x2", plotRight).attr("y1", yMid).attr("y2", yMid)
-          .attr("stroke", "#f1f5f9").attr("stroke-width", 1);
+      // Mutual group overlap across all selected
+      const groupOvStart = Math.max(...items.map(d => d.startYear));
+      const groupOvEnd = Math.min(...items.map(d => d.endYear));
+      const hasGroupOverlap = items.length >= 2 && groupOvStart <= groupOvEnd;
+      const groupOvYears = hasGroupOverlap ? yearSpanDiff(groupOvStart, groupOvEnd) : 0;
 
-        const x0 = yearToX(d.birthYear);
-        const x1 = yearToX(d.deathYear);
-        const age = calendarSpan(d.birthYear, d.deathYear);
+      // Summary box on left
+      let sumHtml = `<div class="tl-section-title">Overlap Summary</div>`;
+      if (hasGroupOverlap) {
+        sumHtml += `<div><strong style="color:#0f766e">All ${items.length} overlapped:</strong><br/>${formatYear(groupOvStart)} &ndash; ${formatYear(groupOvEnd)} (<strong>${groupOvYears} yr${groupOvYears === 1 ? "" : "s"}</strong>)</div>`;
+      } else if (items.length >= 2) {
+        sumHtml += `<div><strong>No single year shared by all ${items.length}.</strong><br/>Total span: <strong>${yearSpanDiff(rawMin, rawMax).toLocaleString()} years</strong>. See pairwise cards below.</div>`;
+      } else {
+        sumHtml += `<div>Add a second thinker (or click <em>Find Contemporaries</em>) to calculate overlaps.</div>`;
+      }
+      summaryBox.innerHTML = sumHtml;
 
-        if (d.isPointDate) {
-          barG.append("polygon")
-            .attr("points", `${x0},${yMid - 9} ${x0 + 9},${yMid} ${x0},${yMid + 9} ${x0 - 9},${yMid}`)
-            .attr("fill", d.barColor).attr("stroke", "#fff").attr("stroke-width", 2);
-          barG.append("text")
-            .attr("x", x0 + 13).attr("y", yMid + 4).attr("font-size", 11.5).attr("font-weight", 700).attr("fill", "#0f172a")
-            .text(`${d.id} (${d.dates || formatYear(d.birthYear)})`);
-        } else {
-          const bw = Math.max(12, x1 - x0);
-          barG.append("rect")
-            .attr("x", x0).attr("y", yTop + 4).attr("width", bw).attr("height", laneH - 8)
-            .attr("rx", 7).attr("fill", d.barColor).attr("fill-opacity", 0.9)
-            .attr("stroke", "#ffffff").attr("stroke-width", 1.5);
+      // Dimensions
+      const wrap = document.getElementById("tl-svg-wrap");
+      const totalW = Math.max(660, wrap.clientWidth - 4);
+      const margin = { top: 44, right: 32, bottom: 38, left: 165 };
+      const innerW = totalW - margin.left - margin.right;
+      const rowH = 44;
+      const innerH = Math.max(110, items.length * rowH + 14);
+      const totalH = innerH + margin.top + margin.bottom;
 
-          const labelTxt = `${d.id} (${formatYearShort(d.birthYear)}–${formatYearShort(d.deathYear)} • Age ${age})`;
-          const fitsInside = bw > labelTxt.length * 6.4 + 14;
-          if (fitsInside) {
-            barG.append("text")
-              .attr("x", x0 + 10).attr("y", yMid + 4)
-              .attr("font-size", 11.5).attr("font-weight", 600).attr("fill", "#ffffff")
-              .text(labelTxt);
-          } else {
-            const putLeft = (x1 + labelTxt.length * 6.4 + 12) > plotRight && x0 > plotLeft + 180;
-            barG.append("text")
-              .attr("x", putLeft ? x0 - 8 : x1 + 8).attr("y", yMid + 4)
-              .attr("text-anchor", putLeft ? "end" : "start")
-              .attr("font-size", 11.5).attr("font-weight", 600).attr("fill", "#0f172a")
-              .text(labelTxt);
-          }
+      svg.attr("width", totalW).attr("height", totalH);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      const mapper = buildPiecewiseScale(items, innerW, tlScaleMode === "compressed");
+
+      // Draw vertical gridlines and bottom axis ticks per segment
+      mapper.segments.forEach(seg => {
+        const segScale = d3.scaleLinear().domain([seg.min, seg.max]).range([seg.x0, seg.x1]);
+        const tickCount = Math.max(2, Math.floor((seg.x1 - seg.x0) / 85));
+        const ticks = segScale.ticks(tickCount);
+
+        ticks.forEach(t => {
+          const tx = segScale(t);
+          g.append("line")
+            .attr("x1", tx).attr("x2", tx).attr("y1", 0).attr("y2", innerH)
+            .attr("stroke", "#e2e8f0").attr("stroke-width", 1);
+          g.append("text")
+            .attr("x", tx).attr("y", innerH + 18)
+            .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("fill", "#64748b")
+            .text(formatShortYear(t));
+        });
+
+        g.append("line")
+          .attr("x1", seg.x0).attr("x2", seg.x1).attr("y1", innerH).attr("y2", innerH)
+          .attr("stroke", "#94a3b8").attr("stroke-width", 1.2);
+      });
+
+      // Draw compressed gap break indicators (//)
+      mapper.breaks.forEach(b => {
+        const midX = (b.x0 + b.x1) / 2;
+        g.append("rect")
+          .attr("x", b.x0).attr("y", 0).attr("width", b.x1 - b.x0).attr("height", innerH)
+          .attr("fill", "#f1f5f9");
+        g.append("line").attr("x1", b.x0).attr("x2", b.x0).attr("y1", 0).attr("y2", innerH)
+          .attr("stroke", "#cbd5e1").attr("stroke-dasharray", "4 3");
+        g.append("line").attr("x1", b.x1).attr("x2", b.x1).attr("y1", 0).attr("y2", innerH)
+          .attr("stroke", "#cbd5e1").attr("stroke-dasharray", "4 3");
+        g.append("text")
+          .attr("x", midX).attr("y", innerH / 2 - 4).attr("text-anchor", "middle")
+          .attr("font-size", "12px").attr("font-weight", "700").attr("fill", "#64748b")
+          .text("//");
+        g.append("text")
+          .attr("x", midX).attr("y", innerH / 2 + 11).attr("text-anchor", "middle")
+          .attr("font-size", "9.5px").attr("fill", "#64748b")
+          .text(`${b.gapYrs.toLocaleString()} yr gap`);
+      });
+
+      // Draw Mutual Overlap Ribbon
+      if (tlShowOverlap && hasGroupOverlap) {
+        const ox1 = mapper.xOf(groupOvStart);
+        const ox2 = Math.max(ox1 + 4, mapper.xOf(groupOvEnd));
+        g.append("rect")
+          .attr("x", ox1).attr("y", -8).attr("width", ox2 - ox1).attr("height", innerH + 8)
+          .attr("fill", "#f59e0b").attr("fill-opacity", 0.14)
+          .attr("stroke", "#d97706").attr("stroke-width", 1).attr("stroke-dasharray", "4 3");
+
+        g.append("text")
+          .attr("x", (ox1 + ox2) / 2).attr("y", -16).attr("text-anchor", "middle")
+          .attr("font-size", "11px").attr("font-weight", "700").attr("fill", "#b45309")
+          .text(`Mutual Overlap: ${formatShortYear(groupOvStart)}–${formatShortYear(groupOvEnd)} (${groupOvYears} yrs)`);
+      }
+
+      // Draw Lifespan Swimlane Bars
+      const yPosById = new Map();
+      items.forEach((n, i) => {
+        const yCenter = i * rowH + 22;
+        yPosById.set(n.id, yCenter);
+        const col = SWIMLANE_PALETTE[i % SWIMLANE_PALETTE.length];
+
+        // Row background stripe
+        if (i % 2 === 1) {
+          g.append("rect")
+            .attr("x", 0).attr("y", i * rowH).attr("width", innerW).attr("height", rowH)
+            .attr("fill", "#f8fafc").attr("opacity", 0.7);
         }
 
-        // Draw gap bracket between chronologically adjacent non-overlapping items in Proportional mode
-        if (idx > 0 && overlapMode === "proportional") {
-          const prev = items[idx - 1];
-          if (d.birthYear > prev.deathYear) {
-            const gx0 = yearToX(prev.deathYear), gx1 = yearToX(d.birthYear);
-            if (gx1 - gx0 > 38) {
-              const gy = yTop - 4;
-              const gapY = calendarSpan(prev.deathYear, d.birthYear);
-              barG.append("line")
-                .attr("x1", gx0).attr("x2", gx1).attr("y1", gy).attr("y2", gy)
-                .attr("stroke", "#94a3b8").attr("stroke-dasharray", "3 3");
-              barG.append("text")
-                .attr("x", (gx0 + gx1) / 2).attr("y", gy - 3).attr("text-anchor", "middle")
-                .attr("font-size", 10).attr("font-weight", 600).attr("fill", "#64748b")
-                .text(`${gapY.toLocaleString()}-yr gap`);
+        // Left Y-axis label
+        g.append("text")
+          .attr("x", -10).attr("y", yCenter + 4).attr("text-anchor", "end")
+          .attr("font-size", "12px").attr("font-weight", "600").attr("fill", "#0f172a")
+          .text(n.id.length > 21 ? n.id.slice(0, 19) + "…" : n.id);
+
+        const x1 = mapper.xOf(n.startYear);
+        const x2 = mapper.xOf(n.endYear);
+
+        if (n.isPointDate || x2 - x1 < 6) {
+          g.append("path")
+            .attr("d", `M${x1},${yCenter - 8} L${x1 + 8},${yCenter} L${x1},${yCenter + 8} L${x1 - 8},${yCenter} Z`)
+            .attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.8);
+          g.append("text")
+            .attr("x", x1 + 12).attr("y", yCenter + 4)
+            .attr("font-size", "10.5px").attr("font-weight", "600").attr("fill", "#334155")
+            .text(n.dates || formatYear(n.startYear));
+        } else {
+          const barW = Math.max(8, x2 - x1);
+          const barH = 24;
+          g.append("rect")
+            .attr("x", x1).attr("y", yCenter - barH / 2)
+            .attr("width", barW).attr("height", barH)
+            .attr("rx", 6).attr("ry", 6)
+            .attr("fill", col).attr("fill-opacity", 0.88)
+            .attr("stroke", "#ffffff").attr("stroke-width", 1.5);
+
+          const ageTxt = `${formatShortYear(n.startYear)}–${formatShortYear(n.endYear)} (${yearSpanDiff(n.startYear, n.endYear)} yrs)`;
+          if (barW > 130) {
+            g.append("text")
+              .attr("x", x1 + 9).attr("y", yCenter + 4)
+              .attr("font-size", "10.5px").attr("font-weight", "600").attr("fill", "#ffffff")
+              .text(ageTxt);
+          } else {
+            const placeRight = x2 + 115 < innerW;
+            g.append("text")
+              .attr("x", placeRight ? x2 + 6 : x1 - 6).attr("y", yCenter + 4)
+              .attr("text-anchor", placeRight ? "start" : "end")
+              .attr("font-size", "10px").attr("font-weight", "600").attr("fill", "#334155")
+              .text(ageTxt);
+          }
+        }
+      });
+
+      // Draw Gap Brackets in Proportional mode when consecutive bars don't overlap
+      if (tlScaleMode === "proportional" && items.length >= 2) {
+        for (let i = 0; i < items.length - 1; i++) {
+          const a = items[i], b = items[i + 1];
+          if (b.startYear > a.endYear) {
+            const gx1 = mapper.xOf(a.endYear);
+            const gx2 = mapper.xOf(b.startYear);
+            if (gx2 - gx1 > 48) {
+              const gy = (yPosById.get(a.id) + yPosById.get(b.id)) / 2;
+              g.append("line")
+                .attr("x1", gx1).attr("x2", gx2).attr("y1", gy).attr("y2", gy)
+                .attr("stroke", "#94a3b8").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 3");
+              g.append("text")
+                .attr("x", (gx1 + gx2) / 2).attr("y", gy - 4).attr("text-anchor", "middle")
+                .attr("font-size", "10px").attr("font-weight", "600").attr("fill", "#64748b")
+                .text(`${yearSpanDiff(a.endYear, b.startYear).toLocaleString()}-yr gap`);
             }
           }
         }
+      }
+
+      // Overlay Dataset Edges (Solid = Contemporary, Dashed = Posthumous)
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+      if (tlShowLinks) {
+        const selSet = new Set(items.map(d => d.id));
+        const relevantEdges = allEdges.filter(e => selSet.has(e.from) && selSet.has(e.to));
+
+        relevantEdges.forEach(e => {
+          const fromNode = nodeMetadata.get(e.from);
+          const toNode = nodeMetadata.get(e.to);
+          if (!fromNode || !toNode) return;
+          const y1 = yPosById.get(e.from);
+          const y2 = yPosById.get(e.to);
+          const ex = mapper.xOf(e.year);
+          const bothAlive = (e.year >= fromNode.startYear && e.year <= fromNode.endYear) &&
+                            (e.year >= toNode.startYear && e.year <= toNode.endYear);
+          const col = REL_COLORS[e.category] || "#334155";
+
+          const linkG = g.append("g").style("cursor", "pointer");
+          linkG.append("line")
+            .attr("x1", ex).attr("x2", ex).attr("y1", y1).attr("y2", y2)
+            .attr("stroke", col).attr("stroke-width", bothAlive ? 2.2 : 1.6)
+            .attr("stroke-dasharray", bothAlive ? null : "4 3")
+            .attr("opacity", 0.85);
+          linkG.append("circle").attr("cx", ex).attr("cy", y1).attr("r", 4).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.2);
+          linkG.append("circle").attr("cx", ex).attr("cy", y2).attr("r", 4).attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.2);
+
+          linkG.on("mouseenter", (ev) => {
+            edgeTooltip.innerHTML = `<strong>${e.from} &rarr; ${e.to}</strong><br/>${e.relationship} (${e.displayDate})<br/><span style="color:#fbbf24">${bothAlive ? "Contemporary exchange (both alive)" : "Posthumous engagement"}</span>`;
+            edgeTooltip.style.display = "block";
+          }).on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 12) + "px";
+            edgeTooltip.style.top = (ev.clientY - 12) + "px";
+          }).on("mouseleave", () => {
+            edgeTooltip.style.display = "none";
+          });
+        });
+      }
+
+      // Live Age-at-Year Vertical Hover Scrubber
+      if (tlShowScrubber) {
+        const scrubLine = g.append("line")
+          .attr("y1", -6).attr("y2", innerH)
+          .attr("stroke", "#f59e0b").attr("stroke-width", 1.6).attr("stroke-dasharray", "3 2")
+          .style("display", "none").style("pointer-events", "none");
+
+        g.append("rect")
+          .attr("x", 0).attr("y", 0).attr("width", innerW).attr("height", innerH)
+          .attr("fill", "transparent")
+          .style("cursor", "crosshair")
+          .on("mousemove", function(ev) {
+            const [mx] = d3.pointer(ev, this);
+            const yr = mapper.yearOf(mx);
+            if (yr === null) {
+              scrubLine.style("display", "none");
+              scrubberCard.classList.remove("visible");
+              return;
+            }
+            scrubLine.attr("x1", mx).attr("x2", mx).style("display", "block");
+            let html = `<div class="tl-scrubber-year">YEAR ${formatYear(yr)}</div>`;
+            items.forEach((n, idx) => {
+              const col = SWIMLANE_PALETTE[idx % SWIMLANE_PALETTE.length];
+              let status = "";
+              if (n.isPointDate) {
+                status = yr === n.startYear ? "Milestone year" : (yr < n.startYear ? `${yearSpanDiff(yr, n.startYear)} yrs before` : `${yearSpanDiff(n.startYear, yr)} yrs after`);
+              } else if (yr < n.startYear) {
+                status = `<span style="color:#94a3b8">Not born (b. ${formatShortYear(n.startYear)})</span>`;
+              } else if (yr > n.endYear) {
+                status = `<span style="color:#94a3b8">Deceased (d. ${formatShortYear(n.endYear)})</span>`;
+              } else {
+                const age = yearSpanDiff(n.startYear, yr);
+                status = `<strong style="color:#34d399">Age ${age}</strong>`;
+              }
+              html += `<div class="tl-scrubber-row"><span><span class="dot" style="background:${col};margin-right:5px"></span>${n.id}</span><span>${status}</span></div>`;
+            });
+            scrubberCard.innerHTML = html;
+            scrubberCard.classList.add("visible");
+          })
+          .on("mouseleave", () => {
+            scrubLine.style("display", "none");
+            scrubberCard.classList.remove("visible");
+          });
+      }
+
+      // Pairwise Overlap & Gap Cards
+      pairsGrid.innerHTML = "";
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i], b = items[j];
+          const ovS = Math.max(a.startYear, b.startYear);
+          const ovE = Math.min(a.endYear, b.endYear);
+          const directEdges = allEdges.filter(e =>
+            (e.from === a.id && e.to === b.id) || (e.from === b.id && e.to === a.id)
+          );
+          const card = document.createElement("div");
+
+          if (ovS <= ovE) {
+            const yrs = yearSpanDiff(ovS, ovE);
+            card.className = "tl-pair-card";
+            card.innerHTML = `
+              <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
+              <div class="tl-pair-metric">${yrs} Year${yrs === 1 ? "" : "s"} Shared (${formatShortYear(ovS)}&ndash;${formatShortYear(ovE)})</div>
+              <div class="tl-pair-meta">
+                ${directEdges.length ? "Direct link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "Contemporaries with no direct coded edge in current file."}
+              </div>
+            `;
+          } else {
+            const gap = yearSpanDiff(Math.min(a.endYear, b.endYear), Math.max(a.startYear, b.startYear));
+            const earlier = a.endYear < b.startYear ? a : b;
+            const later = earlier === a ? b : a;
+            card.className = "tl-pair-card gap";
+            card.innerHTML = `
+              <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
+              <div class="tl-pair-metric">${gap.toLocaleString()}-Year Gap (${formatShortYear(earlier.endYear)} &rarr; ${formatShortYear(later.startYear)})</div>
+              <div class="tl-pair-meta">
+                ${directEdges.length ? "Cross-era link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "No lifespan overlap."}
+              </div>
+            `;
+          }
+          pairsGrid.appendChild(card);
+        }
+      }
+    }
+
+    // =========================================================================
+    // SIDEBAR TABLE
+    // =========================================================================
+    function renderSidebar(edges, locations) {
+      const thead = document.getElementById("sidebar-thead");
+      const tbody = document.getElementById("sidebar-tbody");
+      tbody.innerHTML = "";
+
+      if (sidebarMode === "edges") {
+        thead.innerHTML = `<tr><th>From</th><th>To</th><th>Relationship</th><th>Date</th></tr>`;
+        edges.forEach(e => {
+          const tr = document.createElement("tr");
+          if (highlightedEdgeIdx === e.idx) tr.classList.add("highlighted");
+          tr.innerHTML = `
+            <td><strong>${e.from}</strong></td>
+            <td>${e.to}</td>
+            <td><span style="color:${REL_COLORS[e.category]};font-weight:500">${e.relationship}</span></td>
+            <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+          `;
+          tr.addEventListener("click", () => {
+            highlightedEdgeIdx = highlightedEdgeIdx === e.idx ? null : e.idx;
+            selectedNodeId = e.from;
+            selectedCityFilter = null;
+            if (activeTab !== "network" && activeTab !== "split") switchTab("network");
+            showInspector(e.from, edges);
+            renderSidebar(edges, locations);
+            applyGraphHighlighting();
+          });
+          tbody.appendChild(tr);
+        });
+      } else {
+        thead.innerHTML = `<tr><th>Location</th><th>Era</th><th>Entities</th></tr>`;
+        locations.forEach(loc => {
+          const tr = document.createElement("tr");
+          if (selectedCityFilter === loc.location) tr.classList.add("highlighted");
+          const color = ERA_COLORS[loc.era] || "#475569";
+          const names = (loc.entities || []).map(e => e.id).join(", ");
+          tr.innerHTML = `
+            <td><strong>${loc.location}</strong></td>
+            <td style="white-space:nowrap"><span class="dot" style="background:${color};margin-right:4px"></span>${loc.era.split(" ")[0]}</td>
+            <td style="color:#475569">${names}</td>
+          `;
+          tr.addEventListener("click", () => {
+            if (activeTab !== "map" && activeTab !== "split") switchTab("map");
+            setTimeout(() => flyToLocation(loc.location, true), 120);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    // =========================================================================
+    // PATH TRACER
+    // =========================================================================
+    function populateTracerDropdowns() {
+      const names = Array.from(nodeMetadata.keys()).sort((a, b) => a.localeCompare(b));
+      const opts = names.map(n => `<option value="${n}">${n}</option>`).join("");
+      const fromSel = document.getElementById("trace-from");
+      const toSel = document.getElementById("trace-to");
+      fromSel.innerHTML = opts;
+      toSel.innerHTML = opts;
+      if (nodeMetadata.has("Aryabhata")) fromSel.value = "Aryabhata";
+      if (nodeMetadata.has("Newton")) toSel.value = "Newton";
+    }
+
+    function runShortestPath(start, target, edges, undirected) {
+      if (start === target) return { nodes: [start], steps: [] };
+      const adj = new Map();
+      edges.forEach(e => {
+        if (!adj.has(e.from)) adj.set(e.from, []);
+        adj.get(e.from).push({ next: e.to, edge: e, reversed: false });
+        if (undirected) {
+          if (!adj.has(e.to)) adj.set(e.to, []);
+          adj.get(e.to).push({ next: e.from, edge: e, reversed: true });
+        }
       });
 
-      // Overlay Historical Links (Edges) between selected thinkers
-      const selSet = new Set(items.map(d => d.id));
-      const relevantEdges = allEdges.filter(e => selSet.has(e.from) && selSet.has(e.to));
+      const queue = [{ node: start, nodes: [start], steps: [] }];
+      const visited = new Set([start]);
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        for (const link of (adj.get(curr.node) || [])) {
+          if (visited.has(link.next)) continue;
+          const nextNodes = [...curr.nodes, link.next];
+          const nextSteps = [...curr.steps, link];
+          if (link.next === target) return { nodes: nextNodes, steps: nextSteps };
+          visited.add(link.next);
+          queue.push({ node: link.next, nodes: nextNodes, steps: nextSteps });
+        }
+      }
+      return null;
+    }
 
-      if (ovShowLinks && relevantEdges.length > 0) {
-        relevantEdges.forEach(e => {
-          const fMeta = nodeMetadata.get(e.from), tMeta = nodeMetadata.get(e.to);
-          const yF = laneCenterY.get(e.from), yT = laneCenterY.get(e.to);
-          if (yF === undefined || yT === undefined) return;
-          const ex = yearToX(e.year);
-          const bothAlive = (e.year >= fMeta.birthYear && e.year <= fMeta.deathYear) && (e.year >= tMeta.birthYear && e.year <= tMeta.deathYear);
-          const col = REL_COLORS[e.category] || "#475569";
+    function renderPathTracer() {
+      const start = document.getElementById("trace-from").value;
+      const target = document.getElementById("trace-to").value;
+      const undirected = document.getElementById("trace-undirected").checked;
+      const out = document.getElementById("tracer-output");
+      if (!start || !target) return;
 
-          linkG.append("line")
-            .attr("x1", ex).attr("x2", ex).attr("y1", yF).attr("y2", yT)
-            .attr("stroke", col).attr("stroke-width", bothAlive ? 2.1 : 1.5)
-            .attr("stroke-dasharray", bothAlive ? null : "4 3").attr("opacity", 0.85);
+      const { edges } = getFilteredData();
+      let res = runShortestPath(start, target, edges, undirected);
+      let usedFullFallback = false;
 
-          const dot = linkG.append("circle")
-            .attr("cx", ex).attr("cy", (yF + yT) / 2).attr("r", 5)
-            .attr("fill", bothAlive ? col : "#ffffff").attr("stroke", col).attr("stroke-width", 2)
-            .style("cursor", "pointer");
+      if (!res) {
+        const fullRes = runShortestPath(start, target, allEdges, undirected);
+        if (fullRes) {
+          res = fullRes;
+          usedFullFallback = true;
+        }
+      }
 
-          dot.on("mouseenter", (ev) => {
-            tooltip.style.display = "block
+      if (!res) {
+        out.innerHTML = `<div class="path-step" style="border-left-color:#dc2626">
+          <strong>No ${undirected ? "" : "directed "}path found from ${start} to ${target}.</strong>
+          <div style="font-size:12px;color:#475569;margin-top:4px">
+            Try enabling <em>Include undirected links</em> (some historical links are coded as critiques pointing backward, e.g., <em>Galileo &rarr; Aristotle</em>), or examine why this thinker sits outside that citation chain (e.g., Ibn Khaldun in 14th-century Tunis).
+          </div>
+        </div>`;
+        return;
+      }
+
+      const cities = res.nodes.map(id => (nodeMetadata.get(id) || {}).location).filter(Boolean);
+      const uniqueGeoTrail = cities.filter((c, i) => i === 0 || c !== cities[i - 1]);
+
+      let html = `
+        <div style="margin-bottom:12px;padding:10px 12px;background:#f1f5f9;border-radius:8px;font-size:12.5px">
+          <strong>Shortest Chain Found:</strong> ${res.steps.length} hop${res.steps.length === 1 ? "" : "s"}
+          ${usedFullFallback ? ' <span class="pill" style="background:#fef3c7;margin-left:6px">Uses full dataset (outside current filter)</span>' : ""}
+          <div style="margin-top:4px;color:#475569"><strong>Geographic Trajectory:</strong> ${uniqueGeoTrail.join(" &rarr; ") || "N/A"}</div>
+        </div>
+        <div class="path-chain">
+      `;
+
+      res.nodes.forEach((id, idx) => {
+        const meta = nodeMetadata.get(id) || { id, era: "", location: "", dates: "", fields: [] };
+        html += `
+          <div class="path-step" style="border-left-color:${ERA_COLORS[meta.era] || '#1e293b'}">
+            <div class="path-step-head">
+              <div><strong>${idx + 1}. ${meta.id}</strong> <span style="color:#64748b;font-size:12px">${meta.dates ? `(${meta.dates})` : ""}</span></div>
+              <div>
+                <span class="pill">${meta.location || "Unmapped"}</span>
+                <span class="pill">${meta.era}</span>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#475569">${meta.description || ""}</div>
+          </div>
+        `;
+        if (idx < res.steps.length) {
+          const st = res.steps[idx];
+          const col = REL_COLORS[st.edge.category] || "#475569";
+          html += `
+            <div class="path-arrow">
+              <span style="font-size:16px;font-weight:700;color:${col}">&darr;</span>
+              <span class="pill" style="background:${col}18;color:${col};border-color:${col}44">${st.edge.category}${st.reversed ? " (reverse critique)" : ""}</span>
+              <strong>${st.edge.relationship}</strong>
+              <span style="color:#64748b">(${st.edge.displayDate})</span>
+            </div>
+          `;
+        }
+      });
+
+      html += `</div>`;
+      out.innerHTML = html;
+    }
+
+    // =========================================================================
+    // BROKERS & MATRIX
+    // =========================================================================
+    function computeBetweenness(nodeIds, edges, undirected) {
+      const adj = new Map();
+      nodeIds.forEach(v => adj.set(v, []));
+      edges.forEach(e => {
+        if (adj.has(e.u) && adj.has(e.v) && e.u !== e.v) {
+          adj.get(e.u).push(e.v);
+          if (undirected) adj.get(e.v).push(e.u);
+        }
+      });
+
+      const cb = new Map();
+      nodeIds.forEach(v => cb.set(v, 0));
+
+      nodeIds.forEach(s => {
+        const stack = [];
+        const pred = new Map();
+        const sigma = new Map();
+        const dist = new Map();
+        nodeIds.forEach(v => { pred.set(v, []); sigma.set(v, 0); dist.set(v, -1); });
+        sigma.set(s, 1);
+        dist.set(s, 0);
+        const queue = [s];
+
+        while (queue.length > 0) {
+          const v = queue.shift();
+          stack.push(v);
+          for (const w of adj.get(v)) {
+            if (dist.get(w) < 0) {
+              queue.push(w);
+              dist.set(w, dist.get(v) + 1);
+            }
+            if (dist.get(w) === dist.get(v) + 1) {
+              sigma.set(w, sigma.get(w) + sigma.get(v));
+              pred.get(w).push(v);
+            }
+          }
+        }
+
+        const delta = new Map();
+        nodeIds.forEach(v => delta.set(v, 0));
+        while (stack.length > 0) {
+          const w = stack.pop();
+          for (const v of pred.get(w)) {
+            if (sigma.get(w) > 0) {
+              delta.set(v, delta.get(v) + (sigma.get(v) / sigma.get(w)) * (1 + delta.get(w)));
+            }
+          }
+          if (w !== s) cb.set(w, cb.get(w) + delta.get(w));
+        }
+      });
+
+      const n = nodeIds.length;
+      const denom = n > 2 ? (undirected ? ((n - 1) * (n - 2)) / 2 : (n - 1) * (n - 2)) : 0;
+      nodeIds.forEach(v => {
+        let val = cb.get(v);
+        if (undirected) val = val / 2;
+        cb.set(v, denom > 0 ? +(val / denom).toFixed(3) : 0);
+      });
+      return cb;
+    }
+
+    function renderBrokersTab(nodes, edges, locations, spatialRoutes, cityStats) {
+      const container = document.getElementById("brokers-content");
+
+      if (brokersSubTab === "sna") {
+        const nodeIds = nodes.map(n => n.id);
+        const inDeg = new Map(), outDeg = new Map();
+        nodeIds.forEach(id => { inDeg.set(id, 0); outDeg.set(id, 0); });
+        edges.forEach(e => {
+          outDeg.set(e.from, (outDeg.get(e.from) || 0) + 1);
+          inDeg.set(e.to, (inDeg.get(e.to) || 0) + 1);
+        });
+        const nodeBetw = computeBetweenness(nodeIds, edges.map(e => ({ u: e.from, v: e.to })), true);
+
+        const rankedEntities = nodes.map(n => ({
+          ...n,
+          inD: inDeg.get(n.id) || 0,
+          outD: outDeg.get(n.id) || 0,
+          totD: (inDeg.get(n.id) || 0) + (outDeg.get(n.id) || 0),
+          betw: nodeBetw.get(n.id) || 0
+        })).sort((a, b) => b.betw - a.betw || b.totD - a.totD);
+
+        const cityIds = locations.map(l => l.location);
+        const cityBetw = computeBetweenness(cityIds, spatialRoutes.map(r => ({ u: r.fromCity, v: r.toCity })), true);
+        const rankedCities = locations.map(l => {
+          const st = cityStats.get(l.location) || { incoming: 0, outgoing: 0 };
+          return { ...l, inD: st.incoming, outD: st.outgoing, totD: st.incoming + st.outgoing, betw: cityBetw.get(l.location) || 0 };
+        }).sort((a, b) => b.betw - a.betw || b.totD - a.totD);
+
+        container.innerHTML = `
+          <div class="panel-grid">
+            <div class="card-box">
+              <h3>Top Intellectual Brokers (Betweenness &amp; Degree)</h3>
+              <p class="card-subtitle">Betweenness measures how often an entity bridges otherwise disconnected historical clusters (structural holes), computed dynamically from your filtered graph.</p>
+              <table class="flow-table">
+                <thead><tr><th>Entity</th><th>City</th><th>Betweenness</th><th>In</th><th>Out</th><th>Total</th></tr></thead>
+                <tbody>
+                  ${rankedEntities.slice(0, 20).map(r => `<tr>
+                    <td><strong>${r.id}</strong></td>
+                    <td style="color:#64748b">${r.location || "&mdash;"}</td>
+                    <td><strong>${r.betw.toFixed(3)}</strong></td>
+                    <td>${r.inD}</td><td>${r.outD}</td><td>${r.totD}</td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="card-box">
+              <h3>Top Geographic Brokerage Hubs</h3>
+              <p class="card-subtitle">Cities ranked by structural betweenness across inter-city spatial routes&mdash;highlighting multi-era brokers such as Athens, Baghdad, Paris, London, and Leiden.</p>
+              <table class="flow-table">
+                <thead><tr><th>City Hub</th><th>Era</th><th>Betweenness</th><th>In</th><th>Out</th><th>Total</th></tr></thead>
+                <tbody>
+                  ${rankedCities.slice(0, 20).map(c => `<tr>
+                    <td><strong>${c.location}</strong></td>
+                    <td style="color:#64748b">${c.era}</td>
+                    <td><strong>${c.betw.toFixed(3)}</strong></td>
+                    <td>${c.inD}</td><td>${c.outD}</td><td>${c.totD}</td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (brokersSubTab === "routes") {
+        container.innerHTML = `
+          <div class="card-box" style="max-width:1120px">
+            <h3>Filtered Inter-City Spatial Routes (${spatialRoutes.length})</h3>
+            <p class="card-subtitle">Auto-derived from <code>Edges</code> + <code>Nodes.Location</code>. Translation &amp; Synthesis routes are oriented geographically in the direction texts traveled.</p>
+            <table class="flow-table">
+              <thead><tr><th>From City</th><th>To City</th><th>Entity Link</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+              <tbody>
+                ${spatialRoutes.map(r => `<tr>
+                  <td><strong>${r.fromCity}</strong></td>
+                  <td><strong>${r.toCity}</strong></td>
+                  <td>${r.thinkerLink}</td>
+                  <td>${r.relationship}</td>
+                  <td><span style="color:${REL_COLORS[r.category]};font-weight:600">${r.category}</span></td>
+                  <td style="white-space:nowrap;color:#64748b">${r.displayDate}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const sorted = [...nodes].sort((a, b) => a.id.localeCompare(b.id));
+        const lookup = new Map();
+        edges.forEach(e => lookup.set(`${e.from}|||${e.to}`, e));
+        let html = `<div class="card-box"><h3>Directed Adjacency Matrix (Row &rarr; Column)</h3>
+          <p class="card-subtitle">Hover over any colored cell to inspect the relationship and date. Filter by Era or Field to focus on a single century or discipline.</p>
+          <div style="overflow:auto"><table class="matrix-table"><thead><tr><th></th>`;
+        sorted.forEach(n => { html += `<th class="col-head">${n.id}</th>`; });
+        html += `</tr></thead><tbody>`;
+        sorted.forEach(rn => {
+          html += `<tr><th class="row-head">${rn.id}</th>`;
+          sorted.forEach(cn => {
+            const edge = lookup.get(`${rn.id}|||${cn.id}`);
+            if (edge) {
+              html += `<td class="matrix-cell-active" style="background:${REL_COLORS[edge.category]}" title="${edge.from} -> ${edge.to}: ${edge.relationship} (${edge.displayDate})">&bull;</td>`;
+            } else {
+              html += `<td></td>`;
+            }
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+        container.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // ERA ANALYSIS
+    // =========================================================================
+    function renderEraAnalysis(nodes, edges, locations) {
+      const container = document.getElementById("eras-container");
+
+      const edgeBins = ERA_BINS
+        .map(b => ({ label: b.label, count: edges.filter(e => e.year >= b.min && e.year <= b.max).length }))
+        .filter(c => c.count > 0);
+      const maxE = Math.max(1, ...edgeBins.map(c => c.count));
+
+      const eraHubMap = new Map();
+      locations.forEach(l => eraHubMap.set(l.era, (eraHubMap.get(l.era) || 0) + 1));
+      const eraHubs = Array.from(eraHubMap.entries()).map(([label, count]) => ({ label, count }));
+      const maxH = Math.max(1, ...eraHubs.map(c => c.count));
+
+      const fieldMap = new Map();
+      Object.keys(FIELD_COLORS).forEach(f => fieldMap.set(f, 0));
+      nodes.forEach(n => (n.fields || []).forEach(f => {
+        if (fieldMap.has(f)) fieldMap.set(f, fieldMap.get(f) + 1);
+      }));
+      const fieldCounts = Array.from(fieldMap.entries())
+        .map(([label, count]) => ({ label, count }))
+        .filter(c => c.count > 0)
+        .sort((a, b) => b.count - a.count);
+      const maxF = Math.max(1, ...fieldCounts.map(c => c.count));
+
+      const makeBars = (items, maxVal, unit, colorFn) => items.map(c => {
+        const pct = Math.round((c.count / maxVal) * 100);
+        return `
+          <div style="margin-bottom:11px">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">
+              <strong>${c.label}</strong>
+              <span style="color:#64748b">${c.count} ${unit}${c.count === 1 ? "" : "s"}</span>
+            </div>
+            <div style="background:#e2e8f0;height:12px;border-radius:6px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${colorFn(c.label)};border-radius:6px;transition:width 0.25s"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="panel-grid">
+          <div class="card-box">
+            <h3>Chronological Distribution of Connections</h3>
+            <p class="card-subtitle">Active chronological periods in the current view. Pre-configured post-1960 slots activate automatically when newer Excel rows are uploaded.</p>
+            ${makeBars(edgeBins, maxE, "connection", () => "#1e293b")}
+          </div>
+          <div class="card-box">
+            <h3>Disciplinary Fields Across Active Entities</h3>
+            <p class="card-subtitle">Multi-tag field counts reflect pre-modern polymaths vs. 19th-century disciplinary specialization.</p>
+            ${makeBars(fieldCounts, maxF, "entity", (lbl) => FIELD_COLORS[lbl] || "#475569")}
+          </div>
+          <div class="card-box">
+            <h3>Active Geographic Hubs by Era</h3>
+            <p class="card-subtitle">Spatial dispersion of centers of knowledge production across Eurasia, North Africa, and the Atlantic.</p>
+            ${makeBars(eraHubs, maxH, "hub", (lbl) => ERA_COLORS[lbl] || "#334155")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MASTER RENDER & TAB ORCHESTRATION
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === `view-${tabName}`));
+
+      if (tabName === "map") setSidebarMode("locations", false);
+      else if (tabName === "network") setSidebarMode("edges", false);
+
+      document.getElementById("ctrl-color-wrap").style.display = (tabName === "network" || tabName === "split") ? "flex" : "none";
+      document.getElementById("ctrl-edge-wrap").style.display = tabName === "network" ? "flex" : "none";
+      document.getElementById("ctrl-city-wrap").style.display = (tabName === "map" || tabName === "split") ? "flex" : "none";
+      document.getElementById("ctrl-arrow-wrap").style.display = (tabName === "map" || tabName === "split") ? "flex" : "none";
+
+      renderAll();
+
+      if (tabName === "map" && mainMap) {
+        setTimeout(() => mainMap.invalidateSize(), 60);
+      } else if (tabName === "split") {
+        if (!splitMap) {
+          const inst = initLeafletInstance("split-map-container");
+          splitMap = inst.map; splitRouteLayer = inst.routes; splitMarkerLayer = inst.markers;
+        }
+        setTimeout(() => {
+          splitMap.invalidateSize();
+          const data = getFilteredData();
+          renderMapInto(splitMap, splitRouteLayer, splitMarkerLayer, splitMarkerLookup, data.locations, data.spatialRoutes, data.cityStats, true);
+          fitMapToVisible(splitMap, data.locations);
+        }, 80);
+      }
+    }
+
+    function setSidebarMode(mode, shouldRender = true) {
+      sidebarMode = mode;
+      document.getElementById("mode-edges-btn").classList.toggle("active", mode === "edges");
+      document.getElementById("mode-locs-btn").classList.toggle("active", mode === "locations");
+      if (shouldRender) {
+        const data = getFilteredData();
+        renderSidebar(data.edges, data.locations);
+      }
+    }
+
+    function renderAll() {
+      const { nodes, edges, locations, spatialRoutes, cityStats } = getFilteredData();
+      const sliderMin = parseInt(document.getElementById("era-slider").min, 10);
+      document.getElementById("era-range-label").textContent = `${formatYear(sliderMin)} — ${formatYear(maxYearFilter)}`;
+      document.getElementById("visible-stats").textContent = `${nodes.length} entities • ${edges.length} connections • ${locations.length} hubs`;
+
+      renderSidebar(edges, locations);
+
+      if (activeTab === "network") {
+        renderNetworkInto("#graph-svg", "#graph-container", nodes, edges, false);
+      } else if (activeTab === "map") {
+        renderMapInto(mainMap, mainRouteLayer, mainMarkerLayer, mainMarkerLookup, locations, spatialRoutes, cityStats, false);
+      } else if (activeTab === "split") {
+        renderNetworkInto("#split-graph-svg", "#split-graph-container", nodes, edges, true);
+        if (splitMap) {
+          renderMapInto(splitMap, splitRouteLayer, splitMarkerLayer, splitMarkerLookup, locations, spatialRoutes, cityStats, true);
+        }
+      } else if (activeTab === "timeline") {
+        renderTimelineView();
+      } else if (activeTab === "tracer") {
+        renderPathTracer();
+      } else if (activeTab === "brokers") {
+        renderBrokersTab(nodes, edges, locations, spatialRoutes, cityStats);
+      } else if (activeTab === "eras") {
+        renderEraAnalysis(nodes, edges, locations);
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        brokersSubTab = btn.dataset.sub;
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.sub === brokersSubTab));
+        renderAll();
+      });
+    });
+
+    document.getElementById("mode-edges-btn").addEventListener("click", () => setSidebarMode("edges"));
+    document.getElementById("mode-locs-btn").addEventListener("click", () => setSidebarMode("locations"));
+
+    document.getElementById("era-slider").addEventListener("input", (e) => {
+      maxYearFilter = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById("table-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("node-color-mode").addEventListener("change", (e) => {
+      nodeColorMode = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("toggle-edge-labels").addEventListener("change", (e) => {
+      showEdgeLabels = e.target.checked;
+      if (mainLabelSel) mainLabelSel.style("display", showEdgeLabels ? "block" : "none");
+    });
+
+    document.getElementById("toggle-city-labels").addEventListener("change", (e) => {
+      showCityLabels = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("toggle-arrows").addEventListener("change", (e) => {
+      showArrows = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("insp-close").addEventListener("click", () => {
+      selectedNodeId = null;
+      highlightedEdgeIdx = null;
+      document.getElementById("inspector-card").classList.remove("visible");
+      applyGraphHighlighting();
+    });
+
+    document.getElementById("split-clear-btn").addEventListener("click", () => {
+      selectedNodeId = null;
+      selectedCityFilter = null;
+      document.getElementById("split-clear-btn").style.display = "none";
+      document.getElementById("split-net-status").textContent = "";
+      applyGraphHighlighting();
+    });
+
+    // Timeline Overlaps Controls
+    const tlSearchInput = document.getElementById("tl-search");
+    const tlDropdown = document.getElementById("tl-dropdown");
+    tlSearchInput.addEventListener("focus", () => {
+      renderTimelineDropdown(tlSearchInput.value);
+      tlDropdown.classList.add("open");
+    });
+    tlSearchInput.addEventListener("input", () => {
+      renderTimelineDropdown(tlSearchInput.value);
+      tlDropdown.classList.add("open");
+    });
+    tlSearchInput.addEventListener("blur", () => {
+      setTimeout(() => tlDropdown.classList.remove("open"), 160);
+    });
+
+    document.getElementById("tl-clear-btn").addEventListener("click", () => {
+      tlSelectedIds = [];
+      renderTimelineView();
+    });
+
+    document.getElementById("tl-contemp-btn").addEventListener("click", () => {
+      if (tlSelectedIds.length === 0) return;
+      const anchor = nodeMetadata.get(tlSelectedIds[0]);
+      if (!anchor) return;
+      const contemps = Array.from(nodeMetadata.values())
+        .filter(n => n.type === "People" && !n.isPointDate && n.startYear <= anchor.endYear && n.endYear >= anchor.startYear)
+        .sort((a, b) => a.startYear - b.startYear)
+        .slice(0, 10)
+        .map(n => n.id);
+      if (!contemps.includes(anchor.id)) contemps.unshift(anchor.id);
+      tlSelectedIds = contemps;
+      renderTimelineView();
+    });
+
+    document.querySelectorAll('input[name="tl-scale"]').forEach(r => {
+      r.addEventListener("change", (e) => {
+        tlScaleMode = e.target.value;
+        renderTimelineView();
+      });
+    });
+
+    document.getElementById("tl-opt-overlap").addEventListener("change", (e) => {
+      tlShowOverlap = e.target.checked;
+      renderTimelineView();
+    });
+    document.getElementById("tl-opt-scrubber").addEventListener("change", (e) => {
+      tlShowScrubber = e.target.checked;
+      renderTimelineView();
+    });
+    document.getElementById("tl-opt-links").addEventListener("change", (e) => {
+      tlShowLinks = e.target.checked;
+      renderTimelineView();
+    });
+
+    document.querySelectorAll(".tl-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const list = TIMELINE_PRESETS[btn.dataset.group] || [];
+        tlSelectedIds = list.filter(id => nodeMetadata.has(id));
+        renderTimelineView();
+      });
+    });
+
+    document.getElementById("toggle-sidebar-btn").addEventListener("click", (e) => {
+      const ws = document.getElementById("workspace");
+      const collapsed = ws.classList.toggle("sidebar-collapsed");
+      e.target.textContent = collapsed ? "Show Sidebar" : "Hide Sidebar";
+      setTimeout(() => {
+        if (mainMap) mainMap.invalidateSize();
+        if (splitMap) splitMap.invalidateSize();
+        if (activeTab === "timeline") renderTimelineView();
+      }, 80);
+    });
+
+    document.getElementById("reset-view-btn").addEventListener("click", () => {
+      if (activeTab === "network" && mainZoom) {
+        d3.select("#graph-svg").transition().duration(350).call(mainZoom.transform, d3.zoomIdentity);
+      } else if (activeTab === "map") {
+        fitMapToVisible(mainMap, getFilteredData().locations);
+      } else if (activeTab === "split") {
+        if (splitZoom) d3.select("#split-graph-svg").transition().duration(350).call(splitZoom.transform, d3.zoomIdentity);
+        fitMapToVisible(splitMap, getFilteredData().locations);
+      } else if (activeTab === "timeline") {
+        initTimelineSelection();
+        renderTimelineView();
+      }
+    });
+
+    document.getElementById("fields-all-btn").addEventListener("click", () => {
+      activeFields = new Set(Object.keys(FIELD_COLORS));
+      renderFieldChips();
+      renderAll();
+    });
+
+    document.getElementById("fields-none-btn").addEventListener("click", () => {
+      activeFields.clear();
+      renderFieldChips();
+      renderAll();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      activeNodeTypes = new Set(Object.keys(NODE_TYPE_COLORS));
+      activeRelTypes = new Set(Object.keys(REL_COLORS));
+      activeFields = new Set(Object.keys(FIELD_COLORS));
+      searchQuery = "";
+      document.getElementById("table-search").value = "";
+      const slider = document.getElementById("era-slider");
+      slider.value = slider.max;
+      maxYearFilter = parseInt(slider.max, 10);
+      selectedNodeId = null;
+      highlightedEdgeIdx = null;
+      selectedCityFilter = null;
+      buildFilterControls();
+      renderAll();
+    });
+
+    document.getElementById("trace-run-btn").addEventListener("click", renderPathTracer);
+    document.getElementById("trace-undirected").addEventListener("change", renderPathTracer);
+    document.querySelectorAll(".tracer-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("trace-from").value = btn.dataset.from;
+        document.getElementById("trace-to").value = btn.dataset.to;
+        renderPathTracer();
+      });
+    });
+
+    document.getElementById("local-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+          parseWorkbook(wb, file.name);
+        } catch (err) {
+          alert("Could not parse Excel file: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    async function init() {
+      try {
+        buildFilterControls();
+        document.getElementById("ctrl-city-wrap").style.display = "none";
+        document.getElementById("ctrl-arrow-wrap").style.display = "none";
+
+        if (typeof XLSX === "undefined" || typeof d3 === "undefined" || typeof L === "undefined") {
+          throw new Error("A required library (SheetJS, D3, or Leaflet) failed to load from the CDN. Check internet/ad-blocker and refresh.");
+        }
+
+        const inst = initLeafletInstance("map-container");
+        mainMap = inst.map; mainRouteLayer = inst.routes; mainMarkerLayer = inst.markers;
+
+        const res = await fetch(encodeURI(EXCEL_FILE), { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${EXCEL_FILE}`);
+        const buf = await res.arrayBuffer();
+        const wb = XLSX.read(buf, { type: "array" });
+        parseWorkbook(wb, EXCEL_FILE);
+      } catch (err) {
+        document.getElementById("status-text").innerHTML =
+          `Could not auto-load <code>${EXCEL_FILE}</code> (${err.message}).<br/>Make sure <code>atlas-data.xlsx</code> is in the same GitHub folder, or click below to open it from your computer.`;
+        document.getElementById("fallback-upload-btn").style.display = "inline-block";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
