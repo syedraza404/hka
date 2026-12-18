@@ -121,7 +121,7 @@
       background: none;
       border: none;
       border-bottom: 2px solid transparent;
-      padding: 10px 11px;
+      padding: 10px 10px;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--slate);
@@ -160,6 +160,225 @@
       border-radius: 5px;
       background: #fff;
       color: var(--navy-dark);
+    }
+
+
+    /* Home Landing View */
+    .home-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .home-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .home-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .home-hero h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .home-hero p {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #e2e8f0;
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    .home-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn-hero {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-hero:hover { background: #1d4ed8; }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .home-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+
+    .home-kpi {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .home-kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .home-kpi-lbl {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .home-author-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .home-author-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-author-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .home-author-role {
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .home-author-bio {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .home-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .home-meta-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .home-meta-box h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .home-meta-box p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .home-views-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .home-view-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 9px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+      text-align: left;
+    }
+
+    .home-view-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      border-top-color: var(--accent);
+    }
+
+    .home-view-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 5px;
+    }
+
+    .home-view-card p {
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--slate);
+    }
+
+    @media (max-width: 720px) {
+      .home-kpis { grid-template-columns: repeat(2, 1fr); }
     }
 
     /* Main Workspace */
@@ -1065,7 +1284,8 @@
 
   <nav class="tab-bar">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="network">Network View</button>
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="network">Network View</button>
       <button class="tab-btn" data-tab="map">Map View</button>
       <button class="tab-btn" data-tab="split">Split View</button>
       <button class="tab-btn" data-tab="timeline">Timeline Overlaps</button>
@@ -1097,8 +1317,112 @@
         </button>
       </div>
 
+      <!-- 0. HOME VIEW -->
+      <section class="view-panel active" id="view-home">
+        <div class="scroll-pane">
+          <div class="home-wrap">
+            <div class="home-hero">
+              <div class="home-eyebrow">Open-Access Digital Pedagogy &amp; Historical Network Analysis</div>
+              <h2>Historical Knowledge Atlas</h2>
+              <p>This GitHub Pages repository hosts an interactive, spreadsheet-driven workspace built for undergraduate seminars, classroom demonstrations, and public scholarship. Rather than presenting intellectual history as a sequence of isolated thinkers, the atlas maps thinkers, texts, institutions, and concepts as a connected relational, geographic, and temporal system. Every visualization reads directly from a single open-access Excel workbook (<code>atlas-data.xlsx</code>), enabling students and instructors to inspect, filter, contest, and expand the underlying dataset with zero coding and zero cost.</p>
+              <div class="home-cta-row">
+                <button class="btn-hero" onclick="switchTab('network')">Launch Network View</button>
+                <button class="btn-hero-ghost" onclick="switchTab('map')">Explore Spatial Map</button>
+                <button class="btn-hero-ghost" onclick="switchTab('split')">Open Split View</button>
+                <button class="btn-hero-ghost" onclick="switchTab('timeline')">Compare Lifespans</button>
+                <a class="btn-hero-ghost" href="atlas-data.xlsx" download>Download Dataset (.xlsx)</a>
+              </div>
+              <div class="home-kpis">
+                <div class="home-kpi">
+                  <div class="home-kpi-val" id="home-kpi-nodes">&mdash;</div>
+                  <div class="home-kpi-lbl">Coded Entities</div>
+                </div>
+                <div class="home-kpi">
+                  <div class="home-kpi-val" id="home-kpi-edges">&mdash;</div>
+                  <div class="home-kpi-lbl">Relational Connections</div>
+                </div>
+                <div class="home-kpi">
+                  <div class="home-kpi-val" id="home-kpi-hubs">&mdash;</div>
+                  <div class="home-kpi-lbl">Geographic Hubs</div>
+                </div>
+                <div class="home-kpi">
+                  <div class="home-kpi-val" id="home-kpi-span">&mdash;</div>
+                  <div class="home-kpi-lbl">Chronological Span</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-author-card">
+              <div class="home-author-head">
+                <div>
+                  <div class="home-author-name">Syed Ali Raza, Ph.D.</div>
+                  <div class="home-author-role">Visiting Assistant Professor of Sociology &bull; Kenyon College (Gambier, Ohio)</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <span class="pill">Ph.D., Sociology (UT Austin)</span>
+                  <span class="pill">M.P.H., Sociomedical Sciences (Columbia)</span>
+                </div>
+              </div>
+              <p class="home-author-bio">Syed Ali Raza is a sociologist whose research and teaching examine the sociology of religion, economic sociology, social theory, the sociology of science and technology (STS), and South Asia. He earned his Ph.D. in Sociology from the University of Texas at Austin and an M.P.H. in Sociomedical Sciences from Columbia University, with graduate training in biostatistics, epidemiology, and geographic information systems (GIS). Previously, he worked as a research scientist at New York City&rsquo;s Bureau of Early Intervention and taught undergraduate courses at the University of Texas at Austin and Huston&ndash;Tillotson University.</p>
+              <div class="home-meta-grid">
+                <div class="home-meta-box">
+                  <h4>Research Specializations</h4>
+                  <p>Sociology of Religion &bull; Economic Sociology &bull; Social Theory &bull; Sociology of Science &amp; Technology (STS) &bull; South Asia</p>
+                </div>
+                <div class="home-meta-box">
+                  <h4>Courses Taught</h4>
+                  <p>Institutions and Inequality &bull; Sociology of Morality &bull; Sociology of Science and Technology &bull; Sociology of Religion &bull; Contesting India: Religion, Capital, and Power</p>
+                </div>
+                <div class="home-meta-box">
+                  <h4>Pedagogical Design</h4>
+                  <p>Built with D3.js, Leaflet.js, and SheetJS so students treat historical maps and networks as contestable sociological arguments rather than fixed diagrams. Pre-configured to expand automatically beyond 1920 when updated workbooks are uploaded.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:14px;color:var(--navy-dark);margin-bottom:10px">Explore the Atlas Views</h3>
+              <div class="home-views-grid">
+                <button class="home-view-card" onclick="switchTab('network')">
+                  <h4>1. Network View</h4>
+                  <p>Interactive D3 force-directed graph of thinkers, texts, institutions, and concepts, colorable by Entity Type, Historical Era, or Primary Field.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('map')">
+                  <h4>2. Map View</h4>
+                  <p>Geographic hubs across Eurasia, North Africa, and the Atlantic with curved, directional routes automatically derived from the workbook.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('split')">
+                  <h4>3. Split View</h4>
+                  <p>Synchronized network topology and spatial map driven by one shared era slider&mdash;clicking a city highlights its local thinkers, and vice versa.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('timeline')">
+                  <h4>4. Timeline Overlaps</h4>
+                  <p>Build custom lifespan swimlanes for any combination of thinkers, scrub exact ages by year, and distinguish contemporary exchanges from posthumous debates.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('tracer')">
+                  <h4>5. Path Tracer</h4>
+                  <p>Compute the shortest intellectual and geographic chain between any two entities in the dataset, step by step.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('brokers')">
+                  <h4>6. Brokers &amp; Matrix</h4>
+                  <p>Dynamic Social Network Analysis rankings (Betweenness Centrality, In/Out Degree), inter-city route tables, and a directed adjacency matrix.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('eras')">
+                  <h4>7. Era Analysis</h4>
+                  <p>Longitudinal distributions of connections by era, disciplinary field differentiation across time, and geographic dispersion of hubs.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('lab')">
+                  <h4>8. Teaching Lab</h4>
+                  <p>Ready-to-use seminar exercises (auditing silences, contesting edge coding, evaluating brokerage) and instructions for extending the workbook.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 1. NETWORK VIEW -->
-      <section class="view-panel active" id="view-network">
+      <section class="view-panel" id="view-network">
         <div id="graph-container">
           <svg id="graph-svg"></svg>
           <div class="inspector-card" id="inspector-card">
@@ -1442,7 +1766,8 @@
     let locationMap = new Map();
     let allLocations = [];
 
-    let activeTab = "network";
+    let activeTab = "home";
+    let mainMapFitted = false;
     let brokersSubTab = "sna";
     let sidebarMode = "edges";
     let nodeColorMode = "type";
@@ -1754,11 +2079,20 @@
         .map(b => `<span>${b.tick}</span>`)
         .join("");
 
+      document.getElementById("home-kpi-nodes").textContent = nodeMetadata.size;
+      document.getElementById("home-kpi-edges").textContent = allEdges.length;
+      document.getElementById("home-kpi-hubs").textContent = allLocations.length;
+      document.getElementById("home-kpi-span").textContent = `${formatShortYear(minRaw)} – ${formatShortYear(maxRaw)}`;
+      mainMapFitted = false;
+
       populateTracerDropdowns();
       initTimelineSelection();
       document.getElementById("status-overlay").classList.add("hidden");
       renderAll();
-      fitMapToVisible(mainMap, getFilteredData().locations);
+      if (activeTab === "map") {
+        fitMapToVisible(mainMap, getFilteredData().locations);
+        mainMapFitted = true;
+      }
     }
 
     function nodePassesFilters(node) {
@@ -2216,15 +2550,7 @@
     // TIMELINE OVERLAPS (LIFESPAN SWIMLANES, COMPRESSED GAPS & LIVE SCRUBBER)
     // =========================================================================
     function initTimelineSelection() {
-      const defaults = TIMELINE_PRESETS.sci17.filter(id => nodeMetadata.has(id));
-      if (defaults.length >= 2) {
-        tlSelectedIds = defaults;
-      } else {
-        tlSelectedIds = Array.from(nodeMetadata.values())
-          .filter(n => !n.isPointDate)
-          .slice(0, 6)
-          .map(n => n.id);
-      }
+      tlSelectedIds = [];
     }
 
     function renderTimelineDropdown(filterText) {
@@ -2403,13 +2729,14 @@
       scrubberCard.classList.remove("visible");
 
       if (items.length === 0) {
+        const emptyW = Math.max(520, (document.getElementById("tl-svg-wrap").clientWidth || 620) - 4);
         document.getElementById("tl-title").textContent = "Lifespan Swimlane View";
-        summaryBox.innerHTML = "<span style='color:#64748b'>Add 2 or more thinkers from the search box or click a preset to compare overlapping lifetimes.</span>";
+        summaryBox.innerHTML = "<div class=\"tl-section-title\">Overlap Summary</div><span style=\"color:#64748b\">No thinkers selected. Use the search box above or click a preset to compare lifespans.</span>";
         pairsGrid.innerHTML = "";
-        svg.attr("width", 600).attr("height", 140)
-          .append("text").attr("x", 300).attr("y", 75).attr("text-anchor", "middle")
+        svg.attr("width", emptyW).attr("height", 150)
+          .append("text").attr("x", emptyW / 2).attr("y", 80).attr("text-anchor", "middle")
           .attr("fill", "#64748b").attr("font-size", "13px")
-          .text("Select thinkers on the left or pick a classroom preset above.");
+          .text("Search and add thinkers on the left—or choose a preset above—to plot lifespan overlaps.");
         return;
       }
 
@@ -3126,7 +3453,13 @@
       renderAll();
 
       if (tabName === "map" && mainMap) {
-        setTimeout(() => mainMap.invalidateSize(), 60);
+        setTimeout(() => {
+          mainMap.invalidateSize();
+          if (!mainMapFitted) {
+            fitMapToVisible(mainMap, getFilteredData().locations);
+            mainMapFitted = true;
+          }
+        }, 60);
       } else if (tabName === "split") {
         if (!splitMap) {
           const inst = initLeafletInstance("split-map-container");
@@ -3385,6 +3718,8 @@
     async function init() {
       try {
         buildFilterControls();
+        document.getElementById("ctrl-color-wrap").style.display = "none";
+        document.getElementById("ctrl-edge-wrap").style.display = "none";
         document.getElementById("ctrl-city-wrap").style.display = "none";
         document.getElementById("ctrl-arrow-wrap").style.display = "none";
 
