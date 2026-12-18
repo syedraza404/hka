@@ -1155,6 +1155,110 @@
       border-color: var(--navy);
     }
 
+    /* Cross-Era Sankey / Alluvial Flow */
+    .sankey-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sankey-kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    .sankey-kpi-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.2;
+    }
+
+    .sankey-kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sankey-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .sankey-controls-left, .sankey-controls-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sankey-controls select {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--navy-dark);
+    }
+
+    .sankey-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    .sankey-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sankey-swatch {
+      width: 14px;
+      height: 8px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    #sankey-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .sankey-detail-box {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .sankey-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     /* Secondary Analytical Panes */
     .scroll-pane { flex: 1; overflow: auto; padding: 20px; background: #f8fafc; }
 
@@ -1503,8 +1607,8 @@
                   <p>Dynamic Social Network Analysis rankings (Betweenness Centrality, In/Out Degree), inter-city route tables, and a directed adjacency matrix.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('eras')">
-                  <h4>6. Era Analysis</h4>
-                  <p>Longitudinal distributions of connections by era, disciplinary field differentiation across time, and geographic dispersion of hubs.</p>
+                  <h4>6. Era Analysis &amp; Sankey Flow</h4>
+                  <p>Cross-era Alluvial / Sankey flow diagram exposing forward handoffs and backward canon fights, alongside era, field, and hub distributions.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('lab')">
                   <h4>7. Teaching Lab</h4>
@@ -1676,7 +1780,13 @@
 
       <!-- 7. ERA ANALYSIS -->
       <section class="view-panel" id="view-eras">
-        <div class="scroll-pane" id="eras-container"></div>
+        <div class="scroll-pane">
+          <div class="subtab-bar" id="eras-subtab-bar">
+            <button class="subtab-btn active" data-erasub="overview">Overview &amp; Breakdown</button>
+            <button class="subtab-btn" data-erasub="sankey">Cross-Era Sankey Flow</button>
+          </div>
+          <div id="eras-container"></div>
+        </div>
       </section>
 
       <!-- 8. TEACHING LAB & DOCS -->
@@ -1860,6 +1970,10 @@
     let activeTab = "home";
     let mainMapFitted = false;
     let brokersSubTab = "sna";
+    let erasSubTab = "overview";
+    let sankeyFlowFilter = "all"; // "all" | "cross" | "backward"
+    let sankeyColorMode = "direction"; // "direction" | "era"
+    let sankeySelectedKey = null; // "fromEra|||toEra" or "src:Era" or "tgt:Era"
     let sidebarMode = "edges";
     let nodeColorMode = "type";
 
@@ -3978,10 +4092,21 @@
     }
 
     // =========================================================================
-    // ERA ANALYSIS
+    // ERA ANALYSIS (OVERVIEW BREAKDOWN + CROSS-ERA ALLUVIAL / SANKEY FLOW)
     // =========================================================================
+    const ERA_ORDER = Object.keys(ERA_COLORS);
+
+    function getEraRank(eraName) {
+      const idx = ERA_ORDER.indexOf(eraName);
+      return idx === -1 ? 999 : idx;
+    }
+
     function renderEraAnalysis(nodes, edges, locations) {
       const container = document.getElementById("eras-container");
+      if (erasSubTab === "sankey") {
+        renderEraSankey(nodes, edges, container);
+        return;
+      }
 
       const edgeBins = ERA_BINS
         .map(b => ({ label: b.label, count: edges.filter(e => e.year >= b.min && e.year <= b.max).length }))
@@ -4037,6 +4162,493 @@
           </div>
         </div>
       `;
+    }
+
+    function renderEraSankey(nodes, edges, container) {
+      // Classify every filtered edge by Source Era -> Target Era
+      const enriched = [];
+      edges.forEach(e => {
+        const fMeta = nodeMetadata.get(e.from);
+        const tMeta = nodeMetadata.get(e.to);
+        if (!fMeta || !tMeta) return;
+        const fromEra = fMeta.era || "Historical";
+        const toEra = tMeta.era || "Historical";
+        const rFrom = getEraRank(fromEra);
+        const rTo = getEraRank(toEra);
+        const dir = rFrom < rTo ? "forward" : (rFrom > rTo ? "backward" : "same");
+        enriched.push({ ...e, fromEra, toEra, rFrom, rTo, dir });
+      });
+
+      const totalCount = enriched.length;
+      const fwdCount = enriched.filter(e => e.dir === "forward").length;
+      const bwdCount = enriched.filter(e => e.dir === "backward").length;
+      const sameCount = enriched.filter(e => e.dir === "same").length;
+      const crossCount = fwdCount + bwdCount;
+      const crossPct = totalCount > 0 ? ((crossCount / totalCount) * 100).toFixed(1) : "0.0";
+
+      const visibleEdges = enriched.filter(e => {
+        if (sankeyFlowFilter === "cross") return e.dir !== "same";
+        if (sankeyFlowFilter === "backward") return e.dir === "backward";
+        return true;
+      });
+
+      // Aggregate ribbons by (fromEra, toEra)
+      const flowMap = new Map();
+      visibleEdges.forEach(e => {
+        const key = `${e.fromEra}|||${e.toEra}`;
+        if (!flowMap.has(key)) {
+          flowMap.set(key, {
+            key,
+            fromEra: e.fromEra,
+            toEra: e.toEra,
+            rFrom: e.rFrom,
+            rTo: e.rTo,
+            dir: e.dir,
+            edges: []
+          });
+        }
+        flowMap.get(key).edges.push(e);
+      });
+
+      const flows = Array.from(flowMap.values());
+
+      // Validate pinned selection still exists in current filter
+      if (sankeySelectedKey) {
+        const validKeys = new Set(flows.map(f => f.key));
+        const validSrc = new Set(flows.map(f => "src:" + f.fromEra));
+        const validTgt = new Set(flows.map(f => "tgt:" + f.toEra));
+        if (!validKeys.has(sankeySelectedKey) && !validSrc.has(sankeySelectedKey) && !validTgt.has(sankeySelectedKey)) {
+          sankeySelectedKey = null;
+        }
+      }
+
+      const DIR_COLORS = {
+        forward: "#0d9488",
+        same: "#94a3b8",
+        backward: "#dc2626"
+      };
+
+      const legendHtml = sankeyColorMode === "direction"
+        ? `
+          <div class="sankey-legend">
+            <span class="sankey-legend-item"><span class="sankey-swatch" style="background:${DIR_COLORS.forward}"></span>Forward Cross-Era Handoff (${fwdCount})</span>
+            <span class="sankey-legend-item"><span class="sankey-swatch" style="background:${DIR_COLORS.backward}"></span>Backward Reach / Canon Critique (${bwdCount})</span>
+            <span class="sankey-legend-item"><span class="sankey-swatch" style="background:${DIR_COLORS.same}"></span>Same-Era Exchange (${sameCount})</span>
+          </div>`
+        : `<div class="sankey-legend"><span>Ribbons colored by <strong>Source Era</strong> (matching map &amp; network palette). Hover or click any ribbon to inspect individual links.</span></div>`;
+
+      container.innerHTML = `
+        <div class="card-box" style="max-width:1160px">
+          <h3>Cross-Era Alluvial / Sankey Flow Diagram</h3>
+          <p class="card-subtitle">Maps each connection from its <strong>Source Era</strong> (left) to its <strong>Target Era</strong> (right) in chronological order, exposing both forward historical handoffs and backward reaches (such as Scientific Revolution critiques of Antiquity or Renaissance revivals).</p>
+
+          <div class="sankey-kpi-row">
+            <div class="sankey-kpi">
+              <div class="sankey-kpi-val">${totalCount}</div>
+              <div class="sankey-kpi-lbl">Filtered Connections</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #1e293b">
+              <div class="sankey-kpi-val">${crossCount} <span style="font-size:12px;font-weight:600;color:#64748b">(${crossPct}%)</span></div>
+              <div class="sankey-kpi-lbl">Cross-Era Connections</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #0d9488">
+              <div class="sankey-kpi-val" style="color:#0f766e">${fwdCount}</div>
+              <div class="sankey-kpi-lbl">Forward Handoffs</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #dc2626">
+              <div class="sankey-kpi-val" style="color:#dc2626">${bwdCount}</div>
+              <div class="sankey-kpi-lbl">Backward Reaches</div>
+            </div>
+            <div class="sankey-kpi" style="border-left:3px solid #94a3b8">
+              <div class="sankey-kpi-val" style="color:#475569">${sameCount}</div>
+              <div class="sankey-kpi-lbl">Same-Era Links</div>
+            </div>
+          </div>
+
+          <div class="sankey-controls">
+            <div class="sankey-controls-left">
+              <div class="seg-toggle" id="sankey-filter-toggle">
+                <button type="button" class="seg-btn${sankeyFlowFilter === "all" ? " active" : ""}" data-skf="all">All Flows (${totalCount})</button>
+                <button type="button" class="seg-btn${sankeyFlowFilter === "cross" ? " active" : ""}" data-skf="cross">Cross-Era Only (${crossCount})</button>
+                <button type="button" class="seg-btn${sankeyFlowFilter === "backward" ? " active" : ""}" data-skf="backward">Backward Reaches (${bwdCount})</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:6px">
+                Color ribbons by:
+                <select id="sankey-color-select">
+                  <option value="direction"${sankeyColorMode === "direction" ? " selected" : ""}>Flow Direction</option>
+                  <option value="era"${sankeyColorMode === "era" ? " selected" : ""}>Source Era</option>
+                </select>
+              </label>
+            </div>
+            <div class="sankey-controls-right">
+              <span style="font-size:11.5px;color:#64748b">Click any ribbon or era bar to inspect links below</span>
+              ${sankeySelectedKey ? '<button type="button" class="mini-reset" id="sankey-clear-sel">Clear selection</button>' : ""}
+            </div>
+          </div>
+
+          ${legendHtml}
+          <div id="sankey-svg-wrap"><svg id="sankey-svg"></svg></div>
+        </div>
+        <div class="sankey-detail-box" id="sankey-detail-box" style="max-width:1160px"></div>
+      `;
+
+      // Bind Sankey controls
+      container.querySelectorAll("#sankey-filter-toggle .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sankeyFlowFilter = btn.dataset.skf;
+          sankeySelectedKey = null;
+          renderEraSankey(nodes, edges, container);
+        });
+      });
+
+      const colorSel = document.getElementById("sankey-color-select");
+      if (colorSel) {
+        colorSel.addEventListener("change", (e) => {
+          sankeyColorMode = e.target.value;
+          renderEraSankey(nodes, edges, container);
+        });
+      }
+
+      const clearBtn = document.getElementById("sankey-clear-sel");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          sankeySelectedKey = null;
+          renderEraSankey(nodes, edges, container);
+        });
+      }
+
+      const svg = d3.select("#sankey-svg");
+      const wrap = document.getElementById("sankey-svg-wrap");
+      const totalW = Math.max(740, (wrap.clientWidth || 860) - 4);
+
+      if (flows.length === 0) {
+        svg.attr("width", totalW).attr("height", 150)
+          .append("text").attr("x", totalW / 2).attr("y", 78)
+          .attr("text-anchor", "middle").attr("fill", "#64748b").attr("font-size", "13px")
+          .text("No flows match the current filter criteria.");
+        document.getElementById("sankey-detail-box").innerHTML =
+          `<span style="font-size:12px;color:#64748b">Adjust the flow filter above or widen the era slider to inspect cross-era flows.</span>`;
+        return;
+      }
+
+      // Compute chronologically ordered left (source) and right (target) era nodes
+      const leftTotals = new Map();
+      const rightTotals = new Map();
+      flows.forEach(f => {
+        leftTotals.set(f.fromEra, (leftTotals.get(f.fromEra) || 0) + f.edges.length);
+        rightTotals.set(f.toEra, (rightTotals.get(f.toEra) || 0) + f.edges.length);
+      });
+
+      const leftEras = Array.from(leftTotals.keys()).sort((a, b) => getEraRank(a) - getEraRank(b) || a.localeCompare(b));
+      const rightEras = Array.from(rightTotals.keys()).sort((a, b) => getEraRank(a) - getEraRank(b) || a.localeCompare(b));
+
+      const margin = { top: 32, right: 215, bottom: 20, left: 215 };
+      const nodeW = 16;
+      const innerW = Math.max(240, totalW - margin.left - margin.right);
+      const maxSides = Math.max(leftEras.length, rightEras.length);
+      const padY = 12;
+      const minChartH = Math.max(430, maxSides * 46);
+      const totalVisibleLinks = visibleEdges.length;
+
+      // Compute uniform pixels-per-link scale so ribbon thickness is exact on both sides
+      const maxGaps = (maxSides - 1) * padY;
+      const availForBars = Math.max(240, minChartH - maxGaps);
+      const pxPerLink = availForBars / Math.max(1, totalVisibleLinks);
+
+      function layoutColumn(eraList, totalsMap) {
+        const blocks = [];
+        let y = 0;
+        eraList.forEach(era => {
+          const val = totalsMap.get(era) || 0;
+          const h = Math.max(12, val * pxPerLink);
+          blocks.push({ era, val, y0: y, y1: y + h, h, cursor: y });
+          y += h + padY;
+        });
+        const usedH = y > 0 ? y - padY : 0;
+        return { blocks, usedH };
+      }
+
+      const leftLayout = layoutColumn(leftEras, leftTotals);
+      const rightLayout = layoutColumn(rightEras, rightTotals);
+      const innerH = Math.max(leftLayout.usedH, rightLayout.usedH);
+
+      // Vertically center the shorter column for symmetry
+      const leftOffset = (innerH - leftLayout.usedH) / 2;
+      const rightOffset = (innerH - rightLayout.usedH) / 2;
+      const leftMap = new Map();
+      leftLayout.blocks.forEach(b => {
+        b.y0 += leftOffset; b.y1 += leftOffset; b.cursor = b.y0;
+        leftMap.set(b.era, b);
+      });
+      const rightMap = new Map();
+      rightLayout.blocks.forEach(b => {
+        b.y0 += rightOffset; b.y1 += rightOffset; b.cursor = b.y0;
+        rightMap.set(b.era, b);
+      });
+
+      const totalH = innerH + margin.top + margin.bottom;
+      svg.attr("width", totalW).attr("height", totalH);
+      const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      // Column headers
+      g.append("text").attr("x", nodeW / 2).attr("y", -14)
+        .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("font-weight", "700")
+        .attr("letter-spacing", "0.5px").attr("fill", "#64748b")
+        .text("SOURCE ERA");
+      g.append("text").attr("x", innerW - nodeW / 2).attr("y", -14)
+        .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("font-weight", "700")
+        .attr("letter-spacing", "0.5px").attr("fill", "#64748b")
+        .text("TARGET ERA");
+
+      // Assign stacked vertical intervals on left (ordered by target era rank) and right (ordered by source era rank)
+      const byLeft = new Map();
+      const byRight = new Map();
+      flows.forEach(f => {
+        if (!byLeft.has(f.fromEra)) byLeft.set(f.fromEra, []);
+        byLeft.get(f.fromEra).push(f);
+        if (!byRight.has(f.toEra)) byRight.set(f.toEra, []);
+        byRight.get(f.toEra).push(f);
+      });
+
+      byLeft.forEach((arr, era) => {
+        const blk = leftMap.get(era);
+        arr.sort((a, b) => a.rTo - b.rTo);
+        const rawSum = arr.reduce((s, f) => s + f.edges.length, 0) || 1;
+        let cur = blk.y0;
+        arr.forEach(f => {
+          const sh = (f.edges.length / rawSum) * blk.h;
+          f.sy0 = cur;
+          f.sy1 = cur + sh;
+          cur += sh;
+        });
+      });
+
+      byRight.forEach((arr, era) => {
+        const blk = rightMap.get(era);
+        arr.sort((a, b) => a.rFrom - b.rFrom);
+        const rawSum = arr.reduce((s, f) => s + f.edges.length, 0) || 1;
+        let cur = blk.y0;
+        arr.forEach(f => {
+          const th = (f.edges.length / rawSum) * blk.h;
+          f.ty0 = cur;
+          f.ty1 = cur + th;
+          cur += th;
+        });
+      });
+
+      // Draw ribbons: render same-era first, then forward, then backward on top so canon critiques stay crisp
+      const drawOrder = [...flows].sort((a, b) => {
+        const pri = { same: 0, forward: 1, backward: 2 };
+        return pri[a.dir] - pri[b.dir] || b.edges.length - a.edges.length;
+      });
+
+      const xLeft = nodeW;
+      const xRight = innerW - nodeW;
+      const cx1 = xLeft + (xRight - xLeft) * 0.42;
+      const cx2 = xRight - (xRight - xLeft) * 0.42;
+
+      function ribbonPath(f) {
+        return [
+          `M${xLeft},${f.sy0}`,
+          `C${cx1},${f.sy0} ${cx2},${f.ty0} ${xRight},${f.ty0}`,
+          `L${xRight},${f.ty1}`,
+          `C${cx2},${f.ty1} ${cx1},${f.sy1} ${xLeft},${f.sy1}`,
+          "Z"
+        ].join(" ");
+      }
+
+      function ribbonColor(f) {
+        if (sankeyColorMode === "era") return ERA_COLORS[f.fromEra] || "#475569";
+        return DIR_COLORS[f.dir] || "#64748b";
+      }
+
+      const edgeTooltip = document.getElementById("tl-edge-tooltip");
+      const ribbonLayer = g.append("g");
+      const nodeLayer = g.append("g");
+
+      const ribbonEls = [];
+
+      function matchesSelection(f, key) {
+        if (!key) return true;
+        if (key.startsWith("src:")) return f.fromEra === key.slice(4);
+        if (key.startsWith("tgt:")) return f.toEra === key.slice(4);
+        return f.key === key;
+      }
+
+      function applySankeyVisualState(hoverKey) {
+        const activeKey = hoverKey || sankeySelectedKey;
+        ribbonEls.forEach(({ f, el }) => {
+          if (!activeKey) {
+            el.attr("fill-opacity", f.dir === "backward" ? 0.56 : (f.dir === "same" ? 0.28 : 0.44))
+              .attr("stroke-opacity", f.dir === "backward" ? 0.7 : 0.25);
+          } else {
+            const hit = matchesSelection(f, activeKey);
+            el.attr("fill-opacity", hit ? 0.84 : 0.06)
+              .attr("stroke-opacity", hit ? 0.95 : 0.05);
+          }
+        });
+      }
+
+      drawOrder.forEach(f => {
+        const col = ribbonColor(f);
+        const dirLabel = f.dir === "forward" ? "Forward Handoff" : (f.dir === "backward" ? "Backward Reach / Critique" : "Same-Era Exchange");
+
+        // Breakdown by relationship category for tooltip
+        const catCounts = new Map();
+        f.edges.forEach(e => catCounts.set(e.category, (catCounts.get(e.category) || 0) + 1));
+        const catStr = Array.from(catCounts.entries()).map(([k, v]) => `${k}: ${v}`).join(" • ");
+        const sampleStr = f.edges.slice(0, 3).map(e => `${e.from} &rarr; ${e.to}`).join(", ") + (f.edges.length > 3 ? ` +${f.edges.length - 3} more` : "");
+
+        const pathEl = ribbonLayer.append("path")
+          .attr("d", ribbonPath(f))
+          .attr("fill", col)
+          .attr("stroke", col)
+          .attr("stroke-width", 0.6)
+          .style("cursor", "pointer")
+          .on("mouseenter", () => {
+            applySankeyVisualState(f.key);
+            edgeTooltip.innerHTML = `
+              <strong>${f.fromEra} &rarr; ${f.toEra}</strong><br/>
+              <span style="color:#fbbf24">${f.edges.length} connection${f.edges.length === 1 ? "" : "s"} &bull; ${dirLabel}</span><br/>
+              <span style="color:#cbd5e1;font-size:10.5px">${catStr}</span>
+              <div style="margin-top:4px;color:#93c5fd;font-size:10.5px">${sampleStr}</div>
+            `;
+            edgeTooltip.style.display = "block";
+          })
+          .on("mousemove", (ev) => {
+            edgeTooltip.style.left = (ev.clientX + 14) + "px";
+            edgeTooltip.style.top = (ev.clientY - 14) + "px";
+          })
+          .on("mouseleave", () => {
+            edgeTooltip.style.display = "none";
+            applySankeyVisualState(null);
+          })
+          .on("click", (ev) => {
+            ev.stopPropagation();
+            sankeySelectedKey = sankeySelectedKey === f.key ? null : f.key;
+            renderEraSankey(nodes, edges, container);
+          });
+
+        ribbonEls.push({ f, el: pathEl });
+      });
+
+      // Draw Left & Right Era Blocks
+      function drawColumnNodes(blocks, xPos, isLeft) {
+        blocks.forEach(b => {
+          const col = ERA_COLORS[b.era] || "#334155";
+          const selKey = (isLeft ? "src:" : "tgt:") + b.era;
+          const isPinned = sankeySelectedKey === selKey;
+
+          const ng = nodeLayer.append("g").style("cursor", "pointer");
+          ng.append("rect")
+            .attr("x", xPos).attr("y", b.y0)
+            .attr("width", nodeW).attr("height", b.h)
+            .attr("rx", 3)
+            .attr("fill", col)
+            .attr("stroke", isPinned ? "#0f172a" : "#ffffff")
+            .attr("stroke-width", isPinned ? 2.2 : 1.2);
+
+          const labelX = isLeft ? xPos - 8 : xPos + nodeW + 8;
+          const anchor = isLeft ? "end" : "start";
+          ng.append("text")
+            .attr("x", labelX).attr("y", b.y0 + b.h / 2 + 4)
+            .attr("text-anchor", anchor)
+            .attr("font-size", "11.5px").attr("font-weight", isPinned ? "700" : "600")
+            .attr("fill", "#0f172a")
+            .text(`${b.era} (${b.val})`);
+
+          ng.on("mouseenter", () => applySankeyVisualState(selKey))
+            .on("mouseleave", () => applySankeyVisualState(null))
+            .on("click", (ev) => {
+              ev.stopPropagation();
+              sankeySelectedKey = sankeySelectedKey === selKey ? null : selKey;
+              renderEraSankey(nodes, edges, container);
+            });
+        });
+      }
+
+      drawColumnNodes(leftLayout.blocks, 0, true);
+      drawColumnNodes(rightLayout.blocks, xRight, false);
+
+      applySankeyVisualState(null);
+
+      // Render Drill-Down Detail Box below SVG
+      const detailBox = document.getElementById("sankey-detail-box");
+      if (sankeySelectedKey) {
+        const matchedFlows = flows.filter(f => matchesSelection(f, sankeySelectedKey));
+        const matchedEdges = matchedFlows.flatMap(f => f.edges).sort((a, b) => a.year - b.year);
+        let heading = "";
+        if (sankeySelectedKey.startsWith("src:")) {
+          heading = `All Outgoing Flows from ${sankeySelectedKey.slice(4)} (${matchedEdges.length})`;
+        } else if (sankeySelectedKey.startsWith("tgt:")) {
+          heading = `All Incoming Flows into ${sankeySelectedKey.slice(4)} (${matchedEdges.length})`;
+        } else {
+          const [fe, te] = sankeySelectedKey.split("|||");
+          heading = `${fe} &rarr; ${te} (${matchedEdges.length} connection${matchedEdges.length === 1 ? "" : "s"})`;
+        }
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">${heading}</h3>
+            <button type="button" class="mini-reset" id="sankey-detail-clear">Show Top Flows Summary</button>
+          </div>
+          <p class="card-subtitle" style="margin-bottom:8px">Click any row to open that thinker in the Focused Ego-Network.</p>
+          <table class="flow-table">
+            <thead><tr><th>From (Source Era)</th><th>To (Target Era)</th><th>Relationship</th><th>Category</th><th>Date</th></tr></thead>
+            <tbody>
+              ${matchedEdges.map(e => `<tr class="sankey-edge-row" data-node="${e.from.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                <td><strong>${e.from}</strong> <span style="color:#64748b;font-size:11px">(${e.fromEra})</span></td>
+                <td><strong>${e.to}</strong> <span style="color:#64748b;font-size:11px">(${e.toEra})</span></td>
+                <td>${e.relationship}</td>
+                <td><span style="color:${REL_COLORS[e.category]};font-weight:600">${e.category}</span></td>
+                <td style="white-space:nowrap;color:#64748b">${e.displayDate}</td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+        document.getElementById("sankey-detail-clear").addEventListener("click", () => {
+          sankeySelectedKey = null;
+          renderEraSankey(nodes, edges, container);
+        });
+        detailBox.querySelectorAll(".sankey-edge-row").forEach(tr => {
+          tr.addEventListener("click", () => focusEgoOn(tr.dataset.node));
+        });
+      } else {
+        const topCross = flows
+          .filter(f => f.dir !== "same")
+          .sort((a, b) => b.edges.length - a.edges.length || a.rFrom - b.rFrom)
+          .slice(0, 12);
+
+        detailBox.innerHTML = `
+          <div class="sankey-detail-head">
+            <h3 style="margin:0;font-size:14px;color:var(--navy-dark)">Largest Cross-Era Bridges (${topCross.length} shown)</h3>
+            <span style="font-size:11.5px;color:#64748b">Click any row to pin that ribbon &amp; inspect its links</span>
+          </div>
+          <table class="flow-table">
+            <thead><tr><th>Source Era</th><th>Target Era</th><th>Direction</th><th>Links</th><th>Sample Connections</th></tr></thead>
+            <tbody>
+              ${topCross.map(f => {
+                const badgeCol = f.dir === "backward" ? "#dc2626" : "#0d9488";
+                const badgeTxt = f.dir === "backward" ? "Backward Reach" : "Forward Handoff";
+                const sample = f.edges.slice(0, 2).map(e => `${e.from} &rarr; ${e.to}`).join("; ") + (f.edges.length > 2 ? ` (+${f.edges.length - 2})` : "");
+                return `<tr class="sankey-top-row" data-key="${f.key.replace(/"/g, "&quot;")}" style="cursor:pointer">
+                  <td><strong>${f.fromEra}</strong></td>
+                  <td><strong>${f.toEra}</strong></td>
+                  <td><span class="pill" style="background:${badgeCol}15;color:${badgeCol};border-color:${badgeCol}44">${badgeTxt}</span></td>
+                  <td><strong>${f.edges.length}</strong></td>
+                  <td style="color:#475569;font-size:11.5px">${sample}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+        detailBox.querySelectorAll(".sankey-top-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            sankeySelectedKey = tr.dataset.key;
+            renderEraSankey(nodes, edges, container);
+          });
+        });
+      }
     }
 
     // =========================================================================
@@ -4109,10 +4721,18 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll(".subtab-btn").forEach(btn => {
+    document.querySelectorAll("#view-brokers .subtab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         brokersSubTab = btn.dataset.sub;
-        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.sub === brokersSubTab));
+        document.querySelectorAll("#view-brokers .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.sub === brokersSubTab));
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("#eras-subtab-bar .subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        erasSubTab = btn.dataset.erasub;
+        document.querySelectorAll("#eras-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.erasub === erasSubTab));
         renderAll();
       });
     });
@@ -4249,6 +4869,7 @@
         if (mainMap) mainMap.invalidateSize();
         if (activeTab === "network" && networkLayoutMode === "ego") renderAll();
         if (activeTab === "timeline") renderTimelineView();
+        if (activeTab === "eras" && erasSubTab === "sankey") renderAll();
       }, 80);
     });
 
@@ -4264,6 +4885,10 @@
       } else if (activeTab === "timeline") {
         initTimelineSelection();
         renderTimelineView();
+      } else if (activeTab === "eras") {
+        sankeySelectedKey = null;
+        sankeyFlowFilter = "all";
+        renderAll();
       }
     });
 
