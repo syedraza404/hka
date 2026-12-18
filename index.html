@@ -1186,8 +1186,11 @@
                 <p style="font-size:12px;color:var(--muted);margin-top:2px">Hover across bars to inspect everyone&rsquo;s exact age in any year. Solid vertical connectors mark contemporary exchanges; dashed connectors mark posthumous engagement.</p>
               </div>
               <div class="preset-row" style="margin:0">
-                <button class="preset-btn tl-preset" data-group="sci17">17th c. Mechanics &amp; Politics</button>
+                <button class="preset-btn tl-preset" data-group="sci17">17th c. Europe</button>
+                <button class="preset-btn tl-preset" data-group="isfahan">Isfahan &amp; Early Modern</button>
+                <button class="preset-btn tl-preset" data-group="shia">Shia Lineage</button>
                 <button class="preset-btn tl-preset" data-group="islamicate">Islamicate Golden Age</button>
+                <button class="preset-btn tl-preset" data-group="ancient">Ancient Schools</button>
                 <button class="preset-btn tl-preset" data-group="sociology">Classical Sociology</button>
                 <button class="preset-btn tl-preset" data-group="cosmology">Long-Arc Cosmology</button>
               </div>
@@ -1235,6 +1238,9 @@
               <button class="preset-btn tracer-preset" data-from="Adam Smith" data-to="Darwin">Adam Smith &rarr; Darwin</button>
               <button class="preset-btn tracer-preset" data-from="Aristotle" data-to="W. E. B. Du Bois">Aristotle &rarr; Du Bois</button>
               <button class="preset-btn tracer-preset" data-from="Thales" data-to="Weber">Thales &rarr; Weber</button>
+              <button class="preset-btn tracer-preset" data-from="Ja'far al-Sadiq" data-to="Mulla Hadi Sabzavari">Ja&rsquo;far al-Sadiq &rarr; Sabzavari</button>
+              <button class="preset-btn tracer-preset" data-from="Al-Ghazali" data-to="Kant">Al-Ghazali &rarr; Kant</button>
+              <button class="preset-btn tracer-preset" data-from="Heraclitus" data-to="Weber">Heraclitus &rarr; Weber</button>
             </div>
             <div id="tracer-output"></div>
           </div>
@@ -1417,10 +1423,13 @@
     ];
 
     const TIMELINE_PRESETS = {
-      sci17: ["Galileo", "Hobbes", "Descartes", "Locke", "Spinoza", "Newton"],
-      islamicate: ["Al-Khwarizmi", "Hunayn ibn Ishaq", "Gerbert of Aurillac", "Ibn al-Haytham", "Ibn Sina"],
-      sociology: ["Comte", "Tocqueville", "Harriet Martineau", "Marx", "Durkheim", "Simmel", "Weber", "W. E. B. Du Bois"],
-      cosmology: ["Aristotle", "Ptolemy", "Nasir al-Din al-Tusi", "Copernicus", "Tycho Brahe", "Kepler", "Galileo", "Newton"]
+      sci17: ["Galileo", "Hobbes", "Descartes", "Pascal", "Robert Boyle", "Locke", "Spinoza", "Newton"],
+      isfahan: ["Baha' al-Din al-Amili", "Mir Damad", "Mulla Sadra", "Galileo", "Descartes", "Hobbes"],
+      shia: ["Ja'far al-Sadiq", "Al-Shaykh al-Mufid", "Nasir al-Din al-Tusi", "Al-Allama al-Hilli", "Mir Damad", "Mulla Sadra", "Mulla Hadi Sabzavari"],
+      islamicate: ["Al-Khwarizmi", "Hunayn ibn Ishaq", "Al-Shaykh al-Mufid", "Ibn al-Haytham", "Ibn Sina", "Nasir Khusraw", "Al-Ghazali"],
+      ancient: ["Thales", "Anaximander", "Heraclitus", "Parmenides", "Democritus", "Plato", "Aristotle", "Zeno of Citium", "Epicurus", "Lucretius", "Seneca"],
+      sociology: ["Vico", "Herder", "Comte", "Tocqueville", "Harriet Martineau", "Marx", "Friedrich Nietzsche", "Durkheim", "Simmel", "Weber", "W. E. B. Du Bois"],
+      cosmology: ["Aristotle", "Ptolemy", "Nasir al-Din al-Tusi", "Copernicus", "Tycho Brahe", "Kepler", "Galileo", "Newton", "Laplace"]
     };
 
     const SWIMLANE_PALETTE = [
