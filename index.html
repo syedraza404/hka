@@ -1694,13 +1694,21 @@
 
     @media (max-width: 1024px) {
       .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 270px; }
+      .workspace.sidebar-collapsed { grid-template-columns: 1fr; grid-template-rows: 1fr 0px; }
       aside { border-left: none; border-top: 1px solid var(--border); }
       .tl-layout { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
       .tl-controls { border-right: none; border-bottom: 1px solid var(--border); }
     }
 
-    /* Mobile-only polish: full-page scrollable Home tab (desktop untouched) */
+    /* Mobile-only layout: full-page scrollable views across ALL tabs (desktop untouched) */
     @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
       header {
         flex-wrap: wrap;
         padding: 9px 14px;
@@ -1722,50 +1730,77 @@
         font-size: 11.5px;
       }
 
-      body[data-active-tab="home"] {
-        height: auto;
-        min-height: 100dvh;
-        overflow-y: auto;
-        overflow-x: hidden;
-      }
-
-      body[data-active-tab="home"] header {
-        padding: 10px 14px;
-      }
-
       body[data-active-tab="home"] .header-actions {
         display: none;
       }
 
-      body[data-active-tab="home"] .tab-bar {
+      /* Sticky tab navigation; place canvas controls cleanly below tabs on Network/Map */
+      .tab-bar {
         position: sticky;
         top: 0;
-        z-index: 100;
+        z-index: 900;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding: 0;
+        gap: 0;
+      }
+
+      .tabs {
+        width: 100%;
+        overflow-x: auto;
         padding: 0 10px;
       }
 
-      body[data-active-tab="home"] .workspace {
+      .canvas-controls {
+        width: 100%;
+        overflow-x: auto;
+        padding: 6px 12px;
+        border-top: 1px solid var(--border);
+        background: #f8fafc;
+        gap: 10px;
+      }
+
+      body:not([data-active-tab="network"]):not([data-active-tab="map"]) .canvas-controls {
+        display: none;
+      }
+
+      /* Expand workspace & all active view panels into natural full-page vertical flow */
+      .workspace,
+      .workspace.sidebar-collapsed {
         display: block;
         height: auto;
       }
 
-      body[data-active-tab="home"] .main-stage {
+      .main-stage {
         display: block;
         height: auto;
         overflow: visible;
       }
 
-      body[data-active-tab="home"] #view-home.active {
+      .view-panel.active {
         display: block;
         height: auto;
         overflow: visible;
       }
 
-      body[data-active-tab="home"] #view-home .scroll-pane {
+      .scroll-pane {
         overflow: visible;
-        padding: 14px 12px 28px;
+        height: auto;
+        padding: 14px 12px 24px;
       }
 
+      .panel-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .card-box,
+      .sankey-detail-box {
+        padding: 14px 13px;
+        overflow-x: auto;
+      }
+
+      /* Home tab polish */
       body[data-active-tab="home"] .era-bar,
       body[data-active-tab="home"] aside {
         display: none;
@@ -1783,7 +1818,89 @@
         padding: 16px;
       }
 
-      body[data-active-tab="home"] #status-overlay {
+      /* Full-height interactive canvases for Network View & Map View */
+      #graph-container {
+        height: 70dvh;
+        min-height: 460px;
+      }
+
+      .inspector-card {
+        width: calc(100% - 20px);
+        max-width: 340px;
+        left: 10px;
+        max-height: 56%;
+      }
+
+      #map-container {
+        height: 70dvh;
+        min-height: 460px;
+      }
+
+      .map-centroid-legend {
+        max-width: calc(100% - 24px);
+        left: 12px;
+        bottom: 10px;
+      }
+
+      /* Timeline Overlaps & Temporal Arcs expand naturally */
+      .tl-subbar {
+        padding: 8px 12px;
+      }
+
+      .tl-layout {
+        display: block;
+        height: auto;
+      }
+
+      .tl-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow: visible;
+        height: auto;
+      }
+
+      .tl-main {
+        overflow: visible;
+        height: auto;
+        padding: 14px 12px 24px;
+      }
+
+      #tl-arcs-pane.active {
+        display: block;
+        overflow: visible;
+        height: auto;
+        padding: 14px 12px 24px;
+      }
+
+      /* Era slider bar sits cleanly below expanded content */
+      .era-bar {
+        padding: 10px 14px 12px;
+      }
+
+      .era-ticks {
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 12px;
+        padding-bottom: 2px;
+      }
+
+      /* Sidebar flows cleanly below Era Bar when user taps "Show Sidebar" */
+      aside {
+        border-left: none;
+        border-top: 2px solid var(--border);
+        height: auto;
+      }
+
+      aside .table-wrap {
+        max-height: 280px;
+      }
+
+      aside .filters-box {
+        max-height: none;
+        overflow: visible;
+      }
+
+      #status-overlay {
         position: fixed;
       }
     }
@@ -7030,6 +7147,10 @@
       const ws = document.getElementById("workspace");
       const collapsed = ws.classList.toggle("sidebar-collapsed");
       e.target.textContent = collapsed ? "Show Sidebar" : "Hide Sidebar";
+      if (!collapsed && window.matchMedia("(max-width: 900px)").matches) {
+        const asideEl = document.querySelector("aside");
+        if (asideEl) setTimeout(() => asideEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
       setTimeout(() => {
         if (mainMap) mainMap.invalidateSize();
         if (activeTab === "network" && networkLayoutMode === "ego") renderAll();
@@ -7128,6 +7249,10 @@
 
     async function init() {
       try {
+        if (window.matchMedia("(max-width: 900px)").matches) {
+          document.getElementById("workspace").classList.add("sidebar-collapsed");
+          document.getElementById("toggle-sidebar-btn").textContent = "Show Sidebar";
+        }
         buildFilterControls();
         document.getElementById("ctrl-netmode-wrap").style.display = "none";
         document.getElementById("ctrl-color-wrap").style.display = "none";
