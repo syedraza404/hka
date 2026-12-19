@@ -1843,22 +1843,108 @@
         padding: 16px;
       }
 
-      /* Full-screen interactive canvases for Network View & Map View so Play/Era bar sits well below the fold */
-      #graph-container {
-        height: 88dvh;
-        min-height: 620px;
+      /* Fit Network View & Map View to exact 100dvh viewport so Play/Era bar stays visible at bottom */
+      body[data-active-tab="network"],
+      body[data-active-tab="map"] {
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      body[data-active-tab="network"] .workspace,
+      body[data-active-tab="map"] .workspace,
+      body[data-active-tab="network"] .workspace.sidebar-collapsed,
+      body[data-active-tab="map"] .workspace.sidebar-collapsed {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: auto;
+        overflow: hidden;
+      }
+
+      body[data-active-tab="network"] .main-stage,
+      body[data-active-tab="map"] .main-stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: auto;
+        overflow: hidden;
+      }
+
+      body[data-active-tab="network"] .view-panel.active,
+      body[data-active-tab="map"] .view-panel.active {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: auto;
+        overflow: hidden;
+      }
+
+      body[data-active-tab="network"] #graph-container,
+      body[data-active-tab="map"] #map-container {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+      }
+
+      body[data-active-tab="network"] .ego-bar {
+        padding: 6px 10px;
+        gap: 6px;
+        max-height: 105px;
+        overflow-y: auto;
+      }
+
+      body[data-active-tab="network"] .era-bar,
+      body[data-active-tab="map"] .era-bar {
+        flex-shrink: 0;
+        margin-top: 0;
+        padding: 6px 12px 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      body[data-active-tab="network"] .era-bar-top,
+      body[data-active-tab="map"] .era-bar-top {
+        margin-bottom: 3px;
+        font-size: 11px;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      body[data-active-tab="network"] .era-bar-left,
+      body[data-active-tab="map"] .era-bar-left {
+        gap: 6px;
+      }
+
+      body[data-active-tab="network"] .era-count,
+      body[data-active-tab="map"] .era-count {
+        font-size: 10.5px;
+      }
+
+      body[data-active-tab="network"] .era-ticks,
+      body[data-active-tab="map"] .era-ticks {
+        display: none;
+      }
+
+      /* When user taps "Show Sidebar" on Network/Map, open as a clean bottom drawer so header & Hide Sidebar stay reachable */
+      body[data-active-tab="network"] .workspace:not(.sidebar-collapsed) aside,
+      body[data-active-tab="map"] .workspace:not(.sidebar-collapsed) aside {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 58dvh;
+        z-index: 980;
+        overflow-y: auto;
+        box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.28);
       }
 
       .inspector-card {
         width: calc(100% - 20px);
         max-width: 340px;
         left: 10px;
-        max-height: 54%;
-      }
-
-      #map-container {
-        height: 88dvh;
-        min-height: 620px;
+        max-height: 56%;
       }
 
       .city-label-tooltip {
@@ -7179,7 +7265,7 @@
       const ws = document.getElementById("workspace");
       const collapsed = ws.classList.toggle("sidebar-collapsed");
       e.target.textContent = collapsed ? "Show Sidebar" : "Hide Sidebar";
-      if (!collapsed && window.matchMedia("(max-width: 900px)").matches) {
+      if (!collapsed && window.matchMedia("(max-width: 900px)").matches && activeTab !== "network" && activeTab !== "map") {
         const asideEl = document.querySelector("aside");
         if (asideEl) setTimeout(() => asideEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       }
