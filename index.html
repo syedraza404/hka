@@ -1700,7 +1700,7 @@
       .tl-controls { border-right: none; border-bottom: 1px solid var(--border); }
     }
 
-    /* Mobile-only layout: full-page scrollable views across ALL tabs (desktop untouched) */
+    /* Mobile-only layout: maximum display area & Play/Era bar pushed well below the fold (desktop untouched) */
     @media (max-width: 900px) {
       body {
         height: auto;
@@ -1711,8 +1711,22 @@
 
       header {
         flex-wrap: wrap;
-        padding: 9px 14px;
+        padding: 8px 12px;
+        gap: 6px;
+      }
+
+      .brand {
         gap: 8px;
+      }
+
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+      }
+
+      .brand h1 {
+        font-size: 13.5px;
       }
 
       .brand p,
@@ -1721,20 +1735,20 @@
       }
 
       .header-actions {
-        gap: 6px;
+        gap: 5px;
         flex-wrap: wrap;
       }
 
       .header-actions .btn {
-        padding: 5px 9px;
-        font-size: 11.5px;
+        padding: 4px 8px;
+        font-size: 11px;
       }
 
       body[data-active-tab="home"] .header-actions {
         display: none;
       }
 
-      /* Sticky tab navigation; place canvas controls cleanly below tabs on Network/Map */
+      /* Tab bar: sticky on reading views, natural flow on Map/Network to maximize screen canvas */
       .tab-bar {
         position: sticky;
         top: 0;
@@ -1745,26 +1759,36 @@
         gap: 0;
       }
 
+      body[data-active-tab="network"] .tab-bar,
+      body[data-active-tab="map"] .tab-bar {
+        position: static;
+      }
+
       .tabs {
         width: 100%;
         overflow-x: auto;
         padding: 0 10px;
       }
 
+      .tab-btn {
+        padding: 9px 10px;
+      }
+
       .canvas-controls {
         width: 100%;
         overflow-x: auto;
-        padding: 6px 12px;
+        padding: 5px 10px;
         border-top: 1px solid var(--border);
         background: #f8fafc;
-        gap: 10px;
+        gap: 9px;
+        font-size: 11.5px;
       }
 
       body:not([data-active-tab="network"]):not([data-active-tab="map"]) .canvas-controls {
         display: none;
       }
 
-      /* Expand workspace & all active view panels into natural full-page vertical flow */
+      /* Expand workspace & all active view panels into full-height vertical flow */
       .workspace,
       .workspace.sidebar-collapsed {
         display: block;
@@ -1780,6 +1804,7 @@
       .view-panel.active {
         display: block;
         height: auto;
+        min-height: 86dvh;
         overflow: visible;
       }
 
@@ -1818,22 +1843,27 @@
         padding: 16px;
       }
 
-      /* Full-height interactive canvases for Network View & Map View */
+      /* Full-screen interactive canvases for Network View & Map View so Play/Era bar sits well below the fold */
       #graph-container {
-        height: 70dvh;
-        min-height: 460px;
+        height: 88dvh;
+        min-height: 620px;
       }
 
       .inspector-card {
         width: calc(100% - 20px);
         max-width: 340px;
         left: 10px;
-        max-height: 56%;
+        max-height: 54%;
       }
 
       #map-container {
-        height: 70dvh;
-        min-height: 460px;
+        height: 88dvh;
+        min-height: 620px;
+      }
+
+      .city-label-tooltip {
+        font-size: 9px;
+        padding: 1px 3px;
       }
 
       .map-centroid-legend {
@@ -1872,9 +1902,11 @@
         padding: 14px 12px 24px;
       }
 
-      /* Era slider bar sits cleanly below expanded content */
+      /* Play / Era slider sits well below the visualization, reached by scrolling down */
       .era-bar {
-        padding: 10px 14px 12px;
+        margin-top: 20px;
+        padding: 12px 14px 16px;
+        border-top: 2px solid var(--border);
       }
 
       .era-ticks {
