@@ -1135,7 +1135,7 @@
       padding: 10px 12px;
       background: #f8fafc;
       flex-shrink: 0;
-      max-height: 270px;
+      max-height: min(270px, 44vh);
       overflow-y: auto;
     }
 
@@ -1699,12 +1699,14 @@
       stroke-width: 2.4px;
     }
 
-    @media (max-width: 1024px) {
-      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 270px; }
-      .workspace.sidebar-collapsed { grid-template-columns: 1fr; grid-template-rows: 1fr 0px; }
-      aside { border-left: none; border-top: 1px solid var(--border); }
-      .tl-layout { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
-      .tl-controls { border-right: none; border-bottom: 1px solid var(--border); }
+    /* Compact desktop / scaled laptop viewports (901px–1180px): keep side-by-side layout instead of stacking sidebar underneath */
+    @media (max-width: 1180px) and (min-width: 901px) {
+      header { padding: 9px 16px; gap: 10px; }
+      .workspace { grid-template-columns: 1fr 310px; }
+      .workspace.sidebar-collapsed { grid-template-columns: 1fr 0px; }
+      .tl-layout { grid-template-columns: 225px 1fr; }
+      .era-bar { padding: 7px 14px 9px; }
+      .filters-box { max-height: min(250px, 44vh); }
     }
 
     /* Mobile-only layout: maximum display area & Play/Era bar pushed well below the fold (desktop untouched) */
