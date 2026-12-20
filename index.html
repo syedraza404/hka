@@ -1810,6 +1810,33 @@
       stroke-width: 2.4px;
     }
 
+    /* Medium desktop / laptop screens (901px–1360px): wrap canvas controls onto a clean visible sub-bar so buttons never clip off-screen */
+    @media (max-width: 1360px) and (min-width: 901px) {
+      .tab-bar {
+        flex-wrap: wrap;
+        padding: 0;
+        gap: 0;
+        overflow-x: visible;
+      }
+      .tabs {
+        width: 100%;
+        padding: 0 18px;
+        overflow-x: auto;
+      }
+      .canvas-controls {
+        width: 100%;
+        padding: 6px 18px;
+        border-top: 1px solid var(--border);
+        background: #f8fafc;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      body:not([data-active-tab="network"]):not([data-active-tab="map"]) .canvas-controls {
+        display: none;
+      }
+    }
+
     /* Compact desktop / scaled laptop viewports (901px–1180px): keep side-by-side layout instead of stacking sidebar underneath */
     @media (max-width: 1180px) and (min-width: 901px) {
       header { padding: 9px 16px; gap: 10px; }
@@ -2255,6 +2282,26 @@
       background: #334155;
     }
 
+    /* Floating Full Screen button directly inside Network & Map visualizers */
+    .canvas-float-fs-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .map-float-fs-btn {
+      left: 54px;
+      right: auto;
+      z-index: 650;
+    }
+
+    body.canvas-fullscreen .canvas-float-fs-btn {
+      display: none !important;
+    }
+
     @media (max-width: 900px) {
       body.canvas-fullscreen .canvas-fs-title {
         display: none;
@@ -2456,6 +2503,10 @@
               <button class="btn btn-light" id="ego-exit-btn" type="button" style="padding:4px 9px;font-size:11.5px">&larr; Full Graph</button>
             </div>
           </div>
+          <button type="button" class="tl-fs-icon-btn canvas-float-fs-btn" id="net-float-fs-btn" title="Expand Network View to full screen (Esc to exit)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Full Screen</span>
+          </button>
           <svg id="graph-svg"></svg>
           <div class="inspector-card" id="inspector-card">
             <div class="inspector-header">
@@ -2471,6 +2522,10 @@
 
       <!-- 2. MAP VIEW -->
       <section class="view-panel" id="view-map">
+        <button type="button" class="tl-fs-icon-btn canvas-float-fs-btn map-float-fs-btn" id="map-float-fs-btn" title="Expand Map View to full screen (Esc to exit)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span>Full Screen</span>
+        </button>
         <div id="map-container"></div>
         <div class="map-centroid-legend" id="map-centroid-legend"></div>
       </section>
@@ -3290,10 +3345,12 @@
       document.getElementById("ego-hop-1").classList.toggle("active", egoDepth === 1);
       document.getElementById("ego-hop-2").classList.toggle("active", egoDepth === 2);
 
-      // Update inspector positioning so it never overlaps the Ego bar
+      // Update inspector & floating Full Screen button positioning so they never overlap the Ego bar
       const insp = document.getElementById("inspector-card");
       insp.style.top = isEgo ? "58px" : "14px";
       insp.style.maxHeight = isEgo ? "calc(100% - 72px)" : "calc(100% - 28px)";
+      const netFloatFs = document.getElementById("net-float-fs-btn");
+      if (netFloatFs) netFloatFs.style.top = isEgo ? "58px" : "12px";
 
       if (!isEgo) return;
 
@@ -7723,6 +7780,12 @@
     }
 
     document.getElementById("ctrl-canvas-fs-btn").addEventListener("click", () => {
+      setCanvasFullscreen(!canvasFullscreen);
+    });
+    document.getElementById("net-float-fs-btn").addEventListener("click", () => {
+      setCanvasFullscreen(!canvasFullscreen);
+    });
+    document.getElementById("map-float-fs-btn").addEventListener("click", () => {
       setCanvasFullscreen(!canvasFullscreen);
     });
 
