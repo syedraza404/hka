@@ -2142,6 +2142,127 @@
         position: fixed;
       }
     }
+
+    /* Full Screen mode for Network View & Map View (desktop + mobile) */
+    .canvas-fs-title {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+
+    .canvas-fs-only {
+      display: none !important;
+    }
+
+    body.canvas-fullscreen {
+      height: 100dvh !important;
+      overflow: hidden !important;
+    }
+
+    body.canvas-fullscreen header,
+    body.canvas-fullscreen aside,
+    body.canvas-fullscreen .tabs {
+      display: none !important;
+    }
+
+    body.canvas-fullscreen .tab-bar {
+      position: static !important;
+      padding: 6px 14px !important;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    body.canvas-fullscreen .canvas-controls {
+      width: 100%;
+      border-top: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    body.canvas-fullscreen .canvas-fs-title {
+      display: inline-block;
+    }
+
+    body.canvas-fullscreen .canvas-fs-only {
+      display: inline-flex !important;
+    }
+
+    body.canvas-fullscreen .workspace,
+    body.canvas-fullscreen .workspace.sidebar-collapsed {
+      flex: 1;
+      display: flex !important;
+      flex-direction: column;
+      grid-template-columns: 1fr !important;
+      min-height: 0;
+      height: auto;
+      overflow: hidden;
+    }
+
+    body.canvas-fullscreen .main-stage {
+      flex: 1;
+      display: flex !important;
+      flex-direction: column;
+      min-height: 0;
+      height: auto;
+      overflow: hidden;
+    }
+
+    body.canvas-fullscreen .view-panel.active {
+      flex: 1;
+      display: flex !important;
+      flex-direction: column;
+      min-height: 0;
+      height: auto;
+      overflow: hidden;
+    }
+
+    body.canvas-fullscreen #graph-container,
+    body.canvas-fullscreen #map-container {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+
+    body.canvas-fullscreen .era-bar {
+      flex-shrink: 0;
+      margin-top: 0 !important;
+      padding: 6px 14px 8px !important;
+      border-top: 1px solid var(--border) !important;
+    }
+
+    body.canvas-fullscreen .era-ticks {
+      display: none !important;
+    }
+
+    body.canvas-fullscreen.canvas-fs-hide-era .era-bar {
+      display: none !important;
+    }
+
+    body.canvas-fullscreen #ctrl-canvas-fs-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    body.canvas-fullscreen #ctrl-canvas-fs-btn:hover {
+      background: #334155;
+    }
+
+    @media (max-width: 900px) {
+      body.canvas-fullscreen .canvas-fs-title {
+        display: none;
+      }
+      body.canvas-fullscreen .canvas-controls {
+        justify-content: flex-start;
+      }
+    }
   </style>
 </head>
 <body data-active-tab="home">
@@ -2177,6 +2298,7 @@
       <button class="tab-btn" data-tab="lab">Teaching Lab</button>
     </div>
     <div class="canvas-controls">
+      <span class="canvas-fs-title" id="canvas-fs-title"></span>
       <div class="seg-toggle" id="ctrl-netmode-wrap" title="Switch between Full Force Graph and Focused Ego-Network">
         <button class="seg-btn active" id="netmode-full-btn" type="button">Full Graph</button>
         <button class="seg-btn" id="netmode-ego-btn" type="button">Focus Ego</button>
@@ -2192,6 +2314,13 @@
       <label id="ctrl-city-wrap"><input type="checkbox" id="toggle-city-labels" checked /> City labels</label>
       <label id="ctrl-arrow-wrap"><input type="checkbox" id="toggle-arrows" checked /> Map arrows</label>
       <label id="ctrl-centroids-wrap" title="Overlay dashed center-of-gravity path across eras"><input type="checkbox" id="toggle-centroids" /> Era centroids</label>
+      <label class="canvas-fs-only" id="ctrl-fs-era-wrap" title="Show or hide bottom Play &amp; Era bar in full screen"><input type="checkbox" id="toggle-fs-era" checked /> Era bar</label>
+      <button type="button" class="mini-reset canvas-fs-only" id="canvas-fs-reset-btn" title="Reset zoom &amp; framing">Reset</button>
+      <button type="button" class="tl-fs-icon-btn" id="ctrl-canvas-fs-btn" style="display:none" title="Toggle Full-Screen Visualizer (Esc to exit)">
+        <svg id="canvas-fs-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <svg id="canvas-fs-icon-compress" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span id="canvas-fs-btn-label">Full Screen</span>
+      </button>
     </div>
   </nav>
 
@@ -2756,6 +2885,8 @@
     let tlShowScrubber = true;
     let tlShowLinks = true;
     let tlFullscreen = false;
+    let canvasFullscreen = false;
+    let canvasFsShowEra = true;
 
     let arcScaleMode = "even"; // "even" | "linear"
     let arcMinSpan = 0; // 0 | 100 | 500 | 1000
@@ -3230,6 +3361,7 @@
         egoFocalId = selectedNodeId;
       }
       document.getElementById("ctrl-edge-wrap").style.display = (activeTab === "network" && mode === "full") ? "flex" : "none";
+      syncCanvasFullscreenUI();
       renderAll();
     }
 
@@ -7256,6 +7388,7 @@
     // =========================================================================
     function switchTab(tabName) {
       if (tlFullscreen && tabName !== "timeline") setTimelineFullscreen(false, false);
+      if (canvasFullscreen && tabName !== "network" && tabName !== "map") setCanvasFullscreen(false, false);
       activeTab = tabName;
       document.body.dataset.activeTab = tabName;
       window.scrollTo(0, 0);
@@ -7271,6 +7404,8 @@
       document.getElementById("ctrl-city-wrap").style.display = tabName === "map" ? "flex" : "none";
       document.getElementById("ctrl-arrow-wrap").style.display = tabName === "map" ? "flex" : "none";
       document.getElementById("ctrl-centroids-wrap").style.display = tabName === "map" ? "flex" : "none";
+      document.getElementById("ctrl-canvas-fs-btn").style.display = (tabName === "network" || tabName === "map") ? "inline-flex" : "none";
+      syncCanvasFullscreenUI();
 
       renderAll();
 
@@ -7542,9 +7677,69 @@
       renderTimelineView();
     });
 
+    function syncCanvasFullscreenUI() {
+      const isCanvasFs = canvasFullscreen && (activeTab === "network" || activeTab === "map");
+      document.body.classList.toggle("canvas-fullscreen", isCanvasFs);
+      document.body.classList.toggle("canvas-fs-hide-era", isCanvasFs && !canvasFsShowEra);
+
+      const titleEl = document.getElementById("canvas-fs-title");
+      if (titleEl) {
+        if (activeTab === "map") titleEl.textContent = "Map View — Full Screen";
+        else if (activeTab === "network") titleEl.textContent = networkLayoutMode === "ego" ? "Focused Ego-Network — Full Screen" : "Network View — Full Screen";
+      }
+
+      const expIcon = document.getElementById("canvas-fs-icon-expand");
+      const cmpIcon = document.getElementById("canvas-fs-icon-compress");
+      const lbl = document.getElementById("canvas-fs-btn-label");
+      if (expIcon) expIcon.style.display = isCanvasFs ? "none" : "inline";
+      if (cmpIcon) cmpIcon.style.display = isCanvasFs ? "inline" : "none";
+      if (lbl) lbl.textContent = isCanvasFs ? "Exit Full Screen" : "Full Screen";
+
+      const eraChk = document.getElementById("toggle-fs-era");
+      if (eraChk) eraChk.checked = canvasFsShowEra;
+    }
+
+    function refreshActiveCanvasAfterResize() {
+      if (activeTab === "map" && mainMap) {
+        mainMap.invalidateSize();
+      } else if (activeTab === "network") {
+        if (networkLayoutMode === "ego") {
+          renderAll();
+        } else if (mainSim) {
+          const c = document.getElementById("graph-container");
+          const w = (c && c.clientWidth) || 720;
+          const h = (c && c.clientHeight) || 500;
+          mainSim.force("center", d3.forceCenter(w / 2, h / 2)).alpha(0.25).restart();
+        }
+      }
+    }
+
+    function setCanvasFullscreen(flag, shouldRefresh = true) {
+      canvasFullscreen = !!flag;
+      syncCanvasFullscreenUI();
+      if (shouldRefresh) {
+        setTimeout(refreshActiveCanvasAfterResize, 60);
+      }
+    }
+
+    document.getElementById("ctrl-canvas-fs-btn").addEventListener("click", () => {
+      setCanvasFullscreen(!canvasFullscreen);
+    });
+
+    document.getElementById("toggle-fs-era").addEventListener("change", (e) => {
+      canvasFsShowEra = e.target.checked;
+      syncCanvasFullscreenUI();
+      setTimeout(refreshActiveCanvasAfterResize, 60);
+    });
+
+    document.getElementById("canvas-fs-reset-btn").addEventListener("click", () => {
+      document.getElementById("reset-view-btn").click();
+    });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && tlFullscreen) {
-        setTimelineFullscreen(false);
+      if (e.key === "Escape") {
+        if (tlFullscreen) setTimelineFullscreen(false);
+        if (canvasFullscreen) setCanvasFullscreen(false);
       }
     });
 
@@ -7553,6 +7748,9 @@
       if (activeTab === "timeline" && tlFullscreen) {
         clearTimeout(tlResizeTimer);
         tlResizeTimer = setTimeout(() => renderAll(), 120);
+      } else if (canvasFullscreen && (activeTab === "network" || activeTab === "map")) {
+        clearTimeout(tlResizeTimer);
+        tlResizeTimer = setTimeout(refreshActiveCanvasAfterResize, 120);
       }
     });
 
@@ -7718,6 +7916,7 @@
         document.getElementById("ctrl-city-wrap").style.display = "none";
         document.getElementById("ctrl-arrow-wrap").style.display = "none";
         document.getElementById("ctrl-centroids-wrap").style.display = "none";
+        document.getElementById("ctrl-canvas-fs-btn").style.display = "none";
 
         if (typeof XLSX === "undefined" || typeof d3 === "undefined" || typeof L === "undefined") {
           throw new Error("A required library (SheetJS, D3, or Leaflet) failed to load from the CDN. Check internet/ad-blocker and refresh.");
