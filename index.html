@@ -743,9 +743,118 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 12px 16px 14px;
       position: relative;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .tl-chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tl-chart-toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .tl-fs-only {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tl-fs-icon-btn {
+      background: #f8fafc;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .tl-fs-icon-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    .tl-fs-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    body.tl-fullscreen .tl-chart-card {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      border-radius: 0;
+      border: none;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: none;
+    }
+
+    body.tl-fullscreen .tl-chart-toolbar {
+      flex-shrink: 0;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.tl-fullscreen .tl-fs-only {
+      display: inline-flex;
+    }
+
+    body.tl-fullscreen #tl-svg-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    body.tl-fullscreen .tl-fs-icon-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    body.tl-fullscreen .tl-fs-icon-btn:hover {
+      background: #334155;
+    }
+
+    body.tl-arcs-fullscreen #tl-arcs-pane.active {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: #f8fafc;
+      padding: 14px 20px;
+      overflow: auto;
+    }
+
+    body.tl-arcs-fullscreen #tl-arcs-pane .card-box,
+    body.tl-arcs-fullscreen #tl-arcs-pane .sankey-detail-box {
+      max-width: none !important;
     }
 
     #tl-svg-wrap {
@@ -755,10 +864,12 @@
     }
 
     #tl-scrubber-card {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      width: 245px;
+      position: fixed;
+      top: 72px;
+      right: 24px;
+      width: 260px;
+      max-height: 68vh;
+      overflow-y: auto;
       background: rgba(15, 23, 42, 0.94);
       color: #f8fafc;
       border-radius: 8px;
@@ -768,7 +879,7 @@
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
       pointer-events: none;
       display: none;
-      z-index: 30;
+      z-index: 1600;
     }
 
     #tl-scrubber-card.visible { display: block; }
@@ -2242,14 +2353,23 @@
             <button type="button" class="subtab-btn active" data-tlsub="swimlanes">Lifespan Swimlanes</button>
             <button type="button" class="subtab-btn" data-tlsub="arcs">Temporal Arcs (All-Atlas)</button>
           </div>
-          <span style="font-size:11.5px;color:var(--muted)" id="tl-subbar-hint">Select individual thinkers to compare shared lifetimes, or switch to Temporal Arcs to view long-range leaps across the full atlas.</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:11.5px;color:var(--muted)" id="tl-subbar-hint">Select individual thinkers to compare shared lifetimes, or switch to Temporal Arcs to view long-range leaps across the full atlas.</span>
+            <button type="button" class="tl-fs-icon-btn" id="tl-subbar-fs-btn" title="Expand timeline to full screen (Esc to exit)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span>Full Screen</span>
+            </button>
+          </div>
         </div>
         <div class="tl-layout" id="tl-swimlanes-pane">
           <div class="tl-controls">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
                 <div class="tl-section-title" style="margin:0">Select Thinkers (<span id="tl-count">0</span>)</div>
-                <button class="mini-reset" id="tl-clear-btn">Clear list</button>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <button type="button" class="mini-reset" id="tl-add-all-btn" title="Add all entities matching current filters (or search text)">Add all</button>
+                  <button type="button" class="mini-reset" id="tl-clear-btn">Clear list</button>
+                </div>
               </div>
               <div class="tl-search-wrap" style="margin-top:6px">
                 <input type="text" id="tl-search" placeholder="Search &amp; click to add thinker..." autocomplete="off" />
@@ -2298,7 +2418,31 @@
               </div>
             </div>
 
-            <div class="tl-chart-card">
+            <div class="tl-chart-card" id="tl-chart-card">
+              <div class="tl-chart-toolbar">
+                <div class="tl-chart-toolbar-left">
+                  <strong id="tl-chart-caption" style="color:var(--navy-dark);font-size:12.5px">Timeline Canvas</strong>
+                  <div class="tl-fs-only">
+                    <div class="seg-toggle" id="tl-fs-scale-toggle" title="Switch timeline scale">
+                      <button type="button" class="seg-btn active" data-fsscale="proportional">Proportional</button>
+                      <button type="button" class="seg-btn" data-fsscale="compressed">Compressed //</button>
+                    </div>
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+                      <input type="checkbox" id="tl-fs-opt-links" checked /> Links
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+                      <input type="checkbox" id="tl-fs-opt-scrubber" checked /> Age Scrubber
+                    </label>
+                    <button type="button" class="mini-reset" id="tl-fs-add-all">Add all</button>
+                    <button type="button" class="mini-reset" id="tl-fs-clear">Clear</button>
+                  </div>
+                </div>
+                <button type="button" class="tl-fs-icon-btn" id="tl-fullscreen-btn" title="Toggle Full-Screen Timeline (Esc to exit)">
+                  <svg id="tl-fs-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <svg id="tl-fs-icon-compress" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span id="tl-fs-btn-label">Full Screen</span>
+                </button>
+              </div>
               <div id="tl-svg-wrap">
                 <svg id="tl-svg"></svg>
               </div>
@@ -2611,6 +2755,7 @@
     let tlShowOverlap = true;
     let tlShowScrubber = true;
     let tlShowLinks = true;
+    let tlFullscreen = false;
 
     let arcScaleMode = "even"; // "even" | "linear"
     let arcMinSpan = 0; // 0 | 100 | 500 | 1000
@@ -4236,21 +4381,24 @@
       const scrubberCard = document.getElementById("tl-scrubber-card");
       scrubberCard.classList.remove("visible");
 
+      const captionEl = document.getElementById("tl-chart-caption");
       if (items.length === 0) {
         const emptyW = Math.max(520, (document.getElementById("tl-svg-wrap").clientWidth || 620) - 4);
         document.getElementById("tl-title").textContent = "Lifespan Swimlane View";
-        summaryBox.innerHTML = "<div class=\"tl-section-title\">Overlap Summary</div><span style=\"color:#64748b\">No thinkers selected. Use the search box above or click a preset to compare lifespans.</span>";
+        if (captionEl) captionEl.textContent = "Timeline Canvas (0 selected)";
+        summaryBox.innerHTML = "<div class=\"tl-section-title\">Overlap Summary</div><span style=\"color:#64748b\">No thinkers selected. Use the search box, click <strong>Add all</strong>, or pick a preset to compare lifespans.</span>";
         pairsGrid.innerHTML = "";
         svg.attr("width", emptyW).attr("height", 150)
           .append("text").attr("x", emptyW / 2).attr("y", 80).attr("text-anchor", "middle")
           .attr("fill", "#64748b").attr("font-size", "13px")
-          .text("Search and add thinkers on the left—or choose a preset above—to plot lifespan overlaps.");
+          .text("Search and add thinkers on the left—or click Add all / choose a preset—to plot lifespan overlaps.");
         return;
       }
 
       const rawMin = Math.min(...items.map(d => d.startYear));
       const rawMax = Math.max(...items.map(d => d.endYear));
       document.getElementById("tl-title").textContent = `Lifespan Swimlane View (${formatYear(rawMin)} – ${formatYear(rawMax)})`;
+      if (captionEl) captionEl.textContent = `${items.length} entit${items.length === 1 ? "y" : "ies"} (${formatYear(rawMin)} – ${formatYear(rawMax)})`;
 
       // Mutual group overlap across all selected
       const groupOvStart = Math.max(...items.map(d => d.startYear));
@@ -4269,12 +4417,14 @@
       }
       summaryBox.innerHTML = sumHtml;
 
-      // Dimensions
+      // Dimensions (adapt row density for large selections like "Add all")
       const wrap = document.getElementById("tl-svg-wrap");
-      const totalW = Math.max(660, wrap.clientWidth - 4);
-      const margin = { top: 44, right: 32, bottom: 38, left: 165 };
+      const compactRows = items.length > 25;
+      const minCanvasW = tlFullscreen ? Math.max(660, window.innerWidth - 60) : 660;
+      const totalW = Math.max(minCanvasW, (wrap.clientWidth || minCanvasW) - 4);
+      const margin = { top: 44, right: 32, bottom: 38, left: compactRows ? 155 : 165 };
       const innerW = totalW - margin.left - margin.right;
-      const rowH = 44;
+      const rowH = compactRows ? 28 : 44;
       const innerH = Math.max(110, items.length * rowH + 14);
       const totalH = innerH + margin.top + margin.bottom;
 
@@ -4283,7 +4433,7 @@
 
       const mapper = buildPiecewiseScale(items, innerW, tlScaleMode === "compressed");
 
-      // Draw vertical gridlines and bottom axis ticks per segment
+      // Draw vertical gridlines and bottom (plus top when tall) axis ticks per segment
       mapper.segments.forEach(seg => {
         const segScale = d3.scaleLinear().domain([seg.min, seg.max]).range([seg.x0, seg.x1]);
         const tickCount = Math.max(2, Math.floor((seg.x1 - seg.x0) / 85));
@@ -4298,6 +4448,12 @@
             .attr("x", tx).attr("y", innerH + 18)
             .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("fill", "#64748b")
             .text(formatShortYear(t));
+          if (items.length > 16) {
+            g.append("text")
+              .attr("x", tx).attr("y", -10)
+              .attr("text-anchor", "middle").attr("font-size", "10.5px").attr("fill", "#64748b")
+              .text(formatShortYear(t));
+          }
         });
 
         g.append("line")
@@ -4342,8 +4498,10 @@
 
       // Draw Lifespan Swimlane Bars
       const yPosById = new Map();
+      const barH = compactRows ? 16 : 24;
+      const dSize = compactRows ? 6 : 8;
       items.forEach((n, i) => {
-        const yCenter = i * rowH + 22;
+        const yCenter = i * rowH + Math.round(rowH / 2);
         yPosById.set(n.id, yCenter);
         const col = SWIMLANE_PALETTE[i % SWIMLANE_PALETTE.length];
 
@@ -4356,8 +4514,8 @@
 
         // Left Y-axis label
         g.append("text")
-          .attr("x", -10).attr("y", yCenter + 4).attr("text-anchor", "end")
-          .attr("font-size", "12px").attr("font-weight", "600").attr("fill", "#0f172a")
+          .attr("x", -10).attr("y", yCenter + 3.5).attr("text-anchor", "end")
+          .attr("font-size", compactRows ? "10.5px" : "12px").attr("font-weight", "600").attr("fill", "#0f172a")
           .text(n.id.length > 21 ? n.id.slice(0, 19) + "…" : n.id);
 
         const x1 = mapper.xOf(n.startYear);
@@ -4365,34 +4523,33 @@
 
         if (n.isPointDate || x2 - x1 < 6) {
           g.append("path")
-            .attr("d", `M${x1},${yCenter - 8} L${x1 + 8},${yCenter} L${x1},${yCenter + 8} L${x1 - 8},${yCenter} Z`)
-            .attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.8);
+            .attr("d", `M${x1},${yCenter - dSize} L${x1 + dSize},${yCenter} L${x1},${yCenter + dSize} L${x1 - dSize},${yCenter} Z`)
+            .attr("fill", col).attr("stroke", "#fff").attr("stroke-width", 1.5);
           g.append("text")
-            .attr("x", x1 + 12).attr("y", yCenter + 4)
-            .attr("font-size", "10.5px").attr("font-weight", "600").attr("fill", "#334155")
+            .attr("x", x1 + dSize + 4).attr("y", yCenter + 3.5)
+            .attr("font-size", compactRows ? "9.5px" : "10.5px").attr("font-weight", "600").attr("fill", "#334155")
             .text(n.dates || formatYear(n.startYear));
         } else {
           const barW = Math.max(8, x2 - x1);
-          const barH = 24;
           g.append("rect")
             .attr("x", x1).attr("y", yCenter - barH / 2)
             .attr("width", barW).attr("height", barH)
-            .attr("rx", 6).attr("ry", 6)
+            .attr("rx", compactRows ? 4 : 6).attr("ry", compactRows ? 4 : 6)
             .attr("fill", col).attr("fill-opacity", 0.88)
-            .attr("stroke", "#ffffff").attr("stroke-width", 1.5);
+            .attr("stroke", "#ffffff").attr("stroke-width", compactRows ? 1 : 1.5);
 
           const ageTxt = `${formatShortYear(n.startYear)}–${formatShortYear(n.endYear)} (${yearSpanDiff(n.startYear, n.endYear)} yrs)`;
           if (barW > 130) {
             g.append("text")
-              .attr("x", x1 + 9).attr("y", yCenter + 4)
-              .attr("font-size", "10.5px").attr("font-weight", "600").attr("fill", "#ffffff")
+              .attr("x", x1 + 8).attr("y", yCenter + 3.5)
+              .attr("font-size", compactRows ? "9.5px" : "10.5px").attr("font-weight", "600").attr("fill", "#ffffff")
               .text(ageTxt);
           } else {
             const placeRight = x2 + 115 < innerW;
             g.append("text")
-              .attr("x", placeRight ? x2 + 6 : x1 - 6).attr("y", yCenter + 4)
+              .attr("x", placeRight ? x2 + 6 : x1 - 6).attr("y", yCenter + 3.5)
               .attr("text-anchor", placeRight ? "start" : "end")
-              .attr("font-size", "10px").attr("font-weight", "600").attr("fill", "#334155")
+              .attr("font-size", compactRows ? "9px" : "10px").attr("font-weight", "600").attr("fill", "#334155")
               .text(ageTxt);
           }
         }
@@ -4477,22 +4634,46 @@
               return;
             }
             scrubLine.attr("x1", mx).attr("x2", mx).style("display", "block");
-            let html = `<div class="tl-scrubber-year">YEAR ${formatYear(yr)}</div>`;
-            items.forEach((n, idx) => {
-              const col = SWIMLANE_PALETTE[idx % SWIMLANE_PALETTE.length];
-              let status = "";
-              if (n.isPointDate) {
-                status = yr === n.startYear ? "Milestone year" : (yr < n.startYear ? `${yearSpanDiff(yr, n.startYear)} yrs before` : `${yearSpanDiff(n.startYear, yr)} yrs after`);
-              } else if (yr < n.startYear) {
-                status = `<span style="color:#94a3b8">Not born (b. ${formatShortYear(n.startYear)})</span>`;
-              } else if (yr > n.endYear) {
-                status = `<span style="color:#94a3b8">Deceased (d. ${formatShortYear(n.endYear)})</span>`;
+            let html = "";
+            if (items.length > 16) {
+              const alive = [];
+              items.forEach((n, idx) => {
+                if (n.isPointDate) {
+                  if (Math.abs(yr - n.startYear) <= 5) alive.push({ n, idx, status: "Milestone" });
+                } else if (yr >= n.startYear && yr <= n.endYear) {
+                  alive.push({ n, idx, status: `<strong style="color:#34d399">Age ${yearSpanDiff(n.startYear, yr)}</strong>` });
+                }
+              });
+              html = `<div class="tl-scrubber-year">YEAR ${formatYear(yr)} &bull; ${alive.length} active of ${items.length}</div>`;
+              if (alive.length === 0) {
+                html += `<div style="color:#94a3b8;font-size:11px">No selected entities active in ${formatYear(yr)}.</div>`;
               } else {
-                const age = yearSpanDiff(n.startYear, yr);
-                status = `<strong style="color:#34d399">Age ${age}</strong>`;
+                alive.slice(0, 22).forEach(({ n, idx, status }) => {
+                  const col = SWIMLANE_PALETTE[idx % SWIMLANE_PALETTE.length];
+                  html += `<div class="tl-scrubber-row"><span><span class="dot" style="background:${col};margin-right:5px"></span>${n.id}</span><span>${status}</span></div>`;
+                });
+                if (alive.length > 22) {
+                  html += `<div style="color:#94a3b8;font-size:10.5px;margin-top:4px">+${alive.length - 22} more active in ${formatYear(yr)}</div>`;
+                }
               }
-              html += `<div class="tl-scrubber-row"><span><span class="dot" style="background:${col};margin-right:5px"></span>${n.id}</span><span>${status}</span></div>`;
-            });
+            } else {
+              html = `<div class="tl-scrubber-year">YEAR ${formatYear(yr)}</div>`;
+              items.forEach((n, idx) => {
+                const col = SWIMLANE_PALETTE[idx % SWIMLANE_PALETTE.length];
+                let status = "";
+                if (n.isPointDate) {
+                  status = yr === n.startYear ? "Milestone year" : (yr < n.startYear ? `${yearSpanDiff(yr, n.startYear)} yrs before` : `${yearSpanDiff(n.startYear, yr)} yrs after`);
+                } else if (yr < n.startYear) {
+                  status = `<span style="color:#94a3b8">Not born (b. ${formatShortYear(n.startYear)})</span>`;
+                } else if (yr > n.endYear) {
+                  status = `<span style="color:#94a3b8">Deceased (d. ${formatShortYear(n.endYear)})</span>`;
+                } else {
+                  const age = yearSpanDiff(n.startYear, yr);
+                  status = `<strong style="color:#34d399">Age ${age}</strong>`;
+                }
+                html += `<div class="tl-scrubber-row"><span><span class="dot" style="background:${col};margin-right:5px"></span>${n.id}</span><span>${status}</span></div>`;
+              });
+            }
             scrubberCard.innerHTML = html;
             scrubberCard.classList.add("visible");
           })
@@ -4502,43 +4683,71 @@
           });
       }
 
-      // Pairwise Overlap & Gap Cards
+      // Pairwise Overlap & Gap Cards (pre-indexed for speed; shows linked pairs when > 20 selected)
       pairsGrid.innerHTML = "";
-      for (let i = 0; i < items.length; i++) {
-        for (let j = i + 1; j < items.length; j++) {
-          const a = items[i], b = items[j];
-          const ovS = Math.max(a.startYear, b.startYear);
-          const ovE = Math.min(a.endYear, b.endYear);
-          const directEdges = allEdges.filter(e =>
-            (e.from === a.id && e.to === b.id) || (e.from === b.id && e.to === a.id)
-          );
-          const card = document.createElement("div");
-
-          if (ovS <= ovE) {
-            const yrs = yearSpanDiff(ovS, ovE);
-            card.className = "tl-pair-card";
-            card.innerHTML = `
-              <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
-              <div class="tl-pair-metric">${yrs} Year${yrs === 1 ? "" : "s"} Shared (${formatShortYear(ovS)}&ndash;${formatShortYear(ovE)})</div>
-              <div class="tl-pair-meta">
-                ${directEdges.length ? "Direct link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "Contemporaries with no direct coded edge in current file."}
-              </div>
-            `;
-          } else {
-            const gap = yearSpanDiff(Math.min(a.endYear, b.endYear), Math.max(a.startYear, b.startYear));
-            const earlier = a.endYear < b.startYear ? a : b;
-            const later = earlier === a ? b : a;
-            card.className = "tl-pair-card gap";
-            card.innerHTML = `
-              <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
-              <div class="tl-pair-metric">${gap.toLocaleString()}-Year Gap (${formatShortYear(earlier.endYear)} &rarr; ${formatShortYear(later.startYear)})</div>
-              <div class="tl-pair-meta">
-                ${directEdges.length ? "Cross-era link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "No lifespan overlap."}
-              </div>
-            `;
-          }
-          pairsGrid.appendChild(card);
+      const edgeByPair = new Map();
+      const selSetForPairs = new Set(items.map(d => d.id));
+      allEdges.forEach(e => {
+        if (selSetForPairs.has(e.from) && selSetForPairs.has(e.to)) {
+          const pk = [e.from, e.to].sort().join("|||");
+          if (!edgeByPair.has(pk)) edgeByPair.set(pk, []);
+          edgeByPair.get(pk).push(e);
         }
+      });
+
+      const renderPairCard = (a, b, directEdges) => {
+        const ovS = Math.max(a.startYear, b.startYear);
+        const ovE = Math.min(a.endYear, b.endYear);
+        const card = document.createElement("div");
+        if (ovS <= ovE) {
+          const yrs = yearSpanDiff(ovS, ovE);
+          card.className = "tl-pair-card";
+          card.innerHTML = `
+            <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
+            <div class="tl-pair-metric">${yrs} Year${yrs === 1 ? "" : "s"} Shared (${formatShortYear(ovS)}&ndash;${formatShortYear(ovE)})</div>
+            <div class="tl-pair-meta">
+              ${directEdges.length ? "Direct link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "Contemporaries with no direct coded edge in current file."}
+            </div>
+          `;
+        } else {
+          const gap = yearSpanDiff(Math.min(a.endYear, b.endYear), Math.max(a.startYear, b.startYear));
+          const earlier = a.endYear < b.startYear ? a : b;
+          const later = earlier === a ? b : a;
+          card.className = "tl-pair-card gap";
+          card.innerHTML = `
+            <div class="tl-pair-names">${a.id} &amp; ${b.id}</div>
+            <div class="tl-pair-metric">${gap.toLocaleString()}-Year Gap (${formatShortYear(earlier.endYear)} &rarr; ${formatShortYear(later.startYear)})</div>
+            <div class="tl-pair-meta">
+              ${directEdges.length ? "Cross-era link: " + directEdges.map(e => `<em>${e.relationship}</em> (${e.displayDate})`).join("; ") : "No lifespan overlap."}
+            </div>
+          `;
+        }
+        pairsGrid.appendChild(card);
+      };
+
+      if (items.length <= 20) {
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i], b = items[j];
+            const pk = [a.id, b.id].sort().join("|||");
+            renderPairCard(a, b, edgeByPair.get(pk) || []);
+          }
+        }
+      } else {
+        const itemById = new Map(items.map(d => [d.id, d]));
+        const linkedPairs = Array.from(edgeByPair.entries()).map(([pk, elist]) => {
+          const [idA, idB] = pk.split("|||");
+          const a = itemById.get(idA), b = itemById.get(idB);
+          const ov = a && b && Math.max(a.startYear, b.startYear) <= Math.min(a.endYear, b.endYear);
+          return { a, b, elist, ov };
+        }).filter(p => p.a && p.b).sort((x, y) => (y.ov ? 1 : 0) - (x.ov ? 1 : 0) || x.a.startYear - y.a.startYear);
+
+        const notice = document.createElement("div");
+        notice.style.cssText = "grid-column:1 / -1;font-size:12px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:9px 12px";
+        notice.innerHTML = `<strong>${items.length} entities selected:</strong> Showing ${Math.min(60, linkedPairs.length)} of ${linkedPairs.length} directly linked pairs (contemporary overlaps first) to keep rendering fast. Select 20 or fewer thinkers to view every pairwise gap/overlap card.`;
+        pairsGrid.appendChild(notice);
+
+        linkedPairs.slice(0, 60).forEach(p => renderPairCard(p.a, p.b, p.elist));
       }
     }
 
@@ -4629,6 +4838,11 @@
             <div class="arcs-controls-right">
               <span style="font-size:11.5px;color:#64748b">Click a dot to pin &bull; Double-click for Ego-Network</span>
               ${arcPinnedNodeId ? '<button type="button" class="mini-reset" id="arc-clear-pin">Clear pin</button>' : ""}
+              <button type="button" class="tl-fs-icon-btn" id="arc-fullscreen-btn" title="Toggle Full-Screen Timeline (Esc to exit)">
+                ${tlFullscreen
+                  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Exit Full Screen</span>'
+                  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Full Screen</span>'}
+              </button>
             </div>
           </div>
 
@@ -4672,6 +4886,11 @@
           arcPinnedNodeId = null;
           renderTemporalArcs(nodes, edges);
         });
+      }
+
+      const arcFsBtn = document.getElementById("arc-fullscreen-btn");
+      if (arcFsBtn) {
+        arcFsBtn.addEventListener("click", () => setTimelineFullscreen(!tlFullscreen));
       }
 
       const svg = d3.select("#arcs-svg");
@@ -7036,6 +7255,7 @@
     // MASTER RENDER & TAB ORCHESTRATION
     // =========================================================================
     function switchTab(tabName) {
+      if (tlFullscreen && tabName !== "timeline") setTimelineFullscreen(false, false);
       activeTab = tabName;
       document.body.dataset.activeTab = tabName;
       window.scrollTo(0, 0);
@@ -7130,6 +7350,7 @@
 
     document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (tlFullscreen) setTimelineFullscreen(false, false);
         tlSubTab = btn.dataset.tlsub;
         document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === tlSubTab));
         renderAll();
@@ -7228,9 +7449,111 @@
       setTimeout(() => tlDropdown.classList.remove("open"), 160);
     });
 
+    function addAllToTimeline() {
+      const q = (document.getElementById("tl-search").value || "").trim().toLowerCase();
+      const filtered = getFilteredData().nodes;
+      const basePool = filtered.length > 0 ? filtered : Array.from(nodeMetadata.values());
+      const matches = basePool.filter(n =>
+        !q ||
+        n.id.toLowerCase().includes(q) ||
+        (n.era || "").toLowerCase().includes(q) ||
+        (n.location || "").toLowerCase().includes(q) ||
+        (n.fields || []).join(" ").toLowerCase().includes(q)
+      );
+      const nextSet = new Set(tlSelectedIds);
+      matches.forEach(n => nextSet.add(n.id));
+      tlSelectedIds = Array.from(nextSet).sort((a, b) => {
+        const na = nodeMetadata.get(a) || { startYear: 0, endYear: 0 };
+        const nb = nodeMetadata.get(b) || { startYear: 0, endYear: 0 };
+        return na.startYear - nb.startYear || na.endYear - nb.endYear || a.localeCompare(b);
+      });
+      renderTimelineView();
+      if (document.getElementById("tl-dropdown").classList.contains("open")) {
+        renderTimelineDropdown(document.getElementById("tl-search").value);
+      }
+    }
+
+    function syncTimelineFullscreenControls() {
+      document.querySelectorAll("#tl-fs-scale-toggle .seg-btn").forEach(b =>
+        b.classList.toggle("active", b.dataset.fsscale === tlScaleMode)
+      );
+      const fsLinks = document.getElementById("tl-fs-opt-links");
+      const fsScrub = document.getElementById("tl-fs-opt-scrubber");
+      if (fsLinks) fsLinks.checked = tlShowLinks;
+      if (fsScrub) fsScrub.checked = tlShowScrubber;
+
+      const isSwimFs = tlFullscreen && tlSubTab === "swimlanes";
+      const isArcFs = tlFullscreen && tlSubTab === "arcs";
+      document.body.classList.toggle("tl-fullscreen", isSwimFs);
+      document.body.classList.toggle("tl-arcs-fullscreen", isArcFs);
+
+      const expIcon = document.getElementById("tl-fs-icon-expand");
+      const cmpIcon = document.getElementById("tl-fs-icon-compress");
+      const lbl = document.getElementById("tl-fs-btn-label");
+      if (expIcon) expIcon.style.display = isSwimFs ? "none" : "inline";
+      if (cmpIcon) cmpIcon.style.display = isSwimFs ? "inline" : "none";
+      if (lbl) lbl.textContent = isSwimFs ? "Exit Full Screen" : "Full Screen";
+    }
+
+    function setTimelineFullscreen(flag, shouldRender = true) {
+      tlFullscreen = !!flag;
+      syncTimelineFullscreenControls();
+      if (shouldRender && activeTab === "timeline") {
+        setTimeout(() => renderAll(), 40);
+      }
+    }
+
+    document.getElementById("tl-add-all-btn").addEventListener("click", addAllToTimeline);
+    document.getElementById("tl-fs-add-all").addEventListener("click", addAllToTimeline);
+
     document.getElementById("tl-clear-btn").addEventListener("click", () => {
       tlSelectedIds = [];
       renderTimelineView();
+    });
+    document.getElementById("tl-fs-clear").addEventListener("click", () => {
+      tlSelectedIds = [];
+      renderTimelineView();
+    });
+
+    document.getElementById("tl-fullscreen-btn").addEventListener("click", () => {
+      setTimelineFullscreen(!tlFullscreen);
+    });
+    document.getElementById("tl-subbar-fs-btn").addEventListener("click", () => {
+      setTimelineFullscreen(!tlFullscreen);
+    });
+
+    document.querySelectorAll("#tl-fs-scale-toggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tlScaleMode = btn.dataset.fsscale;
+        document.querySelectorAll('input[name="tl-scale"]').forEach(r => { r.checked = r.value === tlScaleMode; });
+        syncTimelineFullscreenControls();
+        renderTimelineView();
+      });
+    });
+
+    document.getElementById("tl-fs-opt-links").addEventListener("change", (e) => {
+      tlShowLinks = e.target.checked;
+      document.getElementById("tl-opt-links").checked = tlShowLinks;
+      renderTimelineView();
+    });
+    document.getElementById("tl-fs-opt-scrubber").addEventListener("change", (e) => {
+      tlShowScrubber = e.target.checked;
+      document.getElementById("tl-opt-scrubber").checked = tlShowScrubber;
+      renderTimelineView();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && tlFullscreen) {
+        setTimelineFullscreen(false);
+      }
+    });
+
+    let tlResizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (activeTab === "timeline" && tlFullscreen) {
+        clearTimeout(tlResizeTimer);
+        tlResizeTimer = setTimeout(() => renderAll(), 120);
+      }
     });
 
     document.getElementById("tl-contemp-btn").addEventListener("click", () => {
@@ -7250,6 +7573,7 @@
     document.querySelectorAll('input[name="tl-scale"]').forEach(r => {
       r.addEventListener("change", (e) => {
         tlScaleMode = e.target.value;
+        syncTimelineFullscreenControls();
         renderTimelineView();
       });
     });
@@ -7260,10 +7584,12 @@
     });
     document.getElementById("tl-opt-scrubber").addEventListener("change", (e) => {
       tlShowScrubber = e.target.checked;
+      syncTimelineFullscreenControls();
       renderTimelineView();
     });
     document.getElementById("tl-opt-links").addEventListener("change", (e) => {
       tlShowLinks = e.target.checked;
+      syncTimelineFullscreenControls();
       renderTimelineView();
     });
 
