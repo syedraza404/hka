@@ -2183,7 +2183,7 @@
                 </button>
                 <button class="home-view-card" onclick="switchTab('eras')">
                   <h4>6. Era &amp; Disciplinary Flows</h4>
-                  <p>Cross-era Sankey flow, Disciplinary Chord &amp; 9&times;9 Heatmap, Temporal Lag Histogram (&ldquo;Half-Life of Engagement&rdquo;), and era/hub breakdowns.</p>
+                  <p>Cross-era Sankey flow, Disciplinary Chord &amp; 11&times;11 Heatmap, Temporal Lag Histogram (&ldquo;Half-Life of Engagement&rdquo;), and era/hub breakdowns.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('lab')">
                   <h4>7. Teaching Lab</h4>
@@ -2525,7 +2525,9 @@
       "Medicine & Biology": "#16a34a",
       "Political Theorist": "#dc2626",
       "Economist": "#d97706",
-      "Sociologist": "#be185d"
+      "Sociologist": "#be185d",
+      "Literature & Poetics": "#c2410c",
+      "Psychology & Mind": "#0891b2"
     };
 
     const ERA_BINS = [
@@ -6514,7 +6516,9 @@
         "Medicine & Biology": "Med. & Biology",
         "Political Theorist": "Political Theorist",
         "Economist": "Economist",
-        "Sociologist": "Sociologist"
+        "Sociologist": "Sociologist",
+        "Literature & Poetics": "Lit. & Poetics",
+        "Psychology & Mind": "Psych. & Mind"
       };
 
       // Enrich filtered edges with primary fields + shared-tag check
@@ -6591,8 +6595,8 @@
 
       container.innerHTML = `
         <div class="card-box" style="max-width:1160px">
-          <h3>Disciplinary Flow: ${discVizMode === "chord" ? "Chord Diagram" : "9&times;9 Directed Heatmap"}</h3>
-          <p class="card-subtitle">Maps how intellectual connections bridge your 9 substantive disciplinary fields using each entity&rsquo;s <strong>Primary Field</strong>—and flags <strong>Strict Cross-Field Leaps</strong> where two connected thinkers share <em>zero</em> disciplinary tags (such as <em>Thomas Malthus &rarr; Darwin</em> or <em>Galileo &rarr; Hobbes</em>).</p>
+          <h3>Disciplinary Flow: ${discVizMode === "chord" ? "Chord Diagram" : `${FIELD_LIST.length}&times;${FIELD_LIST.length} Directed Heatmap`}</h3>
+          <p class="card-subtitle">Maps how intellectual connections bridge your ${FIELD_LIST.length} substantive disciplinary fields using each entity&rsquo;s <strong>Primary Field</strong>—and flags <strong>Strict Cross-Field Leaps</strong> where two connected thinkers share <em>zero</em> disciplinary tags (such as <em>Thomas Malthus &rarr; Darwin</em> or <em>Galileo &rarr; Hobbes</em>).</p>
 
           <div class="sankey-kpi-row">
             <div class="sankey-kpi">
@@ -6617,7 +6621,7 @@
             <div class="sankey-controls-left">
               <div class="seg-toggle" id="disc-mode-toggle" title="Switch visualization style">
                 <button type="button" class="seg-btn${discVizMode === "chord" ? " active" : ""}" data-dmode="chord">Chord Diagram</button>
-                <button type="button" class="seg-btn${discVizMode === "heatmap" ? " active" : ""}" data-dmode="heatmap">9&times;9 Heatmap</button>
+                <button type="button" class="seg-btn${discVizMode === "heatmap" ? " active" : ""}" data-dmode="heatmap">${FIELD_LIST.length}&times;${FIELD_LIST.length} Heatmap</button>
               </div>
               <div class="seg-toggle" id="disc-scope-toggle" title="Filter disciplinary flow scope">
                 <button type="button" class="seg-btn${discScopeFilter === "all" ? " active" : ""}" data-dscope="all">All Links (${totalCount})</button>
