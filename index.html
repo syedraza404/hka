@@ -404,6 +404,296 @@
       .home-kpis { grid-template-columns: repeat(2, 1fr); }
     }
 
+    /* Biographical Index Tab (People Only) */
+    .index-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .index-toolbar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .index-toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .index-toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .index-toolbar input[type="text"] {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      min-width: 220px;
+      outline: none;
+      color: var(--navy-dark);
+    }
+
+    .index-toolbar input[type="text"]:focus {
+      border-color: var(--navy);
+    }
+
+    .index-toolbar select {
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      cursor: pointer;
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .index-grid.list-mode {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .index-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+    }
+
+    .index-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+      border-color: #cbd5e1;
+    }
+
+    .index-card-top {
+      display: flex;
+      gap: 13px;
+      padding: 14px 14px 10px;
+      align-items: flex-start;
+    }
+
+    .index-avatar {
+      width: 78px;
+      height: 94px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .index-avatar .emblem-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .index-avatar img.portrait-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      opacity: 0;
+      transition: opacity 0.25s ease-in;
+      background: #f8fafc;
+    }
+
+    .index-avatar img.portrait-img.loaded {
+      opacity: 1;
+    }
+
+    .index-head-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .index-dates {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .index-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .index-desc {
+      padding: 0 14px 11px;
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: #334155;
+      flex: 1;
+    }
+
+    .index-fields {
+      padding: 0 14px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .index-card-footer {
+      padding: 9px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .index-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .index-action-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .index-action-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .index-wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      transition: background 0.12s;
+      white-space: nowrap;
+    }
+
+    .index-wiki-link:hover {
+      background: #dbeafe;
+      text-decoration: none;
+    }
+
+    /* Compact List mode inside Index */
+    .index-grid.list-mode .index-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .index-grid.list-mode .index-card-top {
+      padding: 10px 14px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .index-grid.list-mode .index-avatar {
+      width: 58px;
+      height: 68px;
+    }
+
+    .index-grid.list-mode .index-body-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .index-grid.list-mode .index-desc {
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .index-grid.list-mode .index-fields {
+      padding: 2px 0 0;
+    }
+
+    .index-grid.list-mode .index-card-footer {
+      border-top: none;
+      border-left: 1px solid #f1f5f9;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      min-width: 155px;
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 720px) {
+      .index-toolbar input[type="text"] { min-width: 100%; }
+      .index-grid.list-mode .index-card { flex-direction: column; }
+      .index-grid.list-mode .index-card-footer {
+        border-left: none;
+        border-top: 1px solid #f1f5f9;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 0;
+      }
+    }
+
     /* Main Workspace */
     .workspace {
       flex: 1;
@@ -2336,6 +2626,7 @@
   <nav class="tab-bar">
     <div class="tabs">
       <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="index">Index</button>
       <button class="tab-btn" data-tab="network">Network View</button>
       <button class="tab-btn" data-tab="map">Map View</button>
       <button class="tab-btn" data-tab="timeline">Timeline Overlaps</button>
@@ -2394,6 +2685,7 @@
                 <button class="btn-hero-ghost" onclick="openEgoDemo()">Focused Ego-Network</button>
                 <button class="btn-hero-ghost" onclick="switchTab('map')">Explore Spatial Map</button>
                 <button class="btn-hero-ghost" onclick="switchTab('timeline')">Compare Lifespans</button>
+                <button class="btn-hero-ghost" onclick="switchTab('index')">Browse Thinker Index</button>
                 <a class="btn-hero-ghost" href="atlas-data.xlsx" download>Download Dataset (.xlsx)</a>
               </div>
               <div class="home-kpis">
@@ -2448,6 +2740,10 @@
             <div>
               <h3 style="font-size:14px;color:var(--navy-dark);margin-bottom:10px">Explore the Atlas Views</h3>
               <div class="home-views-grid">
+                <button class="home-view-card" onclick="switchTab('index')">
+                  <h4>0. Biographical Index</h4>
+                  <p>Browse all thinkers with portraits or field emblems, dates, descriptions, quick jumps to Ego/Map/Lifespans, and direct Wikipedia links.</p>
+                </button>
                 <button class="home-view-card" onclick="switchTab('network')">
                   <h4>1. Network View &amp; Focus Ego</h4>
                   <p>Interactive D3 force-directed graph with a one-click Focused Ego-Network (Upstream &rarr; Focal &rarr; Downstream, 1-hop or 2-hop) for intellectual biography diagrams.</p>
@@ -2478,6 +2774,38 @@
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 0B. BIOGRAPHICAL INDEX VIEW (PEOPLE ONLY) -->
+      <section class="view-panel" id="view-index">
+        <div class="scroll-pane">
+          <div class="index-wrap">
+            <div class="index-toolbar">
+              <div class="index-toolbar-left">
+                <div>
+                  <h3 style="font-size:15.5px;color:var(--navy-dark);margin:0">Biographical Index</h3>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:2px" id="index-count-label">Showing 0 thinkers</div>
+                </div>
+                <input type="text" id="index-search" placeholder="Filter thinkers by name, era, city, field..." autocomplete="off" />
+              </div>
+              <div class="index-toolbar-right">
+                <select id="index-era-filter" title="Filter by historical era">
+                  <option value="all">All Eras</option>
+                </select>
+                <select id="index-sort" title="Sort order">
+                  <option value="chrono">Chronological</option>
+                  <option value="alpha">Alphabetical (A&ndash;Z)</option>
+                  <option value="degree">Most Connected</option>
+                </select>
+                <div class="seg-toggle" id="index-layout-toggle" title="Switch layout">
+                  <button type="button" class="seg-btn active" data-ilayout="cards">Cards</button>
+                  <button type="button" class="seg-btn" data-ilayout="list">List</button>
+                </div>
+              </div>
+            </div>
+            <div class="index-grid" id="index-grid"></div>
           </div>
         </div>
       </section>
@@ -2940,6 +3268,14 @@
     let tlShowScrubber = true;
     let tlShowLinks = true;
     let tlFullscreen = false;
+    let indexSearch = "";
+    let indexEraFilter = "all";
+    let indexSortMode = "chrono"; // "chrono" | "alpha" | "degree"
+    let indexLayoutMode = "cards"; // "cards" | "list"
+    const wikiThumbCache = new Map();
+    const wikiPendingQueue = [];
+    let wikiActiveFetches = 0;
+    let indexIntersectionObs = null;
     let canvasFullscreen = false;
     let canvasFsShowEra = true;
 
@@ -3179,7 +3515,9 @@
             startYear: span.start,
             endYear: span.end,
             isPointDate: span.isPoint,
-            description: clean(row.description || row.notes)
+            description: clean(row.description || row.notes),
+            wikipedia: clean(row.wikipedia || row.wiki || row.url),
+            imageUrl: clean(row.image_url || row.image || row.portrait)
           });
         });
       }
@@ -3205,7 +3543,8 @@
           if (!nodeMetadata.has(n)) {
             nodeMetadata.set(n, {
               id: n, type: "People", era: "Historical", fields: [], location: "",
-              dates: "", year: safeYr, startYear: safeYr, endYear: safeYr, isPointDate: true, description: ""
+              dates: "", year: safeYr, startYear: safeYr, endYear: safeYr, isPointDate: true, description: "",
+              wikipedia: "", imageUrl: ""
             });
           }
         });
@@ -3242,6 +3581,7 @@
       mainMapFitted = false;
 
       populateTracerDropdowns();
+      populateIndexEraDropdown();
       initTimelineSelection();
       document.getElementById("status-overlay").classList.add("hidden");
       renderAll();
@@ -4057,6 +4397,8 @@
         : "";
 
       const tlBtn = `<span class="pill pill-link" id="insp-tl-jump" title="Compare ${meta.id} on Timeline Overlaps">&#x23F1; Compare Lifespan</span>`;
+      const wikiHref = getWikipediaUrl(meta);
+      const wikiPill = `<a class="pill pill-link" href="${wikiHref}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="Open Wikipedia article">Wikipedia &#x2197;</a>`;
 
       document.getElementById("insp-meta").innerHTML = `
         ${egoBtn}
@@ -4064,6 +4406,7 @@
         <span class="pill">${meta.era}</span>
         ${locBtn}
         ${tlBtn}
+        ${wikiPill}
         ${fieldPills}
       `;
 
@@ -7441,6 +7784,314 @@
     }
 
     // =========================================================================
+    // BIOGRAPHICAL INDEX (PEOPLE ONLY: PORTRAITS, EMBLEMS & WIKIPEDIA LINKS)
+    // =========================================================================
+    function getWikipediaUrl(meta) {
+      if (meta && meta.wikipedia) return meta.wikipedia;
+      const slug = encodeURIComponent(String((meta && meta.id) || "").trim().replace(/\s+/g, "_"));
+      return `https://en.wikipedia.org/wiki/${slug}`;
+    }
+
+    function getWikiSlug(url) {
+      if (!url) return "";
+      const m = String(url).match(/\/wiki\/([^#?]+)/);
+      return m ? m[1] : "";
+    }
+
+    function getInitials(name) {
+      const cleaned = String(name || "").replace(/\b(al-|ibn|de|da|of|van|von|du|st\.)\b/gi, " ").trim();
+      const parts = (cleaned || String(name || "")).split(/[\s-]+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function buildSymbolicEmblem(meta) {
+      const primary = (meta.fields && meta.fields.length) ? meta.fields[0] : "Philosopher";
+      const accent = ERA_COLORS[meta.era] || FIELD_COLORS[primary] || "#334155";
+      const initials = getInitials(meta.id);
+
+      // Bespoke minimalist icon path per disciplinary field (24x24 viewBox centered inside badge)
+      const ICONS = {
+        "Philosopher": '<path d="M12 3L4 7v2h16V7l-8-4zm-6 8v7h2v-7H6zm5 0v7h2v-7h-2zm5 0v7h2v-7h-2zM4 20h16v1.5H4z" fill="currentColor"/>',
+        "Theologian": '<polygon points="12,2 14.4,7.6 20.5,7.6 15.8,11.6 17.6,17.5 12,14 6.4,17.5 8.2,11.6 3.5,7.6 9.6,7.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/>',
+        "Mathematician": '<polygon points="12,3 21,19 3,19" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="12" y1="3" x2="12" y2="19" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>',
+        "Astronomer": '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>',
+        "Natural Philosophy & Physics": '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+        "Medicine & Biology": '<path d="M12 20V6M12 12C12 8 16 5 20 5c0 5-3 9-8 9M12 15C12 11 8 8 4 8c0 5 3 9 8 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+        "Political Theorist": '<path d="M12 4v16M6 8h12M4 14l2-6 2 6a2.3 2.3 0 0 1-4 0zm12 0l2-6 2 6a2.3 2.3 0 0 1-4 0zM8 20h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        "Economist": '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 15l3-3 2 2 4-5M15 9h2v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        "Sociologist": '<circle cx="12" cy="5.5" r="2.3" fill="currentColor"/><circle cx="6" cy="17" r="2.3" fill="currentColor"/><circle cx="18" cy="17" r="2.3" fill="currentColor"/><path d="M10.8 7.5L7.1 15M13.2 7.5L16.9 15M8.3 17h7.4" stroke="currentColor" stroke-width="1.5"/>',
+        "Literature & Poetics": '<path d="M20 4c-5 0-10 3-12 9l-2 7 7-2c6-2 9-7 9-12 0-.8-.2-1.5-.6-2H20zM6 18l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        "Psychology & Mind": '<path d="M9.5 4.5a4 4 0 0 0-3.5 5.8A3.8 3.8 0 0 0 7.5 17H11V4.5H9.5zm5 0a4 4 0 0 1 3.5 5.8A3.8 3.8 0 0 1 16.5 17H13V4.5h1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'
+      };
+      const iconPath = ICONS[primary] || ICONS["Philosopher"];
+
+      return `
+        <svg viewBox="0 0 80 96" width="100%" height="100%" aria-hidden="true" style="display:block">
+          <defs>
+            <linearGradient id="bg-${initials}-${accent.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0.06"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="96" fill="url(#bg-${initials}-${accent.slice(1)})"/>
+          <circle cx="40" cy="36" r="22" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.3" stroke-width="1"/>
+          <g transform="translate(26,22) scale(1.16)" style="color:${accent}">
+            ${iconPath}
+          </g>
+          <text x="40" y="79" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1" fill="${accent}">${initials}</text>
+        </svg>
+      `;
+    }
+
+    function drainWikiPortraitQueue() {
+      while (wikiActiveFetches < 6 && wikiPendingQueue.length > 0) {
+        const job = wikiPendingQueue.shift();
+        if (!job || !document.body.contains(job.imgEl)) continue;
+        const { slug, imgEl } = job;
+        if (wikiThumbCache.has(slug)) {
+          const cached = wikiThumbCache.get(slug);
+          if (cached) applyPortraitSrc(imgEl, cached);
+          continue;
+        }
+        wikiActiveFetches += 1;
+        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`, {
+          headers: { "Accept": "application/json" }
+        })
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            const thumb = data && data.thumbnail && data.thumbnail.source ? data.thumbnail.source : "";
+            wikiThumbCache.set(slug, thumb);
+            if (thumb && document.body.contains(imgEl)) {
+              applyPortraitSrc(imgEl, thumb);
+            }
+          })
+          .catch(() => {
+            wikiThumbCache.set(slug, "");
+          })
+          .finally(() => {
+            wikiActiveFetches -= 1;
+            drainWikiPortraitQueue();
+          });
+      }
+    }
+
+    function applyPortraitSrc(imgEl, url) {
+      if (!imgEl || !url) return;
+      imgEl.onload = () => imgEl.classList.add("loaded");
+      imgEl.onerror = () => { imgEl.remove(); };
+      imgEl.src = url;
+    }
+
+    function queuePortraitLoad(avatarEl, meta) {
+      const imgEl = avatarEl.querySelector("img.portrait-img");
+      if (!imgEl) return;
+      if (meta.imageUrl) {
+        applyPortraitSrc(imgEl, meta.imageUrl);
+        return;
+      }
+      const slug = getWikiSlug(getWikipediaUrl(meta));
+      if (!slug) return;
+      if (wikiThumbCache.has(slug)) {
+        const cached = wikiThumbCache.get(slug);
+        if (cached) applyPortraitSrc(imgEl, cached);
+        return;
+      }
+      wikiPendingQueue.push({ slug, imgEl });
+      drainWikiPortraitQueue();
+    }
+
+    function populateIndexEraDropdown() {
+      const sel = document.getElementById("index-era-filter");
+      if (!sel) return;
+      const peopleEras = new Set();
+      nodeMetadata.forEach(n => {
+        if (n.type === "People" && n.era) peopleEras.add(n.era);
+      });
+      const ordered = Array.from(peopleEras).sort((a, b) => getEraRank(a) - getEraRank(b) || a.localeCompare(b));
+      const prevVal = indexEraFilter;
+      sel.innerHTML = `<option value="all">All Eras (${ordered.length})</option>` +
+        ordered.map(e => `<option value="${e.replace(/"/g, "&quot;")}">${e}</option>`).join("");
+      sel.value = ordered.includes(prevVal) ? prevVal : "all";
+      indexEraFilter = sel.value;
+    }
+
+    function renderIndexTab() {
+      const grid = document.getElementById("index-grid");
+      const countLbl = document.getElementById("index-count-label");
+      if (!grid) return;
+
+      if (indexIntersectionObs) {
+        indexIntersectionObs.disconnect();
+        indexIntersectionObs = null;
+      }
+      wikiPendingQueue.length = 0;
+
+      // Compute full-atlas degree per person for sorting & display
+      const degMap = new Map();
+      allEdges.forEach(e => {
+        degMap.set(e.from, (degMap.get(e.from) || 0) + 1);
+        degMap.set(e.to, (degMap.get(e.to) || 0) + 1);
+      });
+
+      const allPeople = Array.from(nodeMetadata.values()).filter(n => n.type === "People");
+      const allFieldsSelected = activeFields.size === Object.keys(FIELD_COLORS).length;
+      const qGlobal = searchQuery.trim().toLowerCase();
+      const qLocal = indexSearch.trim().toLowerCase();
+
+      const filtered = allPeople.filter(n => {
+        if (n.year > maxYearFilter) return false;
+        if (indexEraFilter !== "all" && n.era !== indexEraFilter) return false;
+        if (!allFieldsSelected) {
+          if (!n.fields || n.fields.length === 0) return false;
+          if (!n.fields.some(f => activeFields.has(f))) return false;
+        }
+        const hay = `${n.id} ${n.dates} ${n.era} ${n.location} ${(n.fields || []).join(" ")} ${n.description}`.toLowerCase();
+        if (qGlobal && !hay.includes(qGlobal)) return false;
+        if (qLocal && !hay.includes(qLocal)) return false;
+        return true;
+      }).map(n => ({ ...n, totalDeg: degMap.get(n.id) || 0 }));
+
+      if (indexSortMode === "alpha") {
+        filtered.sort((a, b) => a.id.localeCompare(b.id));
+      } else if (indexSortMode === "degree") {
+        filtered.sort((a, b) => b.totalDeg - a.totalDeg || a.year - b.year || a.id.localeCompare(b.id));
+      } else {
+        filtered.sort((a, b) => a.startYear - b.startYear || a.year - b.year || a.id.localeCompare(b.id));
+      }
+
+      if (countLbl) {
+        countLbl.textContent = `Showing ${filtered.length} of ${allPeople.length} thinkers`;
+      }
+
+      grid.classList.toggle("list-mode", indexLayoutMode === "list");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="card-box" style="grid-column:1 / -1;text-align:center;color:#64748b;padding:28px">
+          No thinkers match the current search, era, or disciplinary field filters.
+        </div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      const avatarsToObserve = [];
+
+      filtered.forEach(meta => {
+        const eraCol = ERA_COLORS[meta.era] || "#475569";
+        const wikiHref = getWikipediaUrl(meta);
+        const fieldPills = (meta.fields || []).map(f =>
+          `<span class="pill" style="background:${FIELD_COLORS[f] || '#64748b'}16;border-color:${FIELD_COLORS[f] || '#cbd5e1'}55;font-size:10px">${f}</span>`
+        ).join("");
+        const hasLoc = meta.location && locationMap.has(meta.location);
+
+        const card = document.createElement("article");
+        card.className = "index-card";
+
+        if (indexLayoutMode === "list") {
+          card.innerHTML = `
+            <div class="index-card-top">
+              <div class="index-avatar">
+                <div class="emblem-fallback">${buildSymbolicEmblem(meta)}</div>
+                <img class="portrait-img" alt="${meta.id.replace(/"/g, "&quot;")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <div class="index-body-wrap">
+                <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:8px">
+                  <div class="index-name">${meta.id}</div>
+                  <div class="index-dates">${meta.dates || formatYear(meta.year)}</div>
+                  <span class="pill" style="border-color:${eraCol}55;background:${eraCol}14;color:#0f172a;font-size:10px">${meta.era}</span>
+                  ${hasLoc ? `<span class="pill" style="font-size:10px">${meta.location}</span>` : ""}
+                </div>
+                <div class="index-desc">${meta.description || "No description available."}</div>
+                <div class="index-fields">${fieldPills}</div>
+              </div>
+            </div>
+            <div class="index-card-footer">
+              <a class="index-wiki-link" href="${wikiHref}" target="_blank" rel="noopener noreferrer">Wikipedia &#x2197;</a>
+              <div class="index-quick-actions">
+                <button type="button" class="index-action-btn idx-ego-btn" title="Open in Focused Ego-Network">Ego (${meta.totalDeg})</button>
+                ${hasLoc ? '<button type="button" class="index-action-btn idx-map-btn" title="Locate on Map View">Map</button>' : ""}
+                <button type="button" class="index-action-btn idx-tl-btn" title="Compare lifespan on Timeline Overlaps">Timeline</button>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="index-card-top">
+              <div class="index-avatar">
+                <div class="emblem-fallback">${buildSymbolicEmblem(meta)}</div>
+                <img class="portrait-img" alt="${meta.id.replace(/"/g, "&quot;")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <div class="index-head-info">
+                <div class="index-name">${meta.id}</div>
+                <div class="index-dates">${meta.dates || formatYear(meta.year)}</div>
+                <div class="index-meta-row">
+                  <span class="pill" style="border-color:${eraCol}55;background:${eraCol}14;color:#0f172a;font-size:10px">${meta.era}</span>
+                  ${hasLoc ? `<span class="pill" style="font-size:10px">${meta.location}</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div class="index-desc">${meta.description || "No description available."}</div>
+            <div class="index-fields">${fieldPills}</div>
+            <div class="index-card-footer">
+              <div class="index-quick-actions">
+                <button type="button" class="index-action-btn idx-ego-btn" title="Open in Focused Ego-Network">Ego (${meta.totalDeg})</button>
+                ${hasLoc ? '<button type="button" class="index-action-btn idx-map-btn" title="Locate on Map View">Map</button>' : ""}
+                <button type="button" class="index-action-btn idx-tl-btn" title="Compare lifespan on Timeline Overlaps">Timeline</button>
+              </div>
+              <a class="index-wiki-link" href="${wikiHref}" target="_blank" rel="noopener noreferrer">Wikipedia &#x2197;</a>
+            </div>
+          `;
+        }
+
+        const egoBtn = card.querySelector(".idx-ego-btn");
+        if (egoBtn) egoBtn.addEventListener("click", () => focusEgoOn(meta.id));
+
+        const mapBtn = card.querySelector(".idx-map-btn");
+        if (mapBtn && hasLoc) {
+          mapBtn.addEventListener("click", () => {
+            switchTab("map");
+            setTimeout(() => flyToLocation(meta.location, true), 120);
+          });
+        }
+
+        const tlBtn = card.querySelector(".idx-tl-btn");
+        if (tlBtn) {
+          tlBtn.addEventListener("click", () => {
+            if (!tlSelectedIds.includes(meta.id)) tlSelectedIds.unshift(meta.id);
+            tlSubTab = "swimlanes";
+            document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === "swimlanes"));
+            switchTab("timeline");
+          });
+        }
+
+        const avatarEl = card.querySelector(".index-avatar");
+        avatarsToObserve.push({ avatarEl, meta });
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+
+      // Lazy-load Wikimedia portraits only as cards scroll near viewport
+      if ("IntersectionObserver" in window) {
+        const metaByEl = new Map(avatarsToObserve.map(o => [o.avatarEl, o.meta]));
+        indexIntersectionObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const m = metaByEl.get(entry.target);
+              if (m) queuePortraitLoad(entry.target, m);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "220px 0px" });
+        avatarsToObserve.forEach(o => indexIntersectionObs.observe(o.avatarEl));
+      } else {
+        avatarsToObserve.slice(0, 30).forEach(o => queuePortraitLoad(o.avatarEl, o.meta));
+      }
+    }
+
+    // =========================================================================
     // MASTER RENDER & TAB ORCHESTRATION
     // =========================================================================
     function switchTab(tabName) {
@@ -7495,7 +8146,9 @@
 
       renderSidebar(edges, locations);
 
-      if (activeTab === "network") {
+      if (activeTab === "index") {
+        renderIndexTab();
+      } else if (activeTab === "network") {
         renderNetworkView(nodes, edges);
       } else if (activeTab === "map") {
         renderMapInto(mainMap, mainRouteLayer, mainMarkerLayer, mainMarkerLookup, locations, spatialRoutes, cityStats);
@@ -7522,6 +8175,27 @@
     // =========================================================================
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Biographical Index Controls
+    document.getElementById("index-search").addEventListener("input", (e) => {
+      indexSearch = e.target.value;
+      renderIndexTab();
+    });
+    document.getElementById("index-era-filter").addEventListener("change", (e) => {
+      indexEraFilter = e.target.value;
+      renderIndexTab();
+    });
+    document.getElementById("index-sort").addEventListener("change", (e) => {
+      indexSortMode = e.target.value;
+      renderIndexTab();
+    });
+    document.querySelectorAll("#index-layout-toggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        indexLayoutMode = btn.dataset.ilayout;
+        document.querySelectorAll("#index-layout-toggle .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.ilayout === indexLayoutMode));
+        renderIndexTab();
+      });
     });
 
     document.querySelectorAll("#view-brokers .subtab-btn").forEach(btn => {
@@ -7903,6 +8577,14 @@
         polemicSelectedNodeId = null;
         polemicIncludeZero = false;
         renderAll();
+      } else if (activeTab === "index") {
+        indexSearch = "";
+        indexEraFilter = "all";
+        indexSortMode = "chrono";
+        document.getElementById("index-search").value = "";
+        document.getElementById("index-era-filter").value = "all";
+        document.getElementById("index-sort").value = "chrono";
+        renderIndexTab();
       } else if (activeTab === "eras") {
         sankeySelectedKey = null;
         sankeyFlowFilter = "all";
