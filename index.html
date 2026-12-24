@@ -1836,14 +1836,38 @@
     }
     .tl-play-btn.playing:hover { background: #b91c1c; }
 
-    .tl-speed-select {
-      font-size: 11px;
-      padding: 2px 6px;
+    .tl-speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      background: #ffffff;
-      color: var(--navy-dark);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .tl-speed-tag {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .tl-speed-slider {
+      width: 82px;
+      accent-color: var(--navy);
       cursor: pointer;
+      margin: 0;
+    }
+
+    .tl-speed-value {
+      font-weight: 700;
+      color: var(--navy-dark);
+      font-variant-numeric: tabular-nums;
+      min-width: 34px;
+      text-align: right;
     }
 
     /* Map Centroid Drift Marker & Overlay */
@@ -2352,6 +2376,14 @@
       body[data-active-tab="network"] .era-bar-left,
       body[data-active-tab="map"] .era-bar-left {
         gap: 6px;
+      }
+
+      .tl-speed-tag {
+        display: none;
+      }
+
+      .tl-speed-slider {
+        width: 66px;
       }
 
       body[data-active-tab="network"] .era-count,
@@ -3077,12 +3109,11 @@
         <div class="era-bar-top">
           <div class="era-bar-left">
             <button type="button" class="tl-play-btn" id="timelapse-play-btn" title="Animate timeline from earliest year to latest">&#x25B6; Play</button>
-            <select class="tl-speed-select" id="timelapse-speed" title="Time-lapse playback speed">
-              <option value="0.5">0.5&times;</option>
-              <option value="1" selected>1&times;</option>
-              <option value="2">2&times;</option>
-              <option value="4">4&times;</option>
-            </select>
+            <label class="tl-speed-control" for="timelapse-speed" title="Analog time-lapse speed (0.1&times; to 2.0&times;)">
+              <span class="tl-speed-tag">Speed</span>
+              <input type="range" class="tl-speed-slider" id="timelapse-speed" min="0.1" max="2" step="0.05" value="1" aria-label="Time-lapse playback speed" />
+              <span class="tl-speed-value" id="timelapse-speed-val">1.0&times;</span>
+            </label>
             <div><strong>Filter by Era:</strong> <span id="era-range-label">600 BCE &mdash; 1920 CE</span></div>
           </div>
           <div class="era-count" id="visible-stats">0 entities &bull; 0 connections &bull; 0 hubs</div>
@@ -4668,6 +4699,37 @@
       }
     }
 
+    function formatTimelapseSpeed(speed) {
+      const rounded = Math.round(speed * 100) / 100;
+      return (Math.round(rounded * 100) % 10 === 0 ? rounded.toFixed(1) : rounded.toFixed(2)) + "×";
+    }
+
+    function getTimelapseStepParams() {
+      const isForceNet = activeTab === "network" && networkLayoutMode === "full";
+      const fine = timelapseSpeed <= 0.5;
+      const yearStep = isForceNet ? (fine ? 20 : 40) : (fine ? 10 : 20);
+      const baseDelay = isForceNet ? (fine ? 180 : 360) : (fine ? 75 : 150);
+      const delay = Math.max(35, Math.round(baseDelay / Math.max(0.1, timelapseSpeed)));
+      return { yearStep, delay };
+    }
+
+    function runTimelapseTick() {
+      const slider = document.getElementById("era-slider");
+      const maxVal = parseInt(slider.max, 10);
+      const { yearStep, delay } = getTimelapseStepParams();
+
+      const nextYear = Math.min(maxVal, maxYearFilter + yearStep);
+      maxYearFilter = nextYear;
+      slider.value = nextYear;
+      renderAll();
+
+      if (nextYear >= maxVal) {
+        stopTimelapse();
+        return;
+      }
+      timelapseTimer = setTimeout(runTimelapseTick, delay);
+    }
+
     function stopTimelapse() {
       if (timelapseTimer !== null) {
         clearTimeout(timelapseTimer);
@@ -4694,26 +4756,8 @@
         btn.classList.add("playing");
         btn.innerHTML = "&#x23F8; Pause";
       }
-
-      function tick() {
-        const isForceNet = activeTab === "network" && networkLayoutMode === "full";
-        const yearStep = isForceNet ? 40 : 20;
-        const baseDelay = isForceNet ? 360 : 150;
-        const delay = Math.max(35, Math.round(baseDelay / timelapseSpeed));
-
-        const nextYear = Math.min(maxVal, maxYearFilter + yearStep);
-        maxYearFilter = nextYear;
-        slider.value = nextYear;
-        renderAll();
-
-        if (nextYear >= maxVal) {
-          stopTimelapse();
-          return;
-        }
-        timelapseTimer = setTimeout(tick, delay);
-      }
-
-      timelapseTimer = setTimeout(tick, Math.max(40, Math.round(180 / timelapseSpeed)));
+      const { delay } = getTimelapseStepParams();
+      timelapseTimer = setTimeout(runTimelapseTick, delay);
     }
 
     function fitMapToVisible(mapObj, locations) {
@@ -8237,8 +8281,16 @@
       else startTimelapse();
     });
 
-    document.getElementById("timelapse-speed").addEventListener("change", (e) => {
-      timelapseSpeed = parseFloat(e.target.value) || 1;
+    document.getElementById("timelapse-speed").addEventListener("input", (e) => {
+      const raw = parseFloat(e.target.value);
+      timelapseSpeed = Number.isNaN(raw) ? 1 : Math.min(2, Math.max(0.1, raw));
+      const valEl = document.getElementById("timelapse-speed-val");
+      if (valEl) valEl.textContent = formatTimelapseSpeed(timelapseSpeed);
+      if (timelapseTimer !== null) {
+        clearTimeout(timelapseTimer);
+        const { delay } = getTimelapseStepParams();
+        timelapseTimer = setTimeout(runTimelapseTick, delay);
+      }
     });
 
     document.getElementById("toggle-centroids").addEventListener("change", (e) => {
