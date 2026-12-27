@@ -2172,6 +2172,16 @@
     }
     .cg-shell.active { display: flex; }
 
+    body.tl-chron-fullscreen #tl-chronicle-pane.active {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      height: 100dvh !important;
+      width: 100vw !important;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
     .cg-toolbar {
       display: flex;
       align-items: center;
@@ -2238,6 +2248,8 @@
       background: #ffffff;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+      width: max-content;
+      min-width: 100%;
     }
     .cg-lane-corner {
       width: 175px;
@@ -2293,8 +2305,11 @@
 
     .cg-row {
       display: flex;
+      flex-shrink: 0;
       border-bottom: 1px solid #e2e8f0;
-      min-height: 92px;
+      min-height: 88px;
+      width: max-content;
+      min-width: 100%;
     }
     .cg-row-label {
       width: 175px;
@@ -2462,6 +2477,7 @@
       }
 
       /* Default mobile: keep sidebar hidden unless user explicitly opens it */
+      body:not(.mobile-sidebar-open) aside,
       .workspace.sidebar-collapsed aside {
         display: none !important;
       }
@@ -2683,7 +2699,9 @@
 
       #tl-chronicle-pane.active {
         display: flex;
-        height: 76dvh;
+        flex-direction: column;
+        height: 74dvh;
+        min-height: 420px;
         overflow: hidden;
       }
 
@@ -3132,7 +3150,7 @@
             <button type="button" class="subtab-btn" data-tlsub="arcs">Temporal Arcs (All-Atlas)</button>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-size:11.5px;color:var(--muted)" id="tl-subbar-hint">Select individual thinkers to compare shared lifetimes, or switch to Temporal Arcs to view long-range leaps across the full atlas.</span>
+            <span style="font-size:11.5px;color:var(--muted)" id="tl-subbar-hint">Browse thinkers grouped by hub or era, switch to Lifespan Swimlanes for age comparisons, or open Temporal Arcs for cross-century leaps.</span>
             <button type="button" class="tl-fs-icon-btn" id="tl-subbar-fs-btn" title="Expand timeline to full screen (Esc to exit)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               <span>Full Screen</span>
@@ -3527,7 +3545,7 @@
     const EGO_QUICK_PICKS = ["Mulla Sadra", "Kant", "Locke", "Galileo", "Ibn Sina", "Aristotle", "Weber"];
 
     // Timeline Overlaps & Temporal Arcs State
-    let tlSubTab = "swimlanes"; // "swimlanes" | "arcs"
+    let tlSubTab = "chronicle"; // "chronicle" | "swimlanes" | "arcs"
     let tlSelectedIds = [];
     let tlScaleMode = "proportional";
     let tlShowOverlap = true;
@@ -8432,21 +8450,28 @@
     let cgSearch = "";
     let cgZoom = 1.0;
     let cgScrollLeft = 0;
+    let cgScrollTop = 0;
     let cgPinnedLanes = new Set();
 
-    function renderChronicleGrid(nodes, edges) {
+    function renderChronicleGrid(nodes, edges, restoreSearchFocus = false) {
       const pane = document.getElementById("tl-chronicle-pane");
       if (!pane) return;
 
-      const people = nodes.filter(n => n.type === "People");
-      const allEras = Array.from(new Set(people.map(n => n.era).filter(Boolean)))
+      let prevSelStart = null, prevSelEnd = null;
+      if (restoreSearchFocus) {
+        const oldInp = document.getElementById("cg-search");
+        if (oldInp) { prevSelStart = oldInp.selectionStart; prevSelEnd = oldInp.selectionEnd; }
+      }
+
+      const pool = nodes; // Include all filtered entities (People, Institutions, Texts, Concepts)
+      const allEras = Array.from(new Set(pool.map(n => n.era).filter(Boolean)))
         .sort((a, b) => getEraRank(a) - getEraRank(b) || a.localeCompare(b));
 
       const q = cgSearch.trim().toLowerCase();
-      const filtered = people.filter(n => {
+      const filtered = pool.filter(n => {
         if (cgEraFilter !== "all" && n.era !== cgEraFilter) return false;
         if (q) {
-          const hay = `${n.id} ${n.location} ${n.era} ${(n.fields || []).join(" ")} ${n.dates}`.toLowerCase();
+          const hay = `${n.id} ${n.type} ${n.location} ${n.era} ${(n.fields || []).join(" ")} ${n.dates}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -8473,22 +8498,25 @@
 
       const minDomain = -600;
       const maxDomain = Math.max(2020, maxYearFilter);
+      const totalSpan = maxDomain - minDomain;
       const baseSpanW = 1320;
       const trackW = Math.round(baseSpanW * cgZoom);
-      const xPct = (yr) => Math.max(0, Math.min(99.5, ((yr - minDomain) / (maxDomain - minDomain)) * 100));
+      const xOfYear = (yr) => ((yr - minDomain) / totalSpan) * trackW;
 
       const jumpYears = [-500, 0, 500, 800, 1000, 1200, 1500, 1700, 1800, 1900];
 
-      const eraBandsHtml = ERA_BINS.filter(b => b.min <= maxDomain).map(b => {
+      const eraBandsHtml = ERA_BINS.filter(b => b.min <= maxDomain).map((b, idx) => {
         const s = Math.max(minDomain, b.min);
         const e = Math.min(maxDomain, b.max);
-        const wPct = Math.max(2.5, ((e - s) / (maxDomain - minDomain)) * 100);
-        const col = ERA_COLORS[b.tick] || Object.values(ERA_COLORS)[ERA_BINS.indexOf(b) % Object.values(ERA_COLORS).length] || "#334155";
-        return `<div class="cg-era-band" style="width:${wPct}%;background:${col}" title="${b.label}">${b.tick}</div>`;
+        const span = Math.max(30, e - s);
+        const wPx = Math.max(24, (span / totalSpan) * trackW);
+        const eraKey = ERA_ORDER[idx];
+        const col = (eraKey && ERA_COLORS[eraKey]) || "#334155";
+        return `<div class="cg-era-band" style="flex:${span} 0 ${wPx}px;background:${col}" title="${b.label}">${b.tick}</div>`;
       }).join("");
 
       const ticksHtml = jumpYears.filter(y => y <= maxDomain).map(y => {
-        const leftPx = ((y - minDomain) / (maxDomain - minDomain)) * trackW;
+        const leftPx = xOfYear(y);
         return `<div class="cg-tick" style="left:${leftPx}px">${formatShortYear(y)}</div>`;
       }).join("");
 
@@ -8500,21 +8528,22 @@
         // Pack chips into non-overlapping horizontal shelves
         const shelves = [];
         const chipEls = lane.items.map(n => {
-          const leftPx = ((n.startYear - minDomain) / (maxDomain - minDomain)) * trackW;
+          const leftPx = Math.max(0, xOfYear(n.startYear));
           const isPoint = n.isPointDate || (n.endYear - n.startYear) < 12;
-          const spanPx = isPoint ? 86 : Math.max(76, ((n.endYear - n.startYear) / (maxDomain - minDomain)) * trackW);
+          const spanPx = isPoint ? 92 : Math.max(76, ((n.endYear - n.startYear) / totalSpan) * trackW);
           const rightPx = leftPx + Math.min(spanPx, 175) + 6;
           let shelf = shelves.findIndex(endX => endX <= leftPx);
           if (shelf === -1) { shelf = shelves.length; shelves.push(rightPx); }
           else { shelves[shelf] = rightPx; }
           const topPx = 8 + shelf * 28;
           const col = ERA_COLORS[n.era] || "#475569";
-          const safeId = n.id.replace(/"/g, "&quot;");
-          return `<div class="cg-chip${isPoint ? " point-chip" : ""}" data-node="${safeId}" style="left:${leftPx}px;top:${topPx}px;width:${isPoint ? "auto" : Math.min(170, Math.max(74, spanPx)) + "px"};background:${col}" title="${safeId} (${n.dates || formatYear(n.year)}) — Click to inspect, double-click for Ego">${isPoint ? "&bull; " : ""}${n.id}</div>`;
+          const safeId = n.id.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+          const safeTitle = `${n.id} (${n.dates || formatYear(n.year)}) — Click for Lifespan Swimlanes, double-click for Ego`.replace(/"/g, "&quot;");
+          return `<div class="cg-chip${isPoint ? " point-chip" : ""}" data-node="${safeId}" style="left:${leftPx}px;top:${topPx}px;width:${isPoint ? "auto" : Math.min(170, Math.max(74, spanPx)) + "px"};background:${col}" title="${safeTitle}">${isPoint ? "&bull; " : ""}${n.id}</div>`;
         }).join("");
 
-        const rowMinH = Math.max(76, 14 + Math.max(1, shelves.length) * 28);
-        const safeKey = lane.key.replace(/"/g, "&quot;");
+        const rowMinH = Math.max(74, 14 + Math.max(1, shelves.length) * 28);
+        const safeKey = lane.key.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
         return `
           <div class="cg-row">
@@ -8531,6 +8560,7 @@
           </div>`;
       }).join("");
 
+      const fullBtnTxt = (tlFullscreen && tlSubTab === "chronicle") ? "Exit Full" : "Full";
       pane.innerHTML = `
         <div class="cg-toolbar">
           <div class="cg-toolbar-left">
@@ -8542,27 +8572,27 @@
               <option value="all">ERA: All Eras</option>
               ${allEras.map(e => `<option value="${e.replace(/"/g, "&quot;")}"${cgEraFilter === e ? " selected" : ""}>${e}</option>`).join("")}
             </select>
-            <input type="text" id="cg-search" value="${cgSearch.replace(/"/g, "&quot;")}" placeholder="Search thinkers, hubs..." />
-            <button type="button" class="cg-jump-btn" id="cg-zoom-out">&minus;</button>
+            <input type="text" id="cg-search" value="${cgSearch.replace(/"/g, "&quot;")}" placeholder="Search thinkers, hubs..." autocomplete="off" />
+            <button type="button" class="cg-jump-btn" id="cg-zoom-out" title="Zoom out">&minus;</button>
             <span style="font-weight:700;min-width:38px;text-align:center">${Math.round(cgZoom * 100)}%</span>
-            <button type="button" class="cg-jump-btn" id="cg-zoom-in">+</button>
+            <button type="button" class="cg-jump-btn" id="cg-zoom-in" title="Zoom in">+</button>
             <button type="button" class="cg-jump-btn" id="cg-zoom-fit">Fit</button>
           </div>
           <div class="cg-toolbar-right">
             <button type="button" class="btn btn-light" style="padding:3px 9px;font-size:11px" id="cg-to-arcs">Arcs</button>
             <button type="button" class="btn btn-light" style="padding:3px 9px;font-size:11px" id="cg-to-swim">Summary</button>
-            <button type="button" class="btn btn-light" style="padding:3px 9px;font-size:11px" id="cg-to-full">Full</button>
+            <button type="button" class="btn btn-light" style="padding:3px 9px;font-size:11px" id="cg-to-full">${fullBtnTxt}</button>
           </div>
         </div>
         <div class="cg-jump-row">
           <strong style="color:var(--muted);margin-right:4px">JUMP:</strong>
-          ${jumpYears.map(y => `<button type="button" class="cg-jump-btn cg-jump-yr" data-yr="${y}">${formatShortYear(y)}</button>`).join("")}
+          ${jumpYears.filter(y => y <= maxDomain).map(y => `<button type="button" class="cg-jump-btn cg-jump-yr" data-yr="${y}">${formatShortYear(y)}</button>`).join("")}
           <span style="margin-left:auto;color:var(--muted);font-weight:600">${filtered.length} entries &bull; ${lanes.length} swimlanes</span>
         </div>
         <div class="cg-body" id="cg-body">
-          <div class="cg-era-header-row" style="width:${175 + trackW}px">
-            <div class="cg-lane-corner"><strong>Chronicle Grid</strong><span>Drag &bull; Scroll &bull; Click chip</span></div>
-            <div class="cg-axis-wrap" style="width:${trackW}px">
+          <div class="cg-era-header-row">
+            <div class="cg-lane-corner"><strong>Chronicle Grid</strong><span>Scroll &bull; Click chip</span></div>
+            <div class="cg-axis-wrap" style="width:${trackW}px;min-width:${trackW}px">
               <div class="cg-era-bands">${eraBandsHtml}</div>
               <div class="cg-ticks-row">${ticksHtml}</div>
             </div>
@@ -8572,12 +8602,26 @@
       `;
 
       const bodyEl = document.getElementById("cg-body");
-      if (bodyEl && cgScrollLeft > 0) bodyEl.scrollLeft = cgScrollLeft;
-      if (bodyEl) bodyEl.addEventListener("scroll", () => { cgScrollLeft = bodyEl.scrollLeft; });
+      if (bodyEl) {
+        if (cgScrollLeft > 0) bodyEl.scrollLeft = cgScrollLeft;
+        if (cgScrollTop > 0) bodyEl.scrollTop = cgScrollTop;
+        bodyEl.addEventListener("scroll", () => {
+          cgScrollLeft = bodyEl.scrollLeft;
+          cgScrollTop = bodyEl.scrollTop;
+        });
+      }
 
-      document.getElementById("cg-group-mode").addEventListener("change", (e) => { cgGroupMode = e.target.value; cgPinnedLanes.clear(); renderChronicleGrid(nodes, edges); });
-      document.getElementById("cg-era-filter").addEventListener("change", (e) => { cgEraFilter = e.target.value; renderChronicleGrid(nodes, edges); });
-      document.getElementById("cg-search").addEventListener("input", (e) => { cgSearch = e.target.value; renderChronicleGrid(nodes, edges); });
+      const searchEl = document.getElementById("cg-search");
+      if (restoreSearchFocus && searchEl) {
+        searchEl.focus();
+        if (prevSelStart !== null && prevSelEnd !== null) {
+          try { searchEl.setSelectionRange(prevSelStart, prevSelEnd); } catch (_e) {}
+        }
+      }
+
+      document.getElementById("cg-group-mode").addEventListener("change", (e) => { cgGroupMode = e.target.value; cgPinnedLanes.clear(); cgScrollTop = 0; renderChronicleGrid(nodes, edges); });
+      document.getElementById("cg-era-filter").addEventListener("change", (e) => { cgEraFilter = e.target.value; cgScrollTop = 0; renderChronicleGrid(nodes, edges); });
+      searchEl.addEventListener("input", (e) => { cgSearch = e.target.value; cgScrollTop = 0; renderChronicleGrid(nodes, edges, true); });
       document.getElementById("cg-zoom-in").addEventListener("click", () => { cgZoom = Math.min(2.6, +(cgZoom + 0.25).toFixed(2)); renderChronicleGrid(nodes, edges); });
       document.getElementById("cg-zoom-out").addEventListener("click", () => { cgZoom = Math.max(0.75, +(cgZoom - 0.25).toFixed(2)); renderChronicleGrid(nodes, edges); });
       document.getElementById("cg-zoom-fit").addEventListener("click", () => { cgZoom = 1.0; cgScrollLeft = 0; renderChronicleGrid(nodes, edges); });
@@ -8585,7 +8629,7 @@
       pane.querySelectorAll(".cg-jump-yr").forEach(btn => {
         btn.addEventListener("click", () => {
           const yr = parseInt(btn.dataset.yr, 10);
-          if (bodyEl) bodyEl.scrollTo({ left: Math.max(0, xPct(yr) / 100 * trackW - 40), behavior: "smooth" });
+          if (bodyEl) bodyEl.scrollTo({ left: Math.max(0, xOfYear(yr) - 40), behavior: "smooth" });
         });
       });
 
@@ -8602,20 +8646,22 @@
           const id = ch.dataset.node;
           selectedNodeId = id;
           if (!tlSelectedIds.includes(id)) tlSelectedIds.unshift(id);
+          if (tlFullscreen) setTimelineFullscreen(false, false);
           tlSubTab = "swimlanes";
           document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === "swimlanes"));
           renderAll();
-          showInspector(id, edges);
         });
         ch.addEventListener("dblclick", () => focusEgoOn(ch.dataset.node));
       });
 
       document.getElementById("cg-to-arcs").addEventListener("click", () => {
+        if (tlFullscreen) setTimelineFullscreen(false, false);
         tlSubTab = "arcs";
         document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === "arcs"));
         renderAll();
       });
       document.getElementById("cg-to-swim").addEventListener("click", () => {
+        if (tlFullscreen) setTimelineFullscreen(false, false);
         tlSubTab = "swimlanes";
         document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === "swimlanes"));
         renderAll();
@@ -8640,9 +8686,18 @@
       } else if (activeTab === "timeline") {
         const isChron = tlSubTab === "chronicle";
         const isArcs = tlSubTab === "arcs";
+        document.querySelectorAll("#tl-subtab-bar .subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.tlsub === tlSubTab));
         document.getElementById("tl-chronicle-pane").classList.toggle("active", isChron);
         document.getElementById("tl-swimlanes-pane").classList.toggle("hidden", isChron || isArcs);
         document.getElementById("tl-arcs-pane").classList.toggle("active", isArcs);
+        const hintEl = document.getElementById("tl-subbar-hint");
+        if (hintEl) {
+          hintEl.textContent = isChron
+            ? "Browse thinkers grouped by hub or era. Click a chip to compare lifespans or double-click for its Ego-Network."
+            : (isArcs
+                ? "Inspect long-range multi-century echoes across the filtered atlas."
+                : "Select individual thinkers to compare shared lifetimes and exact ages.");
+        }
         if (isChron) {
           renderChronicleGrid(nodes, edges);
         } else if (isArcs) {
@@ -8845,8 +8900,10 @@
       if (fsLinks) fsLinks.checked = tlShowLinks;
       if (fsScrub) fsScrub.checked = tlShowScrubber;
 
+      const isChronFs = tlFullscreen && tlSubTab === "chronicle";
       const isSwimFs = tlFullscreen && tlSubTab === "swimlanes";
       const isArcFs = tlFullscreen && tlSubTab === "arcs";
+      document.body.classList.toggle("tl-chron-fullscreen", isChronFs);
       document.body.classList.toggle("tl-fullscreen", isSwimFs);
       document.body.classList.toggle("tl-arcs-fullscreen", isArcFs);
 
