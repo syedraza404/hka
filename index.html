@@ -2884,16 +2884,35 @@
       }
     }
   </style>
+<style id="portfolio-menu-styles">
+  /* Compact, shared cross-site navigation; kept separate from application tabs. */
+  .portfolio-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+  .portfolio-title-row>.brand,.portfolio-title-row>.brand-title{min-width:0;overflow-wrap:break-word}
+  .portfolio-menu{position:relative;flex:0 0 auto;font:500 12px/1.4 system-ui,sans-serif;color:var(--portfolio-text);text-align:left}
+  .portfolio-menu>summary{display:flex;align-items:center;justify-content:center;gap:4px;list-style:none;white-space:nowrap;cursor:pointer;min-height:36px;padding:7px 10px;border:1px solid var(--portfolio-border);border-radius:7px;background:var(--portfolio-trigger);color:inherit}
+  .portfolio-menu>summary::-webkit-details-marker{display:none}
+  .portfolio-menu[open]>summary span{transform:rotate(180deg)}
+  .portfolio-menu-panel{display:grid;gap:4px;position:absolute;top:calc(100% + 6px);right:0;width:min(275px,calc(100vw - 28px));max-height:65dvh;overflow:auto;padding:8px;background:var(--portfolio-panel);border:1px solid var(--portfolio-border);border-radius:10px;box-shadow:0 10px 28px #0003;z-index:1000}
+  .portfolio-menu-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 11px;font:600 13px/1.4 system-ui,sans-serif;color:inherit;text-decoration:none;border-radius:6px}
+  .portfolio-menu-panel a:hover,.portfolio-menu-panel a:focus-visible{background:var(--portfolio-hover)}
+  .portfolio-menu summary:focus-visible,.portfolio-menu-panel a:focus-visible{outline:2px solid var(--portfolio-focus);outline-offset:2px}
+
+  body>header{position:relative;--portfolio-text:#fff;--portfolio-trigger:#334155;--portfolio-panel:#1e293b;--portfolio-border:#60718b;--portfolio-hover:#334155;--portfolio-focus:#93c5fd}
+  body>header:has(.portfolio-menu[open]){z-index:950}
+  body>header .portfolio-title-row{flex:1 1 auto}
+  @media(max-width:900px){body>header .portfolio-title-row{flex:1 1 100%;width:100%}body>header .portfolio-title-row>.brand{flex:1 1 auto}}
+</style>
 </head>
 <body data-active-tab="home">
   <header>
-    <div class="brand">
+    <div class="portfolio-title-row"><div class="brand">
       <div class="brand-icon">&#x2609;</div>
       <div>
         <h1>Networks of Knowledge</h1>
         <p>An Interactive Atlas of Intellectual Lineages &bull; Driven by atlas-data.xlsx</p>
       </div>
     </div>
+    <details class="portfolio-menu"><summary>Menu <span aria-hidden="true">▾</span></summary><div class="portfolio-menu-panel" role="navigation" aria-label="Related websites"><a href="https://islam.syedraza.com/" target="_blank" rel="noopener noreferrer">The Constellations of Islam <span aria-hidden="true">↗</span></a><a href="https://shia.syedraza.com/" target="_blank" rel="noopener noreferrer">From Occultation to Authority <span aria-hidden="true">↗</span></a><a href="https://syedraza.com/" target="_blank" rel="noopener noreferrer">Syed Raza <span aria-hidden="true">↗</span></a></div></details></div>
     <div class="header-actions">
       <div class="source-badge">
         <strong id="source-label">DATA SOURCE: atlas-data.xlsx</strong>
@@ -9278,5 +9297,23 @@
 
     init();
   </script>
+<script id="portfolio-menu-behavior">
+  (()=> {
+    const menus = [...document.querySelectorAll('.portfolio-menu')];
+    document.addEventListener('click', event => {
+      menus.forEach(menu => {
+        if (menu.open && (!menu.contains(event.target) || event.target.closest('.portfolio-menu-panel a'))) menu.open=false;
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if(event.key !== 'Escape') return;
+      const open = menus.find(menu => menu.open);
+      if(open){open.open=false;open.querySelector('summary').focus();}
+    });
+    menus.forEach(menu => menu.addEventListener('toggle', () => {
+      if(menu.open) menus.filter(other => other!==menu).forEach(other=>other.open=false);
+    }));
+  })();
+</script>
 </body>
 </html>
