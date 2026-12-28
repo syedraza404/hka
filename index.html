@@ -2912,6 +2912,7 @@
       <button class="tab-btn" data-tab="index">Index</button>
       <button class="tab-btn" data-tab="network">Network View</button>
       <button class="tab-btn" data-tab="map">Map View</button>
+      <button class="tab-btn" data-tab="chronicle">Chronicle Grid</button>
       <button class="tab-btn" data-tab="timeline">Timeline Overlaps</button>
       <button class="tab-btn" data-tab="tracer">Path Tracer</button>
       <button class="tab-btn" data-tab="brokers">Brokers &amp; Matrix</button>
@@ -2967,6 +2968,7 @@
                 <button class="btn-hero" onclick="switchTab('network')">Launch Network View</button>
                 <button class="btn-hero-ghost" onclick="openEgoDemo()">Focused Ego-Network</button>
                 <button class="btn-hero-ghost" onclick="switchTab('map')">Explore Spatial Map</button>
+                <button class="btn-hero-ghost" onclick="switchTab('chronicle')">Explore Chronicle Grid</button>
                 <button class="btn-hero-ghost" onclick="switchTab('timeline')">Compare Lifespans</button>
                 <button class="btn-hero-ghost" onclick="switchTab('index')">Browse Thinker Index</button>
                 <a class="btn-hero-ghost" href="atlas-data.xlsx" download>Download Dataset (.xlsx)</a>
@@ -3034,6 +3036,10 @@
                 <button class="home-view-card" onclick="switchTab('map')">
                   <h4>2. Map View &amp; Time-Lapse</h4>
                   <p>Geographic hubs across Eurasia, North Africa, and the Atlantic with animated time-lapse playback and an optional Era Centroid Drift overlay.</p>
+                </button>
+                <button class="home-view-card" onclick="switchTab('chronicle')">
+                  <h4>Chronicle Grid</h4>
+                  <p>Explore the chronology of the atlas by geographic hub or historical era, with searchable entity chips and zoomable swimlanes.</p>
                 </button>
                 <button class="home-view-card" onclick="switchTab('timeline')">
                   <h4>3. Timeline Overlaps &amp; Arcs</h4>
@@ -8391,7 +8397,26 @@
     // =========================================================================
     // MASTER RENDER & TAB ORCHESTRATION
     // =========================================================================
+    function syncMainTabs() {
+      const mainTab = activeTab === "timeline" && tlSubTab === "chronicle"
+        ? "chronicle"
+        : activeTab;
+      document.querySelectorAll(".tab-btn").forEach(b =>
+        b.classList.toggle("active", b.dataset.tab === mainTab)
+      );
+    }
+
     function switchTab(tabName) {
+      // Both timeline navigation entries share the same existing view panel.
+      const targetTimelineSubTab = tabName === "chronicle" ? "chronicle"
+        : (tabName === "timeline" ? "swimlanes" : null);
+      if (targetTimelineSubTab !== null) {
+        if (tlFullscreen && targetTimelineSubTab !== tlSubTab) {
+          setTimelineFullscreen(false, false);
+        }
+        tlSubTab = targetTimelineSubTab;
+        tabName = "timeline";
+      }
       if (tlFullscreen && tabName !== "timeline") setTimelineFullscreen(false, false);
       if (canvasFullscreen && tabName !== "network" && tabName !== "map") setCanvasFullscreen(false, false);
       activeTab = tabName;
@@ -8403,7 +8428,7 @@
         document.getElementById("toggle-sidebar-btn").textContent = "Show Sidebar";
       }
       window.scrollTo(0, 0);
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      syncMainTabs();
       document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === `view-${tabName}`));
 
       if (tabName === "map") setSidebarMode("locations", false);
@@ -8670,6 +8695,7 @@
     }
 
     function renderAll() {
+      syncMainTabs();
       const { nodes, edges, locations, spatialRoutes, cityStats } = getFilteredData();
       const sliderMin = parseInt(document.getElementById("era-slider").min, 10);
       document.getElementById("era-range-label").textContent = `${formatYear(sliderMin)} — ${formatYear(maxYearFilter)}`;
@@ -9120,7 +9146,16 @@
       } else if (activeTab === "map") {
         fitMapToVisible(mainMap, getFilteredData().locations);
       } else if (activeTab === "timeline") {
-        if (tlSubTab === "arcs") {
+        if (tlSubTab === "chronicle") {
+          cgGroupMode = "location";
+          cgEraFilter = "all";
+          cgSearch = "";
+          cgZoom = 1.0;
+          cgScrollLeft = 0;
+          cgScrollTop = 0;
+          cgPinnedLanes.clear();
+          renderAll();
+        } else if (tlSubTab === "arcs") {
           arcPinnedNodeId = null;
           arcMinSpan = 0;
           arcScaleMode = "even";
